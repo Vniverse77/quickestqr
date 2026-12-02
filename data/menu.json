@@ -802,7 +802,7 @@
     },
     {
       "id": "erezler-nuts-10",
-      "title": "Çerezler/Nuts",
+      "title": "Çerezler & Meyve / Nuts & Fruit",
       "items": [
         {
           "id": 12286,
@@ -835,6 +835,18 @@
           "price": "₺220.00",
           "priceNum": 220,
           "image": "https://menu.quickly.com.tr/uploads/restorants/021dcdc7-824b-4d75-83f9-68969b448571_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12278,
+          "name": "Meyve Tabağı/Fruit Plate",
+          "description": "Mevsim Meyveleri Günlük Olarak Değişmektedir./ Seasonal Fruits Change Daily 180 Kcal",
+          "price": "₺420.00",
+          "priceNum": 420,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8f1935fa-005a-4cff-9992-ad1fe8a10bf3_large.jpg",
           "has_variants": false,
           "options": [],
           "variants": [],
@@ -877,18 +889,6 @@
           "price": "₺390.00",
           "priceNum": 390,
           "image": "https://menu.quickly.com.tr/uploads/restorants/2d0e4a5d-dd18-4f23-95ba-3ad0ec02e91d_large.jpg",
-          "has_variants": false,
-          "options": [],
-          "variants": [],
-          "extras": []
-        },
-        {
-          "id": 12278,
-          "name": "Meyve Tabağı/Fruit Plate",
-          "description": "Mevsim Meyveleri Günlük Olarak Değişmektedir./ Seasonal Fruits Change Daily 180 Kcal",
-          "price": "₺420.00",
-          "priceNum": 420,
-          "image": "https://menu.quickly.com.tr/uploads/restorants/8f1935fa-005a-4cff-9992-ad1fe8a10bf3_large.jpg",
           "has_variants": false,
           "options": [],
           "variants": [],
@@ -1192,8 +1192,8 @@
           "id": 12311,
           "name": "Efes Pilsen 30 Cl Fıçı",
           "description": "Fıçı/Draft 120 Kcal | 🌾",
-          "price": "₺190.00",
-          "priceNum": 190,
+          "price": "₺170.00",
+          "priceNum": 170.0,
           "image": "https://menu.quickly.com.tr/uploads/restorants/afaefac7-2c30-4d3e-978a-ea33f97c7f01_large.jpg",
           "has_variants": false,
           "options": [],
@@ -4518,7 +4518,7 @@
     },
     {
       "id": "glass-of-wines-kadeh-arap-44",
-      "title": "Glass Of Wines/ Kadeh Şarap",
+      "title": "Kadeh Kırmızı Şarap / Red Wine Glass",
       "items": [
         {
           "id": 10232,
@@ -4536,7 +4536,7 @@
     },
     {
       "id": "bottle-of-wines-i-e-araplar-45",
-      "title": "Bottle Of Wines/ Şişe Şaraplar",
+      "title": "Şişe Kırmızı Şaraplar / Red Wine Bottles",
       "items": [
         {
           "id": 10240,
@@ -4722,7 +4722,7 @@
     },
     {
       "id": "glass-of-wine-kadeh-arap-46",
-      "title": "Glass Of Wine/ Kadeh Şarap",
+      "title": "Kadeh Beyaz Şarap / White Wine Glass",
       "items": [
         {
           "id": 10248,
@@ -4740,7 +4740,7 @@
     },
     {
       "id": "bottle-of-wines-i-e-araplar-47",
-      "title": "Bottle Of Wines/ Şişe Şaraplar",
+      "title": "Şişe Beyaz Şaraplar / White Wine Bottles",
       "items": [
         {
           "id": 10249,
@@ -4914,7 +4914,7 @@
     },
     {
       "id": "glass-of-wine-kadeh-arap-48",
-      "title": "Glass Of Wine/ Kadeh Şarap",
+      "title": "Kadeh Roze Şarap / Rosé Wine Glass",
       "items": [
         {
           "id": 10263,
@@ -4932,7 +4932,7 @@
     },
     {
       "id": "bottle-of-wines-i-e-araplar-49",
-      "title": "Bottle Of Wines/ Şişe Şaraplar",
+      "title": "Şişe Roze Şaraplar / Rosé Wine Bottles",
       "items": [
         {
           "id": 10264,

@@ -654,8 +654,13 @@
     $("set-venue-address").value = venue.address || "";
     $("set-venue-phone").value = venue.phone || "";
     $("set-venue-hours").value = venue.hours || "";
+    $("set-venue-hours-en").value = venue.hoursEn || "";
     $("set-venue-maps-url").value = venue.mapsUrl || "";
     $("set-venue-maps-embed").value = venue.mapsEmbedUrl || "";
+
+    const payments = state.settings.payments || {};
+    $("set-pay-methods").value = (payments.methods || []).join("\n");
+    $("set-pay-note").value = payments.note || "";
 
     const about = state.settings.about || {};
     $("set-about-title").value = about.title || "";
@@ -665,6 +670,8 @@
     const reviews = state.settings.reviews || { rating: 4.2, googleUrl: "", items: [] };
     $("set-rev-rating").value = reviews.rating ?? 4.2;
     $("set-rev-url").value = reviews.googleUrl || "";
+    $("set-rev-tripadvisor").value = reviews.tripadvisorUrl || "";
+    $("set-rev-eksi").value = reviews.eksiUrl || "";
     renderReviewsList(reviews.items || []);
   }
 
@@ -719,6 +726,24 @@
     }
   });
 
+  $("form-payments").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const payments = {
+        methods: $("set-pay-methods")
+          .value.split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        note: $("set-pay-note").value.trim(),
+      };
+      await api("/api/admin/settings/payments", { method: "PUT", body: JSON.stringify(payments) });
+      state.settings.payments = payments;
+      showToast("Ödeme seçenekleri kaydedildi");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
   $("form-venue").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
@@ -729,6 +754,7 @@
         address: $("set-venue-address").value.trim(),
         phone: $("set-venue-phone").value.trim(),
         hours: $("set-venue-hours").value.trim(),
+        hoursEn: $("set-venue-hours-en").value.trim(),
         mapsUrl: $("set-venue-maps-url").value.trim(),
         mapsEmbedUrl: $("set-venue-maps-embed").value.trim(),
       };
@@ -766,10 +792,12 @@
         ...(state.settings.reviews || { items: [] }),
         rating: Number($("set-rev-rating").value) || 4.2,
         googleUrl: $("set-rev-url").value.trim(),
+        tripadvisorUrl: $("set-rev-tripadvisor").value.trim(),
+        eksiUrl: $("set-rev-eksi").value.trim(),
       };
       await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
       state.settings.reviews = reviews;
-      showToast("Google puan ve linki kaydedildi");
+      showToast("Puan ve platform linkleri kaydedildi");
     } catch (err) {
       showToast(err.message);
     }

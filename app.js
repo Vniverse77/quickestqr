@@ -1,13 +1,169 @@
 (function () {
   "use strict";
 
+  const I18N = {
+    tr: {
+      skipToMenu: "Menüye atla",
+      campaigns: "Kampanya",
+      campaignsLong: "Kampanyalar",
+      about: "Hakkımızda",
+      myList: "Listem",
+      digitalMenu: "Dijital Menü",
+      locationAndAbout: "Konum · Ödeme · Hakkımızda",
+      searchPlaceholder: "Yemek, kokteyl veya içerik ara...",
+      sheetSearchPlaceholder: "Ne arıyorsunuz? (ör. burger, bira, tost...)",
+      groupAll: "Tümü",
+      groupFood: "Mutfak",
+      groupDrinks: "İçecekler",
+      groupCocktails: "Kokteyller",
+      groupBar: "Bar & Şarap",
+      allCategories: "Tüm Kategoriler",
+      loading: "Menü yükleniyor...",
+      loadError: "Menü yüklenirken bir sorun oluştu. Lütfen sayfayı yenileyin.",
+      emptyTitle: "Aramanıza uygun ürün bulunamadı",
+      emptySub: "Farklı bir kelime deneyin veya filtreyi sıfırlayın.",
+      resetFilter: "Filtreyi Temizle",
+      quickSearches: "Hızlı Aramalar",
+      addToList: "Listeme Ekle",
+      noDesc: "Açıklama bulunmuyor.",
+      continueMenu: "Menüye Devam Et",
+      aboutHeading: "Hakkımızda & Bilgiler",
+      guestWifi: "Misafir Wi-Fi",
+      wifiName: "Ağ Adı",
+      wifiPass: "Şifre",
+      copyWifi: "Wi-Fi Şifresini Kopyala",
+      paymentsTitle: "Ödeme Seçenekleri",
+      paymentsEyebrow: "ÖDEME SEÇENEKLERİ",
+      locationAndMap: "Konum & Harita",
+      getDirections: "Google Haritalar'da Yol Tarifi Al",
+      guestReviewsHeading: "Misafir Yorumları & Değerlendirme",
+      feedbackEyebrow: "GÖRÜŞLERİNİZ BİZİM İÇİN DEĞERLİ",
+      feedbackTitle: "Deneyiminizi Paylaşın",
+      feedbackSub:
+        "Yemeğiniz ve içeceğiniz bittiğinde birkaç saniyenizi ayırıp yorum bırakmanız bizi çok mutlu eder. Diğer misafirlerimizin yorumlarını da inceleyebilirsiniz.",
+      feedbackInvite: "Deneyiminizi diğer misafirlerle paylaşın — her yorumu dikkatle okuyoruz:",
+      rateGoogle: "Google'da Yorum Yap",
+      rateTripadvisor: "TripAdvisor'da Değerlendir",
+      rateEksi: "Ekşi Sözlük'te Yaz",
+      readGuestReviews: "Misafir Yorumlarını Oku",
+      mySelectionList: "Seçim Listem",
+      trayEmpty: "Henüz ürün eklemediniz.",
+      estimatedTotal: "Tahmini Toplam",
+      showToWaiter: "Garsona Göster",
+      clearList: "Listeyi Temizle",
+      waiterModeEyebrow: "GARSONA GÖSTER",
+      waiterModeTitle: "Sipariş Listem",
+      backToMenu: "Menüye Dön",
+      footerNote: "Fiyatlara KDV dahildir. Seçim listenizi garsona göstererek siparişinizi hızlıca iletebilirsiniz.",
+      footerAbout: "Hakkımızda · Wi-Fi · Harita",
+      adminLogin: "Yönetici Girişi",
+      craftedBy: "QuickestQR · Tasarım ve yazılım:",
+      themeSystem: "Sistem",
+      themeLight: "Açık",
+      themeDark: "Koyu",
+      themeAria: "Tema değiştir",
+      unitCategory: "kategori",
+      unitItem: "ürün",
+      prevCat: "← Önceki Kategori",
+      nextCat: "Sonraki Kategori →",
+      floatingLabel: "Listem · Garsona Göster",
+      toastAdded: (name) => `${name} listeye eklendi`,
+      toastCleared: "Seçim listeniz temizlendi",
+      toastWifiCopied: (ssid) => `Wi-Fi şifresi kopyalandı (${ssid})`,
+      resultsFound: (q, n) => `"${q}" için ${n} sonuç bulundu`,
+      resultsNone: (q) => `"${q}" için eşleşen ürün bulunamadı`,
+      reviewsSub: (n) => `${n} öne çıkan misafir yorumu`,
+      quickTerms: ["Burger", "Bira", "Kokteyl", "Tost", "Makarna", "Salata", "Kahve", "Tatlı"],
+      defaultHours: "Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00",
+      defaultPaymentsNote: "Temassız ödeme ve yemek kartları geçerlidir.",
+      defaultPayments: ["Kredi / Banka Kartı", "Nakit", "Pluxee (Sodexo)", "Setcard", "Sodexo"],
+    },
+    en: {
+      skipToMenu: "Skip to menu",
+      campaigns: "Offers",
+      campaignsLong: "Special Offers",
+      about: "About",
+      myList: "My List",
+      digitalMenu: "Digital Menu",
+      locationAndAbout: "Map · Payment · About",
+      searchPlaceholder: "Search food, cocktails or ingredients...",
+      sheetSearchPlaceholder: "What are you craving? (e.g. burger, beer, toast...)",
+      groupAll: "All",
+      groupFood: "Kitchen",
+      groupDrinks: "Drinks",
+      groupCocktails: "Cocktails",
+      groupBar: "Bar & Wine",
+      allCategories: "All Categories",
+      loading: "Loading menu...",
+      loadError: "Could not load the menu. Please refresh the page.",
+      emptyTitle: "No matching items found",
+      emptySub: "Try another keyword or clear your filters.",
+      resetFilter: "Clear Filter",
+      quickSearches: "Quick Searches",
+      addToList: "Add to My List",
+      noDesc: "No description available.",
+      continueMenu: "Continue to Menu",
+      aboutHeading: "About & Info",
+      guestWifi: "Guest Wi-Fi",
+      wifiName: "Network",
+      wifiPass: "Password",
+      copyWifi: "Copy Wi-Fi Password",
+      paymentsTitle: "Accepted Payments",
+      paymentsEyebrow: "ACCEPTED PAYMENTS",
+      locationAndMap: "Location & Map",
+      getDirections: "Get Directions on Google Maps",
+      guestReviewsHeading: "Guest Reviews & Feedback",
+      feedbackEyebrow: "WE VALUE YOUR FEEDBACK",
+      feedbackTitle: "Share Your Experience",
+      feedbackSub:
+        "Finished your meal or drink? Leaving a quick review means the world to us and helps fellow guests discover Chops.",
+      feedbackInvite: "Share your experience with other guests — we read every review carefully:",
+      rateGoogle: "Review on Google",
+      rateTripadvisor: "Review on TripAdvisor",
+      rateEksi: "Write on Ekşi Sözlük",
+      readGuestReviews: "Read Guest Reviews",
+      mySelectionList: "My Selection",
+      trayEmpty: "No items added yet.",
+      estimatedTotal: "Estimated Total",
+      showToWaiter: "Show to Waiter",
+      clearList: "Clear List",
+      waiterModeEyebrow: "SHOW TO WAITER",
+      waiterModeTitle: "Order List",
+      backToMenu: "Back to Menu",
+      footerNote: "Prices include VAT. Show your selection list to your waiter for fast table ordering.",
+      footerAbout: "About · Wi-Fi · Map",
+      adminLogin: "Admin Login",
+      craftedBy: "QuickestQR · Crafted by",
+      themeSystem: "Auto",
+      themeLight: "Light",
+      themeDark: "Dark",
+      themeAria: "Change theme",
+      unitCategory: "categories",
+      unitItem: "items",
+      prevCat: "← Previous Category",
+      nextCat: "Next Category →",
+      floatingLabel: "My List · Show to Waiter",
+      toastAdded: (name) => `Added ${name} to your list`,
+      toastCleared: "Selection list cleared",
+      toastWifiCopied: (ssid) => `Wi-Fi password copied (${ssid})`,
+      resultsFound: (q, n) => `${n} results for "${q}"`,
+      resultsNone: (q) => `No results for "${q}"`,
+      reviewsSub: (n) => `${n} featured guest reviews`,
+      quickTerms: ["Burger", "Beer", "Cocktail", "Toast", "Pasta", "Salad", "Coffee", "Dessert"],
+      defaultHours: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
+      defaultPaymentsNote: "Contactless cards, cash and meal cards are accepted.",
+      defaultPayments: ["Credit / Debit Card", "Cash", "Pluxee (Sodexo)", "Setcard", "Sodexo"],
+    },
+  };
+
   const FALLBACK_SETTINGS = {
     venue: {
       name: "Chops Bistro Beşiktaş",
       subtitle: "Cafe & Pub",
       address: "Cihannüma Mah., Barbaros Bulvarı No: 67, 34353 Beşiktaş / İstanbul",
       phone: "+90 212 258 31 79",
-      hours: "Her gün 09:00 – 02:00",
+      hours: "Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00",
+      hoursEn: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
       coverImage: "https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Chops+Bistro+Besiktas+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
@@ -19,42 +175,48 @@
       password: "Chops2009",
       note: "Ücretsiz misafir Wi-Fi ağı",
     },
+    payments: {
+      methods: ["Kredi / Banka Kartı", "Nakit", "Pluxee (Sodexo)", "Setcard", "Sodexo"],
+      note: "Temassız ödeme ve yemek kartları geçerlidir.",
+    },
     about: {
       title: "Chops Bistro Beşiktaş Hakkında",
       description:
-        "Barbaros Bulvarı üzerinde, Beşiktaş'ın enerjisini sıcak bir bistro ve pub atmosferiyle buluşturan Chops; kahvaltıdan el yapımı burgerlere, özel imza kokteyllerden maç yayını keyfine kadar günün her saati yanınızda.",
+        "Barbaros Bulvarı üzerinde, Beşiktaş'ın enerjisini sıcak bir bistro ve pub atmosferiyle buluşturan Chops; el yapımı burgerlerden özel imza kokteyllere, fıçı biralardan maç yayını keyfine kadar her gün yanınızda.",
       highlights: [
-        "Barbaros Bulvarı'nda merkezi konum",
-        "Geniş ekranlarla canlı maç yayınları",
-        "İmza kokteyller ve zengin pub menüsü",
+        "Hafta içi 12:00–02:00, hafta sonu 12:00–03:00 açık",
+        "Barbaros Bulvarı'nda merkezi konum ve geniş ekran maç yayınları",
+        "Kredi/banka kartı, nakit, Pluxee, Setcard ve Sodexo geçerlidir",
         "Ücretsiz yüksek hızlı Wi-Fi (ChopsBJK)",
       ],
     },
     reviews: {
       rating: 4.2,
-      reviewCountLabel: "Google Yorumları",
       googleUrl:
         "https://www.google.com/maps/search/?api=1&query=Chops+Bistro+Besiktas+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
+      tripadvisorUrl:
+        "https://www.tripadvisor.com.tr/Search?q=Chops+Cafe+Pub+Besiktas+Istanbul",
+      eksiUrl: "https://eksisozluk.com/?q=chops+cafe+pub",
       items: [
         {
           id: "rev-1",
           author: "Emre K.",
           rating: 5,
-          date: "Google Yorumu",
+          date: "Google",
           text: "Beşiktaş Çarşı'nın karmaşasından bir adım uzakta, arkadaşlarla rahatça oturup sohbet edebileceğiniz çok keyifli bir pub ortamı. Çalışanlar ilgili ve güler yüzlü.",
         },
         {
           id: "rev-2",
           author: "Selin A.",
           rating: 5,
-          date: "Google Yorumu",
+          date: "Google",
           text: "Maç günlerinde atmosferi harika oluyor. Atıştırmalık tabakları ve burgerleri taze, porsiyonlar doyurucu.",
         },
         {
           id: "rev-3",
           author: "Mert D.",
           rating: 4,
-          date: "Google Yorumu",
+          date: "Google",
           text: "Barbaros Bulvarı üzerinde ulaşımı çok kolay. Kokteylleri ve bira çeşitliliği Beşiktaş ortalamasının üzerinde, fiyat/performans dengesi gayet iyi.",
         },
       ],
@@ -66,7 +228,7 @@
       id: 1,
       title: "Chops'ta Akşam & Maç Keyfi",
       subtitle: "İmza kokteyller ve paylaşmalık pub tabakları sizi bekliyor",
-      body: "Güncel kampanyalar ve maç günü fırsatları burada yayınlanır. Kampanyaları Admin Panel üzerinden dilediğiniz zaman güncelleyebilirsiniz.",
+      body: "Hafta içi 02:00'ye, hafta sonu 03:00'e kadar açığız. Güncel kampanyalar ve maç günü fırsatları burada yayınlanır.",
       badge: "Öne Çıkan",
       image_url: "",
       cta_label: "Kokteylleri Keşfet",
@@ -77,10 +239,26 @@
   ];
 
   const THEME_KEY = "quickestqr-theme";
+  const LANG_KEY = "quickestqr-lang";
   const TRAY_KEY = "quickestqr-tray";
   const CAMPAIGN_SEEN_KEY = "quickestqr-campaign-seen-v1";
 
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === "tr" || saved === "en") return saved;
+    } catch {}
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "tr"];
+    for (const l of langs) {
+      const code = String(l || "").toLowerCase();
+      if (code.startsWith("tr")) return "tr";
+      if (code.startsWith("en")) return "en";
+    }
+    return "en";
+  }
+
   const state = {
+    lang: detectInitialLang(),
     data: null,
     settings: FALLBACK_SETTINGS,
     campaigns: [],
@@ -95,12 +273,18 @@
     categoriesById: new Map(),
   };
 
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.tr[key];
+  }
+
   const els = {
     brandHome: document.getElementById("brand-home"),
     brandName: document.getElementById("brand-name"),
     mobileSearchBtn: document.getElementById("mobile-search-btn"),
     campaignTrigger: document.getElementById("campaign-trigger"),
     aboutToggle: document.getElementById("about-toggle"),
+    langToggle: document.getElementById("lang-toggle"),
+    langLabel: document.getElementById("lang-label"),
     themeToggle: document.getElementById("theme-toggle"),
     themeIcon: document.getElementById("theme-icon"),
     themeLabel: document.getElementById("theme-label"),
@@ -110,8 +294,9 @@
     heroCoverImg: document.getElementById("hero-cover-img"),
     heroEyebrow: document.getElementById("hero-eyebrow"),
     heroTitle: document.getElementById("hero-title"),
-    heroAddressShort: document.getElementById("hero-address-short"),
+    heroHoursText: document.getElementById("hero-hours-text"),
     heroPhone: document.getElementById("hero-phone"),
+    heroPhoneText: document.getElementById("hero-phone-text"),
     heroStats: document.getElementById("hero-stats"),
     heroWifiSsid: document.getElementById("hero-wifi-ssid"),
     wifiQuickBtn: document.getElementById("wifi-quick-btn"),
@@ -130,9 +315,24 @@
     emptyState: document.getElementById("empty-state"),
     resetFilters: document.getElementById("reset-filters"),
     menuSections: document.getElementById("menu-sections"),
+    catSurfNav: document.getElementById("cat-surf-nav"),
+    surfPrev: document.getElementById("surf-prev"),
+    surfNext: document.getElementById("surf-next"),
+
+    gxGoogleLink: document.getElementById("gx-google-link"),
+    gxTripadvisorLink: document.getElementById("gx-tripadvisor-link"),
+    gxEksiLink: document.getElementById("gx-eksi-link"),
+    gxReadReviewsBtn: document.getElementById("gx-read-reviews-btn"),
+    footerPaymentChips: document.getElementById("footer-payment-chips"),
 
     footerVenueName: document.getElementById("footer-venue-name"),
     footerAboutBtn: document.getElementById("footer-about-btn"),
+
+    floatingTrayBar: document.getElementById("floating-tray-bar"),
+    floatingTrayBtn: document.getElementById("floating-tray-btn"),
+    floatingTrayCount: document.getElementById("floating-tray-count"),
+    floatingTrayLabel: document.getElementById("floating-tray-label"),
+    floatingTrayTotal: document.getElementById("floating-tray-total"),
 
     // Mobile search sheet
     searchSheet: document.getElementById("search-sheet"),
@@ -140,6 +340,7 @@
     sheetSearchInput: document.getElementById("sheet-search-input"),
     sheetSearchClear: document.getElementById("sheet-search-clear"),
     quickTerms: document.getElementById("quick-terms"),
+    quickTermsList: document.getElementById("quick-terms-list"),
     sheetResultMeta: document.getElementById("sheet-result-meta"),
     sheetResults: document.getElementById("sheet-results"),
 
@@ -154,6 +355,13 @@
     modalDesc: document.getElementById("modal-desc"),
     modalAddBtn: document.getElementById("modal-add-btn"),
 
+    // Waiter modal
+    waiterModal: document.getElementById("waiter-modal"),
+    waiterClose: document.getElementById("waiter-close"),
+    waiterDoneBtn: document.getElementById("waiter-done-btn"),
+    waiterList: document.getElementById("waiter-list"),
+    waiterTotal: document.getElementById("waiter-total"),
+
     // Campaign modal
     campaignModal: document.getElementById("campaign-modal"),
     campaignClose: document.getElementById("campaign-close"),
@@ -167,7 +375,7 @@
     campaignDismiss: document.getElementById("campaign-dismiss"),
     campaignPager: document.getElementById("campaign-pager"),
 
-    // About / Wi-Fi / Map / Reviews drawer
+    // About / Wi-Fi / Payments / Map / Reviews drawer
     aboutDrawer: document.getElementById("about-drawer"),
     aboutBackdrop: document.getElementById("about-backdrop"),
     aboutClose: document.getElementById("about-close"),
@@ -175,6 +383,8 @@
     wifiSsid: document.getElementById("wifi-ssid"),
     wifiPassword: document.getElementById("wifi-password"),
     copyWifiBtn: document.getElementById("copy-wifi-btn"),
+    paymentsNote: document.getElementById("payments-note"),
+    aboutPaymentChips: document.getElementById("about-payment-chips"),
     aboutVenueTitle: document.getElementById("about-venue-title"),
     aboutVenueDesc: document.getElementById("about-venue-desc"),
     aboutHighlights: document.getElementById("about-highlights"),
@@ -183,10 +393,13 @@
     aboutAddress: document.getElementById("about-address"),
     aboutMapIframe: document.getElementById("about-map-iframe"),
     aboutMapsLink: document.getElementById("about-maps-link"),
+    reviewsDetails: document.getElementById("reviews-details"),
     reviewsRating: document.getElementById("reviews-rating"),
     reviewsSummarySub: document.getElementById("reviews-summary-sub"),
     reviewsList: document.getElementById("reviews-list"),
     reviewsGoogleLink: document.getElementById("reviews-google-link"),
+    reviewsTripadvisorLink: document.getElementById("reviews-tripadvisor-link"),
+    reviewsEksiLink: document.getElementById("reviews-eksi-link"),
 
     // Tray drawer
     trayDrawer: document.getElementById("tray-drawer"),
@@ -194,13 +407,63 @@
     trayClose: document.getElementById("tray-close"),
     trayItems: document.getElementById("tray-items"),
     trayTotal: document.getElementById("tray-total"),
+    trayWaiterBtn: document.getElementById("tray-waiter-btn"),
     trayClear: document.getElementById("tray-clear"),
 
     toast: document.getElementById("toast"),
   };
 
   /* ========================================================
-     1. System Theme (Rule #1 — Auto System + Manual Cycle)
+     1. Language (Auto Browser Locale + Manual Toggle)
+     ======================================================== */
+  function applyLanguage() {
+    document.documentElement.lang = state.lang;
+    els.langLabel.textContent = state.lang.toUpperCase();
+    els.langToggle.setAttribute(
+      "aria-label",
+      state.lang === "tr" ? "Switch to English" : "Türkçe'ye geç"
+    );
+
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const key = node.getAttribute("data-i18n");
+      const val = t(key);
+      if (typeof val === "string") node.textContent = val;
+    });
+
+    els.searchInput.placeholder = t("searchPlaceholder");
+    els.sheetSearchInput.placeholder = t("sheetSearchPlaceholder");
+    els.floatingTrayLabel.textContent = t("floatingLabel");
+
+    // Quick search chips localized
+    els.quickTermsList.innerHTML = "";
+    for (const term of t("quickTerms")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "term-chip";
+      btn.dataset.term = term;
+      btn.textContent = term;
+      els.quickTermsList.appendChild(btn);
+    }
+
+    updateThemeLabel(getStoredTheme());
+    renderSettings();
+    renderTray();
+    if (state.data) {
+      updateStatsLabel();
+      renderMenu();
+    }
+  }
+
+  els.langToggle.addEventListener("click", () => {
+    state.lang = state.lang === "tr" ? "en" : "tr";
+    try {
+      localStorage.setItem(LANG_KEY, state.lang);
+    } catch {}
+    applyLanguage();
+  });
+
+  /* ========================================================
+     2. System Theme (Rule #1 — Auto System + Manual Cycle)
      ======================================================== */
   const THEME_ICONS = {
     system:
@@ -211,14 +474,25 @@
       '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>',
   };
 
-  const THEME_LABELS = { system: "Sistem", light: "Açık", dark: "Koyu" };
-
   function getStoredTheme() {
     try {
       const val = localStorage.getItem(THEME_KEY);
       if (val === "light" || val === "dark") return val;
     } catch {}
     return "system";
+  }
+
+  function updateThemeLabel(mode) {
+    const labelMap = {
+      system: t("themeSystem"),
+      light: t("themeLight"),
+      dark: t("themeDark"),
+    };
+    const label = labelMap[mode] || labelMap.system;
+    els.themeIcon.innerHTML = THEME_ICONS[mode] || THEME_ICONS.system;
+    els.themeLabel.textContent = label;
+    els.themeToggle.setAttribute("aria-label", `${t("themeAria")}: ${label}`);
+    els.themeToggle.title = `${t("themeAria")}: ${label}`;
   }
 
   function applyTheme(mode) {
@@ -233,11 +507,7 @@
         localStorage.removeItem(THEME_KEY);
       } catch {}
     }
-    const label = THEME_LABELS[mode] || THEME_LABELS.system;
-    els.themeIcon.innerHTML = THEME_ICONS[mode] || THEME_ICONS.system;
-    els.themeLabel.textContent = label;
-    els.themeToggle.setAttribute("aria-label", `Tema değiştir: ${label}`);
-    els.themeToggle.title = `Tema: ${label}`;
+    updateThemeLabel(mode);
   }
 
   els.themeToggle.addEventListener("click", () => {
@@ -250,7 +520,7 @@
   applyTheme(getStoredTheme());
 
   /* ========================================================
-     2. Toast & Clipboard Helpers
+     3. Toast & Clipboard Helpers
      ======================================================== */
   let toastTimer = null;
   function showToast(msg) {
@@ -278,14 +548,14 @@
         document.execCommand("copy");
         ta.remove();
       }
-      showToast(`Wi-Fi şifresi kopyalandı (${ssid})`);
+      showToast(t("toastWifiCopied")(ssid));
     } catch {
-      showToast(`Wi-Fi: ${ssid} · Şifre: ${pwd}`);
+      showToast(`Wi-Fi: ${ssid} · ${pwd}`);
     }
   }
 
   /* ========================================================
-     3. Text Normalization & Fuzzy Turkish Search
+     4. Text Normalization & Fuzzy Turkish/English Search
      ======================================================== */
   function normalizeText(str) {
     return String(str || "")
@@ -338,7 +608,6 @@
       } else if (descNorm.includes(tok)) {
         score += 10;
       } else if (tok.length >= 4) {
-        // Typo tolerance (1 edit distance)
         let fuzzyHit = false;
         for (const w of words) {
           if (levenshteinSmall(tok, w) <= 1) {
@@ -362,53 +631,66 @@
     if (explicitGroup && ["food", "drinks", "cocktails", "bar"].includes(explicitGroup)) {
       return explicitGroup;
     }
-    const t = String(title || "").toLocaleLowerCase("tr-TR");
-    if (t.includes("kokteyl") || t.includes("cocktail") || t.includes("mocktail")) return "cocktails";
+    const tStr = String(title || "").toLocaleLowerCase("tr-TR");
     if (
-      t.includes("bira") ||
-      t.includes("beer") ||
-      t.includes("şarap") ||
-      t.includes("wine") ||
-      t.includes("viski") ||
-      t.includes("whisky") ||
-      t.includes("whiskey") ||
-      t.includes("votka") ||
-      t.includes("vodka") ||
-      t.includes("cin") ||
-      t.includes("gin") ||
-      t.includes("tekila") ||
-      t.includes("tequila") ||
-      t.includes("rom") ||
-      t.includes("rum") ||
-      t.includes("rakı") ||
-      t.includes("raki") ||
-      t.includes("likör") ||
-      t.includes("liqueur") ||
-      t.includes("shot") ||
-      t.includes("konyak") ||
-      t.includes("cognac") ||
-      t.includes("alkol")
+      tStr.includes("kokteyl") ||
+      tStr.includes("cocktail") ||
+      tStr.includes("coktail") ||
+      tStr.includes("coctail") ||
+      tStr.includes("mocktail") ||
+      tStr.includes("universal") ||
+      tStr.includes("evrensel")
+    ) {
+      return "cocktails";
+    }
+    if (
+      tStr.includes("bira") ||
+      tStr.includes("beer") ||
+      tStr.includes("şarap") ||
+      tStr.includes("wine") ||
+      tStr.includes("viski") ||
+      tStr.includes("whisky") ||
+      tStr.includes("whiskey") ||
+      tStr.includes("votka") ||
+      tStr.includes("vodka") ||
+      tStr.includes("cin") ||
+      tStr.includes("gin") ||
+      tStr.includes("tekila") ||
+      tStr.includes("tequila") ||
+      tStr.includes("rom") ||
+      tStr.includes("rum") ||
+      tStr.includes("rakı") ||
+      tStr.includes("raki") ||
+      tStr.includes("likör") ||
+      tStr.includes("liqueur") ||
+      tStr.includes("shot") ||
+      tStr.includes("shut") ||
+      tStr.includes("konyak") ||
+      tStr.includes("cognac") ||
+      tStr.includes("alkol") ||
+      tStr.includes("kampanyalar") ||
+      tStr.includes("special offers")
     ) {
       return "bar";
     }
     if (
-      t.includes("kahve") ||
-      t.includes("coffee") ||
-      t.includes("çay") ||
-      t.includes("tea") ||
-      t.includes("içecek") ||
-      t.includes("beverage") ||
-      t.includes("meşrubat") ||
-      t.includes("soft") ||
-      t.includes("limonata") ||
-      t.includes("milkshake") ||
-      t.includes("smoothie") ||
-      t.includes("frozen") ||
-      t.includes("frappe") ||
-      t.includes("sıcak") ||
-      t.includes("soğuk") ||
-      t.includes("soda") ||
-      t.includes("enerji")
+      tStr.includes("kahve") ||
+      tStr.includes("coffee") ||
+      tStr.includes("çay") ||
+      tStr.includes("tea") ||
+      tStr.includes("içecek") ||
+      tStr.includes("beverage") ||
+      tStr.includes("meşrubat") ||
+      tStr.includes("soft") ||
+      tStr.includes("limonata") ||
+      tStr.includes("milkshake") ||
+      tStr.includes("smoothie") ||
+      tStr.includes("frozen") ||
+      tStr.includes("frappe") ||
+      tStr.includes("sıcak") ||
+      tStr.includes("soğuk") ||
+      tStr.includes("soda") ||
+      tStr.includes("enerji")
     ) {
       return "drinks";
     }
@@ -416,7 +698,7 @@
   }
 
   /* ========================================================
-     4. SPA History API (Natural Phone Back Button Behavior)
+     5. SPA History API (Natural Phone Back Button Behavior)
      ======================================================== */
   const BASE_STATE = {
     app: "quickestqr",
@@ -433,14 +715,12 @@
   }
 
   function initHistoryState() {
-    const cur = currentHistoryState();
-    history.replaceState(cur, "");
+    history.replaceState(currentHistoryState(), "");
   }
 
   function pushViewState(patch) {
     const cur = currentHistoryState();
     const next = { ...cur, ...patch, app: "quickestqr" };
-    // Avoid pushing identical consecutive state
     if (
       cur.overlay === next.overlay &&
       cur.itemId === next.itemId &&
@@ -467,7 +747,6 @@
   function syncUIWithState(s) {
     const target = s && s.app === "quickestqr" ? s : BASE_STATE;
 
-    // 1. Sync group & category selection without full page reload
     const groupChanged = state.group !== (target.group || "all");
     const catChanged = state.activeCategory !== (target.category || null);
     state.group = target.group || "all";
@@ -483,10 +762,8 @@
       renderMenu();
     }
 
-    // 2. Sync overlays
     const overlay = target.overlay || null;
 
-    // Search sheet
     const wantSearch = overlay === "search";
     els.searchSheet.hidden = !wantSearch;
     if (wantSearch) {
@@ -494,17 +771,21 @@
       renderSearchSheet(els.sheetSearchInput.value);
     }
 
-    // Tray drawer
     const wantTray = overlay === "tray";
     els.trayDrawer.hidden = !wantTray;
     els.trayToggle.setAttribute("aria-expanded", String(wantTray));
 
-    // About drawer
     const wantAbout = overlay === "about";
     els.aboutDrawer.hidden = !wantAbout;
     if (wantAbout) ensureMapLoaded();
 
-    // Item detail modal
+    if (overlay === "waiter") {
+      renderWaiterModal();
+      if (!els.waiterModal.open) els.waiterModal.showModal();
+    } else if (els.waiterModal.open) {
+      els.waiterModal.close();
+    }
+
     if (overlay === "item" && target.itemId) {
       const found = state.itemsById.get(String(target.itemId));
       if (found) {
@@ -515,7 +796,6 @@
       els.itemModal.close();
     }
 
-    // Campaign modal
     if (overlay === "campaign" && state.campaigns.length) {
       renderCampaignModal();
       if (!els.campaignModal.open) els.campaignModal.showModal();
@@ -531,7 +811,7 @@
   initHistoryState();
 
   /* ========================================================
-     5. Tray (Local Selection Estimate)
+     6. Tray & Waiter Order Mode
      ======================================================== */
   function loadTray() {
     try {
@@ -568,7 +848,7 @@
     }
     saveTray();
     renderTray();
-    showToast(`${item.name} listeye eklendi`);
+    showToast(t("toastAdded")(item.name));
   }
 
   function updateTrayQty(id, delta) {
@@ -586,9 +866,16 @@
     const totalPrice = entries.reduce((sum, e) => sum + e.qty * e.priceNum, 0);
     els.trayCount.textContent = String(totalCount);
     els.trayTotal.textContent = formatTRY(totalPrice);
+    els.trayWaiterBtn.disabled = !entries.length;
+
+    // Floating bar
+    els.floatingTrayBar.hidden = totalCount === 0;
+    document.body.classList.toggle("has-floating-tray", totalCount > 0);
+    els.floatingTrayCount.textContent = String(totalCount);
+    els.floatingTrayTotal.textContent = formatTRY(totalPrice);
 
     if (!entries.length) {
-      els.trayItems.innerHTML = '<p class="tray-hint">Henüz ürün eklemediniz.</p>';
+      els.trayItems.innerHTML = `<p class="tray-hint">${t("trayEmpty")}</p>`;
       return;
     }
 
@@ -602,9 +889,9 @@
           <div class="tray-row-price"></div>
         </div>
         <div class="qty-controls">
-          <button type="button" class="qty-btn" data-act="dec" aria-label="Azalt">−</button>
+          <button type="button" class="qty-btn" data-act="dec" aria-label="-">−</button>
           <span>${e.qty}</span>
-          <button type="button" class="qty-btn" data-act="inc" aria-label="Artır">+</button>
+          <button type="button" class="qty-btn" data-act="inc" aria-label="+">+</button>
         </div>
       `;
       row.querySelector(".tray-row-name").textContent = e.name;
@@ -615,17 +902,44 @@
     }
   }
 
-  renderTray();
+  function renderWaiterModal() {
+    const entries = Object.values(state.tray);
+    const totalPrice = entries.reduce((sum, e) => sum + e.qty * e.priceNum, 0);
+    els.waiterTotal.textContent = formatTRY(totalPrice);
+    els.waiterList.innerHTML = "";
+
+    for (const e of entries) {
+      const row = document.createElement("div");
+      row.className = "waiter-item";
+      const left = document.createElement("div");
+      const qtySpan = document.createElement("span");
+      qtySpan.className = "waiter-qty";
+      qtySpan.textContent = `${e.qty}×`;
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "waiter-name";
+      nameSpan.textContent = e.name;
+      left.appendChild(qtySpan);
+      left.appendChild(nameSpan);
+
+      const priceSpan = document.createElement("span");
+      priceSpan.className = "waiter-price";
+      priceSpan.textContent = formatTRY(e.qty * e.priceNum);
+
+      row.appendChild(left);
+      row.appendChild(priceSpan);
+      els.waiterList.appendChild(row);
+    }
+  }
 
   /* ========================================================
-     6. Product Detail Modal
+     7. Product Detail Modal
      ======================================================== */
   function populateItemModal(item, categoryTitle) {
     state.modalItem = item;
     els.modalCat.textContent = categoryTitle;
     els.modalTitle.textContent = item.name;
     els.modalPrice.textContent = item.price;
-    els.modalDesc.textContent = item.description || "Açıklama bulunmuyor.";
+    els.modalDesc.textContent = item.description || t("noDesc");
     if (item.image) {
       els.modalMedia.hidden = false;
       els.modalImg.src = item.image;
@@ -654,13 +968,24 @@
     }
   });
 
+  // Waiter modal close handlers
+  els.waiterClose.addEventListener("click", () => goBackOrReset({ overlay: null }));
+  els.waiterDoneBtn.addEventListener("click", () => goBackOrReset({ overlay: null }));
+  els.waiterModal.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    goBackOrReset({ overlay: null });
+  });
+  els.waiterModal.addEventListener("click", (e) => {
+    if (e.target === els.waiterModal) goBackOrReset({ overlay: null });
+  });
+
   /* ========================================================
-     7. Campaigns Pop-up
+     8. Campaigns Pop-up
      ======================================================== */
   function renderCampaignModal() {
     if (!state.campaigns.length) return;
     const camp = state.campaigns[state.campaignIndex] || state.campaigns[0];
-    els.campaignBadge.textContent = camp.badge || "Kampanya";
+    els.campaignBadge.textContent = camp.badge || t("campaigns");
     els.campaignTitle.textContent = camp.title || "";
     els.campaignSubtitle.textContent = camp.subtitle || "";
     els.campaignSubtitle.hidden = !camp.subtitle;
@@ -670,7 +995,7 @@
     if (camp.image_url) {
       els.campaignMedia.hidden = false;
       els.campaignImg.src = camp.image_url;
-      els.campaignImg.alt = camp.title || "Kampanya";
+      els.campaignImg.alt = camp.title || t("campaigns");
     } else {
       els.campaignMedia.hidden = true;
     }
@@ -689,7 +1014,7 @@
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "pager-dot" + (idx === state.campaignIndex ? " is-active" : "");
-        dot.setAttribute("aria-label", `Kampanya ${idx + 1}`);
+        dot.setAttribute("aria-label", `${t("campaigns")} ${idx + 1}`);
         dot.addEventListener("click", () => {
           state.campaignIndex = idx;
           renderCampaignModal();
@@ -758,7 +1083,7 @@
   }
 
   /* ========================================================
-     8. About / Wi-Fi / Map / Google Reviews
+     9. About / Wi-Fi / Payments / Map / Reviews
      ======================================================== */
   function ensureMapLoaded() {
     if (state.mapLoaded) return;
@@ -769,20 +1094,39 @@
     }
   }
 
+  function renderPaymentChips(container, methods) {
+    container.innerHTML = "";
+    for (const m of methods) {
+      const chip = document.createElement("span");
+      chip.className = "payment-chip";
+      chip.textContent = m;
+      container.appendChild(chip);
+    }
+  }
+
   function renderSettings() {
     const venue = { ...FALLBACK_SETTINGS.venue, ...(state.settings.venue || {}) };
     const wifi = { ...FALLBACK_SETTINGS.wifi, ...(state.settings.wifi || {}) };
+    const payments = { ...FALLBACK_SETTINGS.payments, ...(state.settings.payments || {}) };
     const about = { ...FALLBACK_SETTINGS.about, ...(state.settings.about || {}) };
     const reviews = { ...FALLBACK_SETTINGS.reviews, ...(state.settings.reviews || {}) };
 
     els.brandName.textContent = venue.name.replace(/\s*Beşiktaş$/i, "") || "Chops Bistro";
     els.heroTitle.textContent = venue.name;
-    els.heroEyebrow.textContent = `${venue.subtitle || "Cafe & Pub"} · Dijital Menü`;
+    els.heroEyebrow.textContent = `${venue.subtitle || "Cafe & Pub"} · ${t("digitalMenu")}`;
     els.footerVenueName.textContent = venue.name;
     if (venue.coverImage) els.heroCoverImg.src = venue.coverImage;
+
+    const hoursLabel =
+      state.lang === "en"
+        ? venue.hoursEn || t("defaultHours")
+        : venue.hours || t("defaultHours");
+    els.heroHoursText.textContent = hoursLabel;
+    els.aboutHours.textContent = hoursLabel;
+
     if (venue.phone) {
       els.heroPhone.href = `tel:${venue.phone.replace(/\s+/g, "")}`;
-      els.heroPhone.lastChild.textContent = ` ${venue.phone}`;
+      els.heroPhoneText.textContent = venue.phone;
       els.aboutPhone.href = `tel:${venue.phone.replace(/\s+/g, "")}`;
       els.aboutPhone.textContent = venue.phone;
     }
@@ -791,7 +1135,20 @@
     els.heroWifiSsid.textContent = wifi.ssid || "ChopsBJK";
     els.wifiSsid.textContent = wifi.ssid || "ChopsBJK";
     els.wifiPassword.textContent = wifi.password || "Chops2009";
-    els.wifiNote.textContent = wifi.note || "Ücretsiz misafir Wi-Fi ağı";
+    els.wifiNote.textContent =
+      state.lang === "en" ? "Free guest Wi-Fi network" : wifi.note || "Ücretsiz misafir Wi-Fi ağı";
+
+    // Payments
+    const payMethods =
+      state.lang === "en"
+        ? t("defaultPayments")
+        : Array.isArray(payments.methods) && payments.methods.length
+          ? payments.methods
+          : t("defaultPayments");
+    els.paymentsNote.textContent =
+      state.lang === "en" ? t("defaultPaymentsNote") : payments.note || t("defaultPaymentsNote");
+    renderPaymentChips(els.aboutPaymentChips, payMethods);
+    renderPaymentChips(els.footerPaymentChips, payMethods);
 
     // About & Map
     els.aboutVenueTitle.textContent = about.title || `${venue.name} Hakkında`;
@@ -802,15 +1159,24 @@
       li.textContent = h;
       els.aboutHighlights.appendChild(li);
     }
-    els.aboutHours.textContent = venue.hours || "Her gün 09:00 – 02:00";
     els.aboutAddress.textContent = venue.address || "";
     els.aboutMapsLink.href = venue.mapsUrl || FALLBACK_SETTINGS.venue.mapsUrl;
 
-    // Google Reviews
+    // Reviews & Feedback links (Google, TripAdvisor, Ekşi Sözlük)
     const revItems = Array.isArray(reviews.items) ? reviews.items : [];
+    const googleUrl = reviews.googleUrl || venue.mapsUrl || FALLBACK_SETTINGS.reviews.googleUrl;
+    const tripUrl = reviews.tripadvisorUrl || FALLBACK_SETTINGS.reviews.tripadvisorUrl;
+    const eksiUrl = reviews.eksiUrl || FALLBACK_SETTINGS.reviews.eksiUrl;
+
     els.reviewsRating.textContent = Number(reviews.rating || 4.2).toFixed(1);
-    els.reviewsSummarySub.textContent = `${revItems.length} öne çıkan misafir yorumu (açmak için dokunun)`;
-    els.reviewsGoogleLink.href = reviews.googleUrl || venue.mapsUrl || FALLBACK_SETTINGS.reviews.googleUrl;
+    els.reviewsSummarySub.textContent = t("reviewsSub")(revItems.length);
+    els.reviewsGoogleLink.href = googleUrl;
+    els.reviewsTripadvisorLink.href = tripUrl;
+    els.reviewsEksiLink.href = eksiUrl;
+    els.gxGoogleLink.href = googleUrl;
+    els.gxTripadvisorLink.href = tripUrl;
+    els.gxEksiLink.href = eksiUrl;
+
     els.reviewsList.innerHTML = "";
     for (const r of revItems) {
       const card = document.createElement("article");
@@ -820,7 +1186,7 @@
       card.innerHTML = `
         <div class="review-head">
           <span class="review-author"></span>
-          <span class="review-stars" aria-label="${starsCount} yıldız">${stars}</span>
+          <span class="review-stars" aria-label="${starsCount} / 5">${stars}</span>
         </div>
         <p class="review-text"></p>
       `;
@@ -830,8 +1196,19 @@
     }
   }
 
+  function updateStatsLabel() {
+    if (!state.data) return;
+    const catCount = state.data.stats
+      ? state.data.stats.categories
+      : (state.data.categories || []).length;
+    const itemCount = state.data.stats
+      ? state.data.stats.items
+      : (state.data.categories || []).reduce((acc, c) => acc + (c.items || []).length, 0);
+    els.heroStats.textContent = `${catCount} ${t("unitCategory")} · ${itemCount} ${t("unitItem")}`;
+  }
+
   /* ========================================================
-     9. Mobile Full-Screen Search Sheet
+     10. Mobile Full-Screen Search Sheet
      ======================================================== */
   function renderSearchSheet(rawQuery) {
     const q = String(rawQuery || "").trim();
@@ -856,8 +1233,8 @@
 
     els.sheetResultMeta.hidden = false;
     els.sheetResultMeta.textContent = matches.length
-      ? `"${q}" için ${matches.length} sonuç bulundu`
-      : `"${q}" için eşleşen ürün bulunamadı`;
+      ? t("resultsFound")(q, matches.length)
+      : t("resultsNone")(q);
 
     els.sheetResults.innerHTML = "";
     const frag = document.createDocumentFragment();
@@ -896,7 +1273,7 @@
       const addBtn = document.createElement("button");
       addBtn.type = "button";
       addBtn.className = "quick-add";
-      addBtn.setAttribute("aria-label", `${m.item.name} listeme ekle`);
+      addBtn.setAttribute("aria-label", `${m.item.name} +`);
       addBtn.innerHTML =
         '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
       addBtn.addEventListener("click", (ev) => {
@@ -932,7 +1309,7 @@
   }
 
   /* ========================================================
-     10. Main Menu Rendering
+     11. Main Menu Rendering + Category Surf Navigation
      ======================================================== */
   function getFilteredCategories() {
     if (!state.data) return [];
@@ -957,6 +1334,35 @@
     return result;
   }
 
+  function renderCategorySurfBar(allGroupCats) {
+    if (!state.activeCategory || allGroupCats.length < 2) {
+      els.catSurfNav.hidden = true;
+      return;
+    }
+    const idx = allGroupCats.findIndex((c) => c.id === state.activeCategory);
+    if (idx === -1) {
+      els.catSurfNav.hidden = true;
+      return;
+    }
+    const prevCat = allGroupCats[(idx - 1 + allGroupCats.length) % allGroupCats.length];
+    const nextCat = allGroupCats[(idx + 1) % allGroupCats.length];
+
+    els.catSurfNav.hidden = false;
+    els.surfPrev.innerHTML = `<span class="surf-dir">${t("prevCat")}</span><span class="surf-name"></span>`;
+    els.surfPrev.querySelector(".surf-name").textContent = prevCat.title;
+    els.surfPrev.onclick = () => {
+      pushViewState({ category: prevCat.id, overlay: null });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    els.surfNext.innerHTML = `<span class="surf-dir">${t("nextCat")}</span><span class="surf-name"></span>`;
+    els.surfNext.querySelector(".surf-name").textContent = nextCat.title;
+    els.surfNext.onclick = () => {
+      pushViewState({ category: nextCat.id, overlay: null });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  }
+
   function renderMenu() {
     if (!state.data) return;
     const allGroupCats = state.data.categories.filter((c) => {
@@ -964,9 +1370,10 @@
       return state.group === "all" || grp === state.group;
     });
 
-    // Category pill rail (always lists categories in the current group)
     els.catRail.innerHTML = "";
     const railFrag = document.createDocumentFragment();
+    let activePillEl = null;
+
     allGroupCats.forEach((cat, idx) => {
       const pill = document.createElement("button");
       pill.type = "button";
@@ -977,15 +1384,18 @@
       pill.innerHTML = `<span class="cat-pill-name"></span><span class="cat-pill-count">${cat.items.length}</span>`;
       pill.querySelector(".cat-pill-name").textContent = cat.title;
       pill.addEventListener("click", () => {
-        // Focusing a category pushes a history state so phone Back returns to full menu!
         pushViewState({ category: cat.id, overlay: null });
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+      if (isSelected) activePillEl = pill;
       railFrag.appendChild(pill);
     });
     els.catRail.appendChild(railFrag);
 
-    // Active category focus bar
+    if (activePillEl && state.activeCategory) {
+      activePillEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
     if (state.activeCategory) {
       const focused = state.categoriesById.get(state.activeCategory);
       els.activeCatBar.hidden = false;
@@ -993,6 +1403,8 @@
     } else {
       els.activeCatBar.hidden = true;
     }
+
+    renderCategorySurfBar(allGroupCats);
 
     const cats = getFilteredCategories();
     els.menuSections.innerHTML = "";
@@ -1013,7 +1425,7 @@
 
       const header = document.createElement("div");
       header.className = "section-header";
-      header.innerHTML = `<h2 class="section-title"></h2><span class="section-count">${cat.items.length} ürün</span>`;
+      header.innerHTML = `<h2 class="section-title"></h2><span class="section-count">${cat.items.length} ${t("unitItem")}</span>`;
       header.querySelector(".section-title").textContent = cat.title;
       section.appendChild(header);
 
@@ -1052,7 +1464,7 @@
         const addBtn = document.createElement("button");
         addBtn.type = "button";
         addBtn.className = "quick-add";
-        addBtn.setAttribute("aria-label", `${item.name} listeme ekle`);
+        addBtn.setAttribute("aria-label", `${item.name} +`);
         addBtn.innerHTML =
           '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
         addBtn.addEventListener("click", (ev) => {
@@ -1103,7 +1515,7 @@
   }
 
   /* ========================================================
-     11. Event Listeners
+     12. Event Listeners
      ======================================================== */
   els.brandHome.addEventListener("click", (e) => {
     e.preventDefault();
@@ -1123,15 +1535,6 @@
 
   els.activeCatBack.addEventListener("click", () => {
     goBackOrReset({ category: null });
-  });
-
-  // Desktop inline search + mobile tap opens full-screen search sheet
-  els.searchInput.addEventListener("focus", () => {
-    if (window.innerWidth < 768) {
-      els.searchInput.blur();
-      els.sheetSearchInput.value = state.query;
-      pushViewState({ overlay: "search" });
-    }
   });
 
   els.searchInput.addEventListener("input", () => {
@@ -1180,10 +1583,14 @@
     renderMenu();
   });
 
-  // Tray & About overlays
+  // Tray & Waiter Mode
   els.trayToggle.addEventListener("click", () => {
     if (els.trayDrawer.hidden) pushViewState({ overlay: "tray" });
     else goBackOrReset({ overlay: null });
+  });
+  els.floatingTrayBtn.addEventListener("click", () => pushViewState({ overlay: "tray" }));
+  els.trayWaiterBtn.addEventListener("click", () => {
+    if (Object.keys(state.tray).length) pushViewState({ overlay: "waiter" });
   });
   els.trayBackdrop.addEventListener("click", () => goBackOrReset({ overlay: null }));
   els.trayClose.addEventListener("click", () => goBackOrReset({ overlay: null }));
@@ -1191,12 +1598,20 @@
     state.tray = {};
     saveTray();
     renderTray();
-    showToast("Seçim listeniz temizlendi");
+    showToast(t("toastCleared"));
   });
 
+  // About / Reviews
   els.aboutToggle.addEventListener("click", () => pushViewState({ overlay: "about" }));
   els.mapQuickBtn.addEventListener("click", () => pushViewState({ overlay: "about" }));
   els.footerAboutBtn.addEventListener("click", () => pushViewState({ overlay: "about" }));
+  els.gxReadReviewsBtn.addEventListener("click", () => {
+    pushViewState({ overlay: "about" });
+    els.reviewsDetails.open = true;
+    requestAnimationFrame(() => {
+      els.reviewsDetails.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
   els.aboutBackdrop.addEventListener("click", () => goBackOrReset({ overlay: null }));
   els.aboutClose.addEventListener("click", () => goBackOrReset({ overlay: null }));
 
@@ -1204,7 +1619,7 @@
   els.copyWifiBtn.addEventListener("click", copyWifiPassword);
 
   /* ========================================================
-     12. Data Bootstrap (API Primary -> Static JSON Fallback)
+     13. Data Bootstrap
      ======================================================== */
   async function loadMenuData() {
     try {
@@ -1215,12 +1630,10 @@
           return await res.json();
         }
       }
-    } catch {
-      // Static hosting fallback (e.g. GitHub Pages)
-    }
+    } catch {}
 
     const staticRes = await fetch("data/menu.json");
-    if (!staticRes.ok) throw new Error("Menü verisi yüklenemedi");
+    if (!staticRes.ok) throw new Error("Menu load failed");
     const json = await staticRes.json();
     return {
       ...json,
@@ -1230,6 +1643,7 @@
   }
 
   async function init() {
+    applyLanguage();
     try {
       const payload = await loadMenuData();
       state.data = payload;
@@ -1246,10 +1660,7 @@
       }
 
       renderSettings();
-      if (payload.stats) {
-        els.heroStats.textContent = `${payload.stats.categories} kategori · ${payload.stats.items} ürün`;
-      }
-
+      updateStatsLabel();
       els.loadingState.hidden = true;
       renderMenu();
 
@@ -1271,7 +1682,7 @@
         }
       }
     } catch (err) {
-      els.loadingState.textContent = "Menü yüklenirken bir sorun oluştu. Lütfen sayfayı yenileyin.";
+      els.loadingState.textContent = t("loadError");
       console.error(err);
     }
   }

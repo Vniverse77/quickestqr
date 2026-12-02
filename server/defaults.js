@@ -4,7 +4,8 @@ export const DEFAULT_SETTINGS = {
     subtitle: "Cafe & Pub",
     address: "Cihannüma Mah., Barbaros Bulvarı No: 67, 34353 Beşiktaş / İstanbul",
     phone: "+90 212 258 31 79",
-    hours: "Her gün 09:00 – 02:00",
+    hours: "Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00",
+    hoursEn: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
     coverImage: "https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png",
     mapsQuery: "Chops Bistro Beşiktaş Cafe & Pub, Barbaros Bulvarı No:67, Beşiktaş, İstanbul",
     mapsUrl:
@@ -17,22 +18,36 @@ export const DEFAULT_SETTINGS = {
     password: "Chops2009",
     note: "Ücretsiz misafir Wi-Fi ağı",
   },
+  payments: {
+    methods: [
+      "Kredi / Banka Kartı",
+      "Nakit",
+      "Pluxee (Sodexo)",
+      "Setcard",
+      "Sodexo",
+    ],
+    note: "Temassız ödeme ve yemek kartları geçerlidir.",
+  },
   about: {
     title: "Chops Bistro Beşiktaş Hakkında",
     description:
-      "Barbaros Bulvarı üzerinde, Beşiktaş'ın enerjisini sıcak bir bistro ve pub atmosferiyle buluşturan Chops; kahvaltıdan el yapımı burgerlere, özel imza kokteyllerden maç yayını keyfine kadar günün her saati yanınızda.",
+      "Barbaros Bulvarı üzerinde, Beşiktaş'ın enerjisini sıcak bir bistro ve pub atmosferiyle buluşturan Chops; el yapımı burgerlerden özel imza kokteyllere, fıçı biralardan maç yayını keyfine kadar her gün yanınızda.",
     highlights: [
-      "Barbaros Bulvarı'nda merkezi konum",
-      "Geniş ekranlarla canlı maç yayınları",
-      "İmza kokteyller ve zengin pub menüsü",
+      "Hafta içi 12:00–02:00, hafta sonu 12:00–03:00 açık",
+      "Barbaros Bulvarı'nda merkezi konum ve geniş ekran maç yayınları",
+      "Kredi/banka kartı, nakit, Pluxee, Setcard ve Sodexo geçerlidir",
       "Ücretsiz yüksek hızlı Wi-Fi (ChopsBJK)",
     ],
   },
   reviews: {
     rating: 4.2,
-    reviewCountLabel: "Google Yorumları",
+    reviewCountLabel: "Misafir Yorumları",
     googleUrl:
       "https://www.google.com/maps/search/?api=1&query=Chops+Bistro+Besiktas+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
+    tripadvisorUrl:
+      "https://www.tripadvisor.com.tr/Search?q=Chops+Cafe+Pub+Besiktas+Istanbul",
+    eksiUrl:
+      "https://eksisozluk.com/?q=chops+cafe+pub",
     items: [
       {
         id: "rev-1",
@@ -63,7 +78,7 @@ export const DEFAULT_CAMPAIGNS = [
   {
     title: "Chops'ta Akşam & Maç Keyfi",
     subtitle: "İmza kokteyller ve paylaşmalık pub tabakları sizi bekliyor",
-    body: "Menüdeki güncel kampanyaları, günün öne çıkanlarını ve maç günü fırsatlarını buradan takip edebilirsiniz. (Bu pop-up'ı Admin Panel > Kampanyalar bölümünden dilediğiniz an düzenleyebilir veya kapatabilirsiniz.)",
+    body: "Hafta içi 02:00'ye, hafta sonu 03:00'e kadar açığız. Menüdeki güncel kampanyaları ve maç günü fırsatlarını buradan takip edebilirsiniz.",
     badge: "Öne Çıkan",
     image_url: "",
     cta_label: "Kokteylleri Keşfet",
@@ -76,7 +91,15 @@ export const DEFAULT_CAMPAIGNS = [
 
 export function classifyCategory(title) {
   const t = String(title || "").toLocaleLowerCase("tr-TR");
-  if (t.includes("kokteyl") || t.includes("cocktail") || t.includes("mocktail")) {
+  if (
+    t.includes("kokteyl") ||
+    t.includes("cocktail") ||
+    t.includes("coktail") ||
+    t.includes("coctail") ||
+    t.includes("mocktail") ||
+    t.includes("universal") ||
+    t.includes("evrensel")
+  ) {
     return "cocktails";
   }
   if (
@@ -100,6 +123,7 @@ export function classifyCategory(title) {
     t.includes("likör") ||
     t.includes("liqueur") ||
     t.includes("shot") ||
+    t.includes("shut") ||
     t.includes("konyak") ||
     t.includes("cognac") ||
     t.includes("alkol") ||
@@ -107,7 +131,9 @@ export function classifyCategory(title) {
     t.includes("aperol") ||
     t.includes("campari") ||
     t.includes("şampanya") ||
-    t.includes("prosecco")
+    t.includes("prosecco") ||
+    t.includes("kampanyalar") ||
+    t.includes("special offers")
   ) {
     return "bar";
   }

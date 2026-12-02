@@ -157,6 +157,20 @@
             <button type="submit" class="primary-btn">Wi-Fi Bilgilerini Kaydet</button>
           </form>
 
+          <!-- Payments -->
+          <form class="admin-card admin-form" id="form-payments">
+            <h2>Ödeme Seçenekleri</h2>
+            <label class="field">
+              <span>Geçerli Ödeme Yöntemleri (her satıra bir tane)</span>
+              <textarea id="set-pay-methods" rows="5" placeholder="Kredi / Banka Kartı&#10;Nakit&#10;Pluxee (Sodexo)&#10;Setcard&#10;Sodexo"></textarea>
+            </label>
+            <label class="field">
+              <span>Ödeme Notu</span>
+              <input type="text" id="set-pay-note">
+            </label>
+            <button type="submit" class="primary-btn">Ödeme Seçeneklerini Kaydet</button>
+          </form>
+
           <!-- Venue & Map -->
           <form class="admin-card admin-form" id="form-venue">
             <h2>Mekan &amp; Harita Bilgileri</h2>
@@ -177,8 +191,12 @@
               <input type="text" id="set-venue-phone">
             </label>
             <label class="field">
-              <span>Çalışma Saatleri</span>
-              <input type="text" id="set-venue-hours">
+              <span>Çalışma Saatleri (TR)</span>
+              <input type="text" id="set-venue-hours" placeholder="Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00">
+            </label>
+            <label class="field">
+              <span>Çalışma Saatleri (EN)</span>
+              <input type="text" id="set-venue-hours-en" placeholder="Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00">
             </label>
             <label class="field">
               <span>Google Haritalar Yol Tarifi Linki</span>
@@ -223,7 +241,17 @@
                   <input type="url" id="set-rev-url" required>
                 </label>
               </div>
-              <button type="submit" class="secondary-btn">Puan &amp; Linki Kaydet</button>
+              <div class="two-col">
+                <label class="field">
+                  <span>TripAdvisor Linki</span>
+                  <input type="url" id="set-rev-tripadvisor">
+                </label>
+                <label class="field">
+                  <span>Ekşi Sözlük Linki</span>
+                  <input type="url" id="set-rev-eksi">
+                </label>
+              </div>
+              <button type="submit" class="secondary-btn">Puan &amp; Platform Linklerini Kaydet</button>
             </form>
 
             <hr class="admin-divider">

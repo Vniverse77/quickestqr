@@ -214,10 +214,14 @@ async function handleApi(req, res, url) {
   const method = req.method || "GET";
 
   // Health
-  if (method === "GET" && pathname === "/api/health") {
+  if ((method === "GET" || method === "HEAD") && pathname === "/api/health") {
     const { rows } = await pool.query(
       "SELECT (SELECT COUNT(*)::int FROM categories) AS categories, (SELECT COUNT(*)::int FROM items) AS items"
     );
+    if (method === "HEAD") {
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+      return res.end();
+    }
     return sendJson(res, 200, { ok: true, ...rows[0] });
   }
 
@@ -527,8 +531,8 @@ async function handleApi(req, res, url) {
       }
     }
 
-    // Settings update (venue, wifi, about, reviews)
-    const setMatch = pathname.match(/^\/api\/admin\/settings\/(venue|wifi|about|reviews)$/);
+    // Settings update (venue, wifi, payments, about, reviews)
+    const setMatch = pathname.match(/^\/api\/admin\/settings\/(venue|wifi|payments|about|reviews)$/);
     if (setMatch && method === "PUT") {
       const key = setMatch[1];
       const value = await readJsonBody(req);

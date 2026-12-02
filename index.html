@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14110f">
-  <title>Chops Bistro Beşiktaş — Dijital Menü</title>
-  <meta name="description" content="Chops Bistro Beşiktaş Cafe & Pub dijital QR menüsü. Sistem temasına uyumlu hızlı menü, kampanyalar, Wi-Fi ve konum bilgileri.">
+  <title>Chops Bistro Beşiktaş — QuickestQR</title>
+  <meta name="description" content="Chops Bistro Beşiktaş Cafe & Pub dijital QR menüsü. Sistem teması ve diline uyumlu hızlı menü, kampanyalar, Wi-Fi, ödeme seçenekleri ve konum bilgileri.">
 
   <script>
     (function () {
@@ -26,11 +26,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#menu-content">Menüye atla</a>
+  <!-- Subtle Eagle Emblem Watermark (non-intrusive background identity) -->
+  <div class="eagle-watermark" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#menu-content" data-i18n="skipToMenu">Menüye atla</a>
 
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand" id="brand-home" aria-label="Chops Bistro Beşiktaş ana menü">
+      <a href="#top" class="brand" id="brand-home" aria-label="Chops Bistro Beşiktaş">
         <span class="brand-mark" aria-hidden="true">C</span>
         <span class="brand-text">
           <span class="brand-name" id="brand-name">Chops Bistro</span>
@@ -50,7 +53,7 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2Z"></path>
           </svg>
-          <span class="btn-label">Kampanya</span>
+          <span class="btn-label" data-i18n="campaigns">Kampanya</span>
         </button>
 
         <button type="button" class="icon-btn desktop-only-btn" id="about-toggle" aria-label="Hakkımızda, Wi-Fi ve Harita">
@@ -59,7 +62,11 @@
             <path d="M12 16v-4"></path>
             <path d="M12 8h.01"></path>
           </svg>
-          <span class="btn-label">Hakkımızda</span>
+          <span class="btn-label" data-i18n="about">Hakkımızda</span>
+        </button>
+
+        <button type="button" class="icon-btn lang-btn" id="lang-toggle" aria-label="Dil değiştir">
+          <span id="lang-label">TR</span>
         </button>
 
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir: Sistem" title="Tema: Sistem">
@@ -72,7 +79,7 @@
             <path d="M6 8h12l-1 12H7L6 8Z"></path>
             <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
           </svg>
-          <span class="tray-label">Listem</span>
+          <span class="tray-label" data-i18n="myList">Listem</span>
           <span class="tray-count" id="tray-count">0</span>
         </button>
       </div>
@@ -96,18 +103,18 @@
         <p class="hero-eyebrow" id="hero-eyebrow">Cafe &amp; Pub · Dijital Menü</p>
         <h1 id="hero-title">Chops Bistro Beşiktaş</h1>
         <div class="hero-meta">
-          <span class="meta-item" id="hero-address-short">
+          <span class="meta-item" id="hero-hours">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"></path>
-              <circle cx="12" cy="11" r="2.2"></circle>
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
             </svg>
-            Barbaros Bulvarı, Beşiktaş
+            <span id="hero-hours-text">Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00</span>
           </span>
           <a class="meta-item meta-link" id="hero-phone" href="tel:+902122583179">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"></path>
             </svg>
-            +90 212 258 31 79
+            <span id="hero-phone-text">+90 212 258 31 79</span>
           </a>
           <span class="meta-item" id="hero-stats">50 kategori · 337 ürün</span>
         </div>
@@ -128,14 +135,14 @@
               <line x1="9" y1="3" x2="9" y2="18"></line>
               <line x1="15" y1="6" x2="15" y2="21"></line>
             </svg>
-            <span>Konum &amp; Hakkımızda</span>
+            <span data-i18n="locationAndAbout">Konum · Ödeme · Hakkımızda</span>
           </button>
 
           <button type="button" class="quick-chip" id="campaign-quick-btn" hidden>
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2Z"></path>
             </svg>
-            <span>Kampanyalar</span>
+            <span data-i18n="campaignsLong">Kampanyalar</span>
           </button>
         </div>
       </div>
@@ -145,7 +152,7 @@
   <div class="controls-sticky" id="controls">
     <div class="container controls-inner">
       <div class="search-row">
-        <div class="search-box" id="inline-search-box">
+        <div class="search-box desktop-search-box" id="inline-search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
@@ -165,11 +172,11 @@
         </div>
 
         <nav class="group-tabs" id="group-tabs" aria-label="Menü grupları" role="tablist">
-          <button type="button" class="group-tab is-active" data-group="all" role="tab" aria-selected="true">Tümü</button>
-          <button type="button" class="group-tab" data-group="food" role="tab" aria-selected="false">Mutfak</button>
-          <button type="button" class="group-tab" data-group="drinks" role="tab" aria-selected="false">İçecekler</button>
-          <button type="button" class="group-tab" data-group="cocktails" role="tab" aria-selected="false">Kokteyller</button>
-          <button type="button" class="group-tab" data-group="bar" role="tab" aria-selected="false">Bar &amp; Şarap</button>
+          <button type="button" class="group-tab is-active" data-group="all" role="tab" aria-selected="true" data-i18n="groupAll">Tümü</button>
+          <button type="button" class="group-tab" data-group="food" role="tab" aria-selected="false" data-i18n="groupFood">Mutfak</button>
+          <button type="button" class="group-tab" data-group="drinks" role="tab" aria-selected="false" data-i18n="groupDrinks">İçecekler</button>
+          <button type="button" class="group-tab" data-group="cocktails" role="tab" aria-selected="false" data-i18n="groupCocktails">Kokteyller</button>
+          <button type="button" class="group-tab" data-group="bar" role="tab" aria-selected="false" data-i18n="groupBar">Bar &amp; Şarap</button>
         </nav>
       </div>
 
@@ -180,7 +187,7 @@
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"></path>
           </svg>
-          <span>Tüm Kategoriler</span>
+          <span data-i18n="allCategories">Tüm Kategoriler</span>
         </button>
         <span class="active-cat-name" id="active-cat-name"></span>
       </div>
@@ -188,31 +195,86 @@
   </div>
 
   <main id="menu-content" class="container menu-main">
-    <div id="loading-state" class="loading-state" role="status" aria-live="polite">
+    <div id="loading-state" class="loading-state" role="status" aria-live="polite" data-i18n="loading">
       Menü yükleniyor...
     </div>
 
     <div id="empty-state" class="empty-state" hidden>
-      <p class="empty-title">Aramanıza uygun ürün bulunamadı</p>
-      <p class="empty-sub">Farklı bir kelime deneyin veya filtreyi sıfırlayın.</p>
-      <button type="button" class="reset-btn" id="reset-filters">Filtreyi Temizle</button>
+      <p class="empty-title" data-i18n="emptyTitle">Aramanıza uygun ürün bulunamadı</p>
+      <p class="empty-sub" data-i18n="emptySub">Farklı bir kelime deneyin veya filtreyi sıfırlayın.</p>
+      <button type="button" class="reset-btn" id="reset-filters" data-i18n="resetFilter">Filtreyi Temizle</button>
     </div>
 
     <div id="menu-sections" class="menu-sections"></div>
+
+    <!-- Category Surf Prev / Next bar when focused on a single category -->
+    <div class="cat-surf-nav" id="cat-surf-nav" hidden>
+      <button type="button" class="surf-btn" id="surf-prev"></button>
+      <button type="button" class="surf-btn surf-btn-next" id="surf-next"></button>
+    </div>
+
+    <!-- Guest Feedback & Payment Strip at bottom of menu -->
+    <section class="guest-experience-card" aria-label="Geri Bildirim ve Ödeme Seçenekleri">
+      <div class="gx-block">
+        <p class="gx-eyebrow" data-i18n="feedbackEyebrow">GÖRÜŞLERİNİZ BİZİM İÇİN DEĞERLİ</p>
+        <h2 class="gx-title" data-i18n="feedbackTitle">Deneyiminizi Paylaşın</h2>
+        <p class="gx-sub" data-i18n="feedbackSub">
+          Yemeğiniz ve içeceğiniz bittiğinde birkaç saniyenizi ayırıp yorum bırakmanız bizi çok mutlu eder. Diğer misafirlerimizin yorumlarını Hakkımızda bölümünde inceleyebilirsiniz.
+        </p>
+        <div class="review-platform-links">
+          <a class="platform-btn platform-btn-primary" id="gx-google-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="rateGoogle">Google'da Yorum Yap</span>
+          </a>
+          <a class="platform-btn" id="gx-tripadvisor-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="rateTripadvisor">TripAdvisor'da Değerlendir</span>
+          </a>
+          <a class="platform-btn" id="gx-eksi-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="rateEksi">Ekşi Sözlük'te Yaz</span>
+          </a>
+          <button type="button" class="platform-btn" id="gx-read-reviews-btn">
+            <span data-i18n="readGuestReviews">Misafir Yorumlarını Oku</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gx-divider"></div>
+
+      <div class="gx-block">
+        <p class="gx-eyebrow" data-i18n="paymentsEyebrow">ÖDEME SEÇENEKLERİ</p>
+        <div class="payment-chips" id="footer-payment-chips"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <strong id="footer-venue-name">Chops Bistro Beşiktaş</strong>
-        <p class="footer-note">Fiyatlara KDV dahildir. Masa seçimleriniz yalnızca tahmin amaçlıdır; siparişinizi garsonunuza iletebilirsiniz.</p>
+        <p class="footer-note" data-i18n="footerNote">Fiyatlara KDV dahildir. Seçim listenizi garsona göstererek siparişinizi hızlıca iletebilirsiniz.</p>
       </div>
-      <div class="footer-links">
-        <button type="button" class="footer-link-btn" id="footer-about-btn">Hakkımızda · Wi-Fi · Harita</button>
-        <a class="footer-admin-link" href="/admin">Yönetici Girişi</a>
+      <div class="footer-right">
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" id="footer-about-btn" data-i18n="footerAbout">Hakkımızda · Wi-Fi · Harita</button>
+          <a class="footer-admin-link" href="/admin" data-i18n="adminLogin">Yönetici Girişi</a>
+        </div>
+        <p class="v77-signature">
+          <span data-i18n="craftedBy">QuickestQR · Tasarım ve yazılım:</span>
+          <a href="https://vniverse77.com" target="_blank" rel="noopener noreferrer">Vniverse77 (vniverse77.com)</a>
+        </p>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Floating Tray Bar (appears once items are added) -->
+  <div class="floating-tray-bar" id="floating-tray-bar" hidden>
+    <button type="button" class="floating-tray-inner" id="floating-tray-btn">
+      <div class="floating-tray-left">
+        <span class="floating-count" id="floating-tray-count">0</span>
+        <span class="floating-label" id="floating-tray-label">Listem · Garsona Göster</span>
+      </div>
+      <strong class="floating-total" id="floating-tray-total">₺0.00</strong>
+    </button>
+  </div>
 
   <!-- Mobile Full-Screen Search Sheet -->
   <div class="sheet-overlay" id="search-sheet" hidden role="dialog" aria-modal="true" aria-label="Menüde ara">
@@ -241,17 +303,8 @@
 
       <div class="search-sheet-body">
         <div class="quick-terms" id="quick-terms">
-          <p class="quick-terms-label">Hızlı Aramalar</p>
-          <div class="quick-terms-list">
-            <button type="button" class="term-chip" data-term="Burger">Burger</button>
-            <button type="button" class="term-chip" data-term="Bira">Bira</button>
-            <button type="button" class="term-chip" data-term="Kokteyl">Kokteyl</button>
-            <button type="button" class="term-chip" data-term="Tost">Tost</button>
-            <button type="button" class="term-chip" data-term="Makarna">Makarna</button>
-            <button type="button" class="term-chip" data-term="Salata">Salata</button>
-            <button type="button" class="term-chip" data-term="Kahve">Kahve</button>
-            <button type="button" class="term-chip" data-term="Tatlı">Tatlı</button>
-          </div>
+          <p class="quick-terms-label" data-i18n="quickSearches">Hızlı Aramalar</p>
+          <div class="quick-terms-list" id="quick-terms-list"></div>
         </div>
 
         <p class="search-result-meta" id="sheet-result-meta" hidden></p>
@@ -277,8 +330,33 @@
         <p class="modal-desc" id="modal-desc"></p>
         <div class="modal-foot">
           <span class="modal-price" id="modal-price"></span>
-          <button type="button" class="primary-btn" id="modal-add-btn">Listeme Ekle</button>
+          <button type="button" class="primary-btn" id="modal-add-btn" data-i18n="addToList">Listeme Ekle</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Waiter Order Card Modal (Show to Waiter in large crisp print) -->
+  <dialog class="waiter-modal" id="waiter-modal" aria-labelledby="waiter-heading">
+    <div class="waiter-shell">
+      <div class="waiter-head">
+        <div>
+          <p class="modal-cat" data-i18n="waiterModeEyebrow">GARSONA GÖSTER</p>
+          <h2 id="waiter-heading" data-i18n="waiterModeTitle">Sipariş Listem</h2>
+        </div>
+        <button type="button" class="icon-btn" id="waiter-close" aria-label="Kapat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="waiter-list" id="waiter-list"></div>
+      <div class="waiter-foot">
+        <div class="tray-total-row">
+          <span data-i18n="estimatedTotal">Tahmini Toplam</span>
+          <strong id="waiter-total">₺0.00</strong>
+        </div>
+        <button type="button" class="secondary-btn" id="waiter-done-btn" data-i18n="backToMenu">Menüye Dön</button>
       </div>
     </div>
   </dialog>
@@ -301,19 +379,19 @@
         <p class="campaign-text" id="campaign-text"></p>
         <div class="campaign-actions">
           <button type="button" class="primary-btn" id="campaign-cta" hidden></button>
-          <button type="button" class="secondary-btn" id="campaign-dismiss">Menüye Devam Et</button>
+          <button type="button" class="secondary-btn" id="campaign-dismiss" data-i18n="continueMenu">Menüye Devam Et</button>
         </div>
         <div class="campaign-pager" id="campaign-pager" hidden></div>
       </div>
     </div>
   </dialog>
 
-  <!-- About / Wi-Fi / Map / Google Reviews Sheet -->
+  <!-- About / Wi-Fi / Payments / Map / Reviews Sheet -->
   <div class="drawer" id="about-drawer" hidden>
     <div class="drawer-backdrop" id="about-backdrop"></div>
     <aside class="drawer-panel drawer-panel-wide" role="dialog" aria-modal="true" aria-labelledby="about-heading">
       <div class="drawer-head">
-        <h2 id="about-heading">Hakkımızda &amp; Bilgiler</h2>
+        <h2 id="about-heading" data-i18n="aboutHeading">Hakkımızda &amp; Bilgiler</h2>
         <button type="button" class="icon-btn" id="about-close" aria-label="Kapat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
@@ -323,7 +401,7 @@
 
       <div class="drawer-body about-body">
         <!-- Wi-Fi Card -->
-        <section class="info-card wifi-card" aria-label="Wi-Fi Bilgileri">
+        <section class="info-card wifi-card" aria-label="Wi-Fi">
           <div class="info-card-head">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
@@ -331,24 +409,31 @@
               <line x1="12" y1="20" x2="12.01" y2="20"></line>
             </svg>
             <div>
-              <h3>Misafir Wi-Fi</h3>
+              <h3 data-i18n="guestWifi">Misafir Wi-Fi</h3>
               <p class="info-sub" id="wifi-note">Ücretsiz misafir Wi-Fi ağı</p>
             </div>
           </div>
           <div class="wifi-grid">
             <div class="wifi-field">
-              <span class="wifi-label">Ağ Adı</span>
+              <span class="wifi-label" data-i18n="wifiName">Ağ Adı</span>
               <strong class="wifi-value" id="wifi-ssid">ChopsBJK</strong>
             </div>
             <div class="wifi-field">
-              <span class="wifi-label">Şifre</span>
+              <span class="wifi-label" data-i18n="wifiPass">Şifre</span>
               <strong class="wifi-value" id="wifi-password">Chops2009</strong>
             </div>
           </div>
-          <button type="button" class="primary-btn full-width" id="copy-wifi-btn">Wi-Fi Şifresini Kopyala</button>
+          <button type="button" class="primary-btn full-width" id="copy-wifi-btn" data-i18n="copyWifi">Wi-Fi Şifresini Kopyala</button>
         </section>
 
-        <!-- About Venue -->
+        <!-- Payment Options Card -->
+        <section class="info-card" aria-label="Ödeme Seçenekleri">
+          <h3 data-i18n="paymentsTitle">Ödeme Seçenekleri</h3>
+          <p class="about-desc" id="payments-note"></p>
+          <div class="payment-chips" id="about-payment-chips"></div>
+        </section>
+
+        <!-- About Venue & Hours -->
         <section class="info-card" aria-label="Mekan Hakkında">
           <h3 id="about-venue-title">Chops Bistro Beşiktaş Hakkında</h3>
           <p class="about-desc" id="about-venue-desc"></p>
@@ -361,7 +446,7 @@
 
         <!-- Map & Location -->
         <section class="info-card" aria-label="Konum ve Harita">
-          <h3>Konum &amp; Harita</h3>
+          <h3 data-i18n="locationAndMap">Konum &amp; Harita</h3>
           <p class="about-address" id="about-address"></p>
           <div class="map-frame-wrap">
             <iframe
@@ -372,18 +457,18 @@
               allowfullscreen
             ></iframe>
           </div>
-          <a class="secondary-btn full-width" id="about-maps-link" href="#" target="_blank" rel="noopener noreferrer">
+          <a class="secondary-btn full-width" id="about-maps-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="getDirections">
             Google Haritalar'da Yol Tarifi Al
           </a>
         </section>
 
-        <!-- Google Reviews (inside About) -->
-        <section class="info-card" aria-label="Google Yorumları">
-          <details class="reviews-details" id="reviews-details">
+        <!-- Guest Reviews & Feedback (Google + TripAdvisor + Ekşi Sözlük) -->
+        <section class="info-card" aria-label="Misafir Yorumları">
+          <details class="reviews-details" id="reviews-details" open>
             <summary class="reviews-summary">
               <div>
-                <h3>Google Yorumları</h3>
-                <p class="info-sub" id="reviews-summary-sub">Misafir değerlendirmelerini gör</p>
+                <h3 data-i18n="guestReviewsHeading">Misafir Yorumları &amp; Değerlendirme</h3>
+                <p class="info-sub" id="reviews-summary-sub">Geri bildiriminiz bizim için çok önemli</p>
               </div>
               <div class="rating-pill">
                 <span class="rating-star" aria-hidden="true">★</span>
@@ -392,10 +477,27 @@
               </div>
             </summary>
             <div class="reviews-list" id="reviews-list"></div>
-            <a class="secondary-btn full-width" id="reviews-google-link" href="#" target="_blank" rel="noopener noreferrer">
-              Google'da Tüm Yorumları Gör / Yorum Yaz
-            </a>
+            <p class="about-desc" data-i18n="feedbackInvite">Deneyiminizi diğer misafirlerle paylaşın — her yorumu dikkatle okuyoruz:</p>
+            <div class="review-platform-stack">
+              <a class="primary-btn full-width" id="reviews-google-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="rateGoogle">
+                Google'da Yorum Yap
+              </a>
+              <a class="secondary-btn full-width" id="reviews-tripadvisor-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="rateTripadvisor">
+                TripAdvisor'da Değerlendir
+              </a>
+              <a class="secondary-btn full-width" id="reviews-eksi-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="rateEksi">
+                Ekşi Sözlük'te Yaz
+              </a>
+            </div>
           </details>
+        </section>
+
+        <!-- Vniverse77 Signature inside About -->
+        <section class="v77-about-card">
+          <p class="v77-signature">
+            <span data-i18n="craftedBy">QuickestQR · Tasarım ve yazılım:</span>
+            <a href="https://vniverse77.com" target="_blank" rel="noopener noreferrer">Vniverse77 (vniverse77.com)</a>
+          </p>
         </section>
       </div>
     </aside>
@@ -406,7 +508,7 @@
     <div class="drawer-backdrop" id="tray-backdrop"></div>
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="tray-heading">
       <div class="drawer-head">
-        <h2 id="tray-heading">Seçim Listem</h2>
+        <h2 id="tray-heading" data-i18n="mySelectionList">Seçim Listem</h2>
         <button type="button" class="icon-btn" id="tray-close" aria-label="Listeyi kapat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
@@ -414,14 +516,15 @@
         </button>
       </div>
       <div class="drawer-body" id="tray-items">
-        <p class="tray-hint">Henüz ürün eklemediniz.</p>
+        <p class="tray-hint" data-i18n="trayEmpty">Henüz ürün eklemediniz.</p>
       </div>
       <div class="drawer-foot">
         <div class="tray-total-row">
-          <span>Tahmini Toplam</span>
+          <span data-i18n="estimatedTotal">Tahmini Toplam</span>
           <strong id="tray-total">₺0.00</strong>
         </div>
-        <button type="button" class="secondary-btn" id="tray-clear">Listeyi Temizle</button>
+        <button type="button" class="primary-btn" id="tray-waiter-btn" data-i18n="showToWaiter">Garsona Göster</button>
+        <button type="button" class="secondary-btn" id="tray-clear" data-i18n="clearList">Listeyi Temizle</button>
       </div>
     </aside>
   </div>

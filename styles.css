@@ -1111,17 +1111,17 @@ input:focus-visible {
 }
 
 .quick-chip {
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 36px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid oklch(0.96 0.01 75 / 0.28);
   background: oklch(0.14 0.015 55 / 0.62);
   color: oklch(0.96 0.008 75);
-  font-size: var(--t-small);
+  font-size: 0.8125rem;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -1766,4 +1766,439 @@ input:focus-visible {
   font-weight: 600;
   box-shadow: var(--shadow-md);
   white-space: nowrap;
+}
+
+
+/* ========================================================
+   Phase 3 Revisions: Eagle Watermark, Auto i18n, Mobile Surf,
+   Floating Waiter Bar, Payments, Feedback Platforms, Vniverse77
+   ======================================================== */
+
+.eagle-watermark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png");
+  background-repeat: no-repeat;
+  background-position: center 62%;
+  background-size: min(560px, 84vw);
+  opacity: 0.075;
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .eagle-watermark {
+    opacity: 0.085;
+    filter: grayscale(1) invert(1) contrast(1.1);
+    mix-blend-mode: screen;
+  }
+}
+
+:root[data-theme="dark"] .eagle-watermark {
+  opacity: 0.085;
+  filter: grayscale(1) invert(1) contrast(1.1);
+  mix-blend-mode: screen;
+}
+
+.topbar,
+.hero,
+.controls-sticky,
+.menu-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  position: sticky;
+  z-index: 40;
+}
+
+.controls-sticky {
+  position: sticky;
+  z-index: 30;
+}
+
+.lang-btn {
+  min-width: 40px;
+  padding: 0 10px;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 767px) {
+  .desktop-search-box {
+    display: none;
+  }
+
+  .controls-sticky {
+    padding: var(--s-2) 0 var(--s-1);
+  }
+
+  .controls-inner {
+    gap: var(--s-2);
+  }
+}
+
+@media (max-width: 639px) {
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .icon-btn,
+  .tray-btn {
+    min-width: 38px;
+    min-height: 40px;
+    padding: 0 8px;
+  }
+
+  .lang-btn {
+    min-width: 36px;
+    padding: 0 7px;
+  }
+}
+
+/* Category Surf Prev / Next */
+.cat-surf-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin: var(--s-4) 0 var(--s-6);
+}
+
+.surf-btn {
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.surf-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.surf-btn-next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.surf-dir {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.surf-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Guest Experience & Feedback & Payment Strip */
+.guest-experience-card {
+  margin-top: var(--s-6);
+  padding: var(--s-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.gx-eyebrow {
+  margin: 0 0 6px;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gx-title {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  line-height: 1.18;
+}
+
+.gx-sub {
+  margin: 0 0 var(--s-4);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.gx-divider {
+  height: 1px;
+  background: var(--hairline);
+}
+
+.review-platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.review-platform-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.platform-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.platform-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-1);
+}
+
+.platform-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.platform-btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.payment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.payment-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+  font-size: var(--t-micro);
+  font-weight: 600;
+}
+
+/* Floating Tray Bar (Mobile & Tablet quick show-to-waiter bar) */
+.floating-tray-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 45;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.floating-tray-inner {
+  pointer-events: auto;
+  width: min(520px, 100%);
+  margin-inline: auto;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid oklch(0.98 0 0 / 0.14);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  cursor: pointer;
+}
+
+.floating-tray-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.floating-count {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: oklch(0.98 0.005 75 / 0.22);
+  display: inline-grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.floating-total {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.has-floating-tray .site-footer {
+  padding-bottom: 92px;
+}
+
+/* Waiter Mode Modal */
+.waiter-modal {
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  color: var(--ink);
+  max-width: 520px;
+  width: calc(100% - 24px);
+  box-shadow: var(--shadow-md);
+}
+
+.waiter-modal::backdrop {
+  background: oklch(0.08 0.01 55 / 0.72);
+}
+
+.waiter-shell {
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.waiter-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.waiter-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+}
+
+.waiter-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.waiter-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+
+.waiter-qty {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+
+.waiter-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.waiter-price {
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.waiter-foot {
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* Footer Right & Vniverse77 Signature */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .footer-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.v77-signature {
+  margin: 0;
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.v77-signature a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+}
+
+.v77-signature a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.v77-about-card {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--hairline-strong);
+  text-align: center;
 }
