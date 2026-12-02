@@ -1,0 +1,14 @@
+{
+  "name": "quickestqr",
+  "version": "1.0.0",
+  "description": "System-theme-aware digital QR menu & PostgreSQL admin platform for Chops Bistro Besiktas",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "hash-password": "node server/hash-password.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

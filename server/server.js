@@ -1,0 +1,609 @@
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  buildSessionCookie,
+  checkRateLimit,
+  clearFailedLogin,
+  createSessionToken,
+  getAdminSession,
+  isAuthConfigured,
+  recordFailedLogin,
+  verifyCredentials,
+} from "./auth.js";
+import { initDatabase, pool } from "./db.js";
+import { classifyCategory, formatPriceTRY, slugify } from "./defaults.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, "..");
+const PORT = Number(process.env.APP_PORT || process.env.PORT || 8795);
+const HOST = process.env.HOST || "0.0.0.0";
+
+const ALLOWED_STATIC_FILES = new Map([
+  ["/", { file: "index.html", mime: "text/html; charset=utf-8" }],
+  ["/index.html", { file: "index.html", mime: "text/html; charset=utf-8" }],
+  ["/admin", { file: "admin.html", mime: "text/html; charset=utf-8" }],
+  ["/admin/", { file: "admin.html", mime: "text/html; charset=utf-8" }],
+  ["/admin.html", { file: "admin.html", mime: "text/html; charset=utf-8" }],
+  ["/styles.css", { file: "styles.css", mime: "text/css; charset=utf-8" }],
+  ["/admin.css", { file: "admin.css", mime: "text/css; charset=utf-8" }],
+  ["/app.js", { file: "app.js", mime: "application/javascript; charset=utf-8" }],
+  ["/admin.js", { file: "admin.js", mime: "application/javascript; charset=utf-8" }],
+  ["/data/menu.json", { file: "data/menu.json", mime: "application/json; charset=utf-8" }],
+]);
+
+function sendJson(res, status, data, extraHeaders = {}) {
+  const payload = JSON.stringify(data);
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    ...extraHeaders,
+  });
+  res.end(payload);
+}
+
+function getClientIp(req) {
+  const fwd = req.headers["cf-connecting-ip"] || req.headers["x-forwarded-for"];
+  if (typeof fwd === "string" && fwd.trim()) {
+    return fwd.split(",")[0].trim();
+  }
+  return req.socket?.remoteAddress || "unknown";
+}
+
+async function readJsonBody(req, maxBytes = 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on("data", (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(Object.assign(new Error("Payload too large"), { status: 413 }));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => {
+      const raw = Buffer.concat(chunks).toString("utf8").trim();
+      if (!raw) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch {
+        reject(Object.assign(new Error("Invalid JSON body"), { status: 400 }));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+function toSafeNumber(val, fallback = 0) {
+  const n = Number(val);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function applyRounding(value, roundTo) {
+  const r = Number(roundTo);
+  if (!Number.isFinite(r) || r <= 0) {
+    return Math.round(value * 100) / 100;
+  }
+  return Math.max(0, Math.round(value / r) * r);
+}
+
+async function fetchSettingsMap() {
+  const { rows } = await pool.query("SELECT key, value FROM site_settings");
+  const out = {};
+  for (const r of rows) out[r.key] = r.value;
+  return out;
+}
+
+async function fetchPublicPayload() {
+  const [catsRes, itemsRes, campsRes, settings] = await Promise.all([
+    pool.query(
+      `SELECT id, slug, title, group_key, sort_order
+       FROM categories
+       WHERE is_active = TRUE
+       ORDER BY sort_order ASC, id ASC`
+    ),
+    pool.query(
+      `SELECT id, category_id, name, description, price_numeric, image_url, sort_order
+       FROM items
+       WHERE is_available = TRUE
+       ORDER BY sort_order ASC, id ASC`
+    ),
+    pool.query(
+      `SELECT id, title, subtitle, body, badge, image_url, cta_label, cta_target, show_popup, starts_at, ends_at, sort_order
+       FROM campaigns
+       WHERE is_active = TRUE
+         AND (starts_at IS NULL OR starts_at <= NOW())
+         AND (ends_at IS NULL OR ends_at >= NOW())
+       ORDER BY sort_order ASC, id DESC`
+    ),
+    fetchSettingsMap(),
+  ]);
+
+  const itemsByCat = new Map();
+  for (const it of itemsRes.rows) {
+    const priceNum = Number(it.price_numeric);
+    const formatted = {
+      id: String(it.id),
+      dbId: it.id,
+      categoryId: it.category_id,
+      name: it.name,
+      description: it.description,
+      price: formatPriceTRY(priceNum),
+      priceNum,
+      image: it.image_url,
+    };
+    if (!itemsByCat.has(it.category_id)) itemsByCat.set(it.category_id, []);
+    itemsByCat.get(it.category_id).push(formatted);
+  }
+
+  const categories = catsRes.rows
+    .map((c) => ({
+      id: c.slug,
+      dbId: c.id,
+      title: c.title,
+      group: c.group_key,
+      sortOrder: c.sort_order,
+      items: itemsByCat.get(c.id) || [],
+    }))
+    .filter((c) => c.items.length > 0);
+
+  const totalItems = categories.reduce((acc, c) => acc + c.items.length, 0);
+
+  return {
+    restaurant: settings.venue || {},
+    settings,
+    campaigns: campsRes.rows,
+    stats: {
+      categories: categories.length,
+      items: totalItems,
+    },
+    categories,
+  };
+}
+
+async function fetchAdminBootstrap() {
+  const [catsRes, itemsRes, campsRes, settings] = await Promise.all([
+    pool.query(
+      `SELECT id, slug, title, group_key, sort_order, is_active, updated_at
+       FROM categories
+       ORDER BY sort_order ASC, id ASC`
+    ),
+    pool.query(
+      `SELECT id, category_id, name, description, price_numeric, image_url, is_available, sort_order, updated_at
+       FROM items
+       ORDER BY category_id ASC, sort_order ASC, id ASC`
+    ),
+    pool.query(
+      `SELECT id, title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, starts_at, ends_at, sort_order, updated_at
+       FROM campaigns
+       ORDER BY sort_order ASC, id DESC`
+    ),
+    fetchSettingsMap(),
+  ]);
+
+  return {
+    categories: catsRes.rows,
+    items: itemsRes.rows.map((it) => ({
+      ...it,
+      price_numeric: Number(it.price_numeric),
+    })),
+    campaigns: campsRes.rows,
+    settings,
+  };
+}
+
+function requireAdmin(req, res) {
+  if (!isAuthConfigured()) {
+    sendJson(res, 503, { error: "Admin authentication is not configured on the server." });
+    return null;
+  }
+  const session = getAdminSession(req);
+  if (!session) {
+    sendJson(res, 401, { error: "Unauthorized" });
+    return null;
+  }
+  return session;
+}
+
+async function handleApi(req, res, url) {
+  const pathname = url.pathname;
+  const method = req.method || "GET";
+
+  // Health
+  if (method === "GET" && pathname === "/api/health") {
+    const { rows } = await pool.query(
+      "SELECT (SELECT COUNT(*)::int FROM categories) AS categories, (SELECT COUNT(*)::int FROM items) AS items"
+    );
+    return sendJson(res, 200, { ok: true, ...rows[0] });
+  }
+
+  // Public Menu
+  if (method === "GET" && pathname === "/api/menu") {
+    const payload = await fetchPublicPayload();
+    return sendJson(res, 200, payload);
+  }
+
+  // Admin Session Check
+  if (method === "GET" && pathname === "/api/admin/me") {
+    const configured = isAuthConfigured();
+    const session = configured ? getAdminSession(req) : null;
+    return sendJson(res, 200, {
+      configured,
+      authenticated: Boolean(session),
+      username: session?.u || null,
+    });
+  }
+
+  // Admin Login
+  if (method === "POST" && pathname === "/api/admin/login") {
+    if (!isAuthConfigured()) {
+      return sendJson(res, 503, { error: "Admin kimlik doğrulaması sunucuda yapılandırılmamış." });
+    }
+    const ip = getClientIp(req);
+    const limit = checkRateLimit(ip);
+    if (!limit.allowed) {
+      return sendJson(res, 429, {
+        error: `Çok fazla hatalı deneme. ${limit.retryAfterSec} saniye sonra tekrar deneyin.`,
+      });
+    }
+    const body = await readJsonBody(req);
+    const ok = verifyCredentials(body.username, body.password);
+    if (!ok) {
+      recordFailedLogin(ip);
+      return sendJson(res, 401, { error: "Kullanıcı adı veya parola hatalı." });
+    }
+    clearFailedLogin(ip);
+    const token = createSessionToken(String(body.username).trim());
+    return sendJson(
+      res,
+      200,
+      { ok: true, username: String(body.username).trim() },
+      { "Set-Cookie": buildSessionCookie(token) }
+    );
+  }
+
+  // Admin Logout
+  if (method === "POST" && pathname === "/api/admin/logout") {
+    return sendJson(res, 200, { ok: true }, { "Set-Cookie": buildSessionCookie("", true) });
+  }
+
+  // ---- Protected Admin Routes ----
+  if (pathname.startsWith("/api/admin/")) {
+    const session = requireAdmin(req, res);
+    if (!session) return;
+
+    // Bootstrap
+    if (method === "GET" && pathname === "/api/admin/bootstrap") {
+      const data = await fetchAdminBootstrap();
+      return sendJson(res, 200, data);
+    }
+
+    // Categories CRUD
+    if (method === "POST" && pathname === "/api/admin/categories") {
+      const b = await readJsonBody(req);
+      const title = String(b.title || "").trim();
+      if (!title) return sendJson(res, 400, { error: "Kategori adı zorunludur." });
+      const groupKey = ["food", "drinks", "cocktails", "bar"].includes(b.group_key)
+        ? b.group_key
+        : classifyCategory(title);
+      const baseSlug = slugify(title);
+      const uniqueSlug = `${baseSlug}-${Date.now().toString(36).slice(-4)}`;
+      const { rows: maxRows } = await pool.query("SELECT COALESCE(MAX(sort_order), -1) + 1 AS next FROM categories");
+      const sortOrder = b.sort_order != null ? toSafeNumber(b.sort_order, maxRows[0].next) : maxRows[0].next;
+      const { rows } = await pool.query(
+        `INSERT INTO categories (slug, title, group_key, sort_order, is_active)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING *`,
+        [uniqueSlug, title, groupKey, sortOrder, b.is_active !== false]
+      );
+      return sendJson(res, 201, rows[0]);
+    }
+
+    const catMatch = pathname.match(/^\/api\/admin\/categories\/(\d+)$/);
+    if (catMatch) {
+      const id = Number(catMatch[1]);
+      if (method === "PATCH") {
+        const b = await readJsonBody(req);
+        const { rows: existingRows } = await pool.query("SELECT * FROM categories WHERE id = $1", [id]);
+        if (!existingRows.length) return sendJson(res, 404, { error: "Kategori bulunamadı." });
+        const cur = existingRows[0];
+        const title = b.title !== undefined ? String(b.title).trim() || cur.title : cur.title;
+        const groupKey = ["food", "drinks", "cocktails", "bar"].includes(b.group_key)
+          ? b.group_key
+          : cur.group_key;
+        const sortOrder = b.sort_order !== undefined ? toSafeNumber(b.sort_order, cur.sort_order) : cur.sort_order;
+        const isActive = b.is_active !== undefined ? Boolean(b.is_active) : cur.is_active;
+        const { rows } = await pool.query(
+          `UPDATE categories
+           SET title = $1, group_key = $2, sort_order = $3, is_active = $4, updated_at = NOW()
+           WHERE id = $5
+           RETURNING *`,
+          [title, groupKey, sortOrder, isActive, id]
+        );
+        return sendJson(res, 200, rows[0]);
+      }
+      if (method === "DELETE") {
+        const { rowCount } = await pool.query("DELETE FROM categories WHERE id = $1", [id]);
+        if (!rowCount) return sendJson(res, 404, { error: "Kategori bulunamadı." });
+        return sendJson(res, 200, { ok: true });
+      }
+    }
+
+    // Bulk Price Update (Price Fluctuations)
+    if (method === "POST" && pathname === "/api/admin/items/bulk-price") {
+      const b = await readJsonBody(req);
+      const percent = toSafeNumber(b.percent, NaN);
+      if (!Number.isFinite(percent) || percent < -90 || percent > 500) {
+        return sendJson(res, 400, { error: "Geçerli bir yüzde değeri girin (-90 ile +500 arası)." });
+      }
+      const roundTo = [0, 1, 5, 10].includes(Number(b.roundTo)) ? Number(b.roundTo) : 5;
+      let categoryId = null;
+      if (b.categoryId !== undefined && b.categoryId !== null && b.categoryId !== "") {
+        const parsedCat = Number(b.categoryId);
+        if (!Number.isInteger(parsedCat) || parsedCat <= 0) {
+          return sendJson(res, 400, { error: "Geçersiz kategori kimliği." });
+        }
+        categoryId = parsedCat;
+      }
+      const dryRun = Boolean(b.dryRun);
+
+      const { rows } = categoryId
+        ? await pool.query(
+            "SELECT id, name, price_numeric FROM items WHERE category_id = $1 ORDER BY sort_order, id",
+            [categoryId]
+          )
+        : await pool.query("SELECT id, name, price_numeric FROM items ORDER BY category_id, sort_order, id");
+
+      const factor = 1 + percent / 100;
+      const updates = rows.map((r) => {
+        const oldPrice = Number(r.price_numeric);
+        const newPrice = applyRounding(oldPrice * factor, roundTo);
+        return { id: r.id, name: r.name, oldPrice, newPrice };
+      });
+
+      if (dryRun) {
+        return sendJson(res, 200, {
+          dryRun: true,
+          affectedCount: updates.length,
+          sample: updates.slice(0, 8),
+        });
+      }
+
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        for (const u of updates) {
+          await client.query(
+            "UPDATE items SET price_numeric = $1, updated_at = NOW() WHERE id = $2",
+            [u.newPrice, u.id]
+          );
+        }
+        await client.query("COMMIT");
+      } catch (err) {
+        await client.query("ROLLBACK");
+        throw err;
+      } finally {
+        client.release();
+      }
+
+      return sendJson(res, 200, {
+        dryRun: false,
+        affectedCount: updates.length,
+        sample: updates.slice(0, 8),
+      });
+    }
+
+    // Items CRUD
+    if (method === "POST" && pathname === "/api/admin/items") {
+      const b = await readJsonBody(req);
+      const name = String(b.name || "").trim();
+      const categoryId = Number(b.category_id);
+      if (!name || !Number.isInteger(categoryId)) {
+        return sendJson(res, 400, { error: "Ürün adı ve kategori seçimi zorunludur." });
+      }
+      const priceNum = Math.max(0, toSafeNumber(b.price_numeric, 0));
+      const description = String(b.description || "").trim();
+      const imageUrl = String(b.image_url || "").trim();
+      const isAvailable = b.is_available !== false;
+      const { rows: maxRows } = await pool.query(
+        "SELECT COALESCE(MAX(sort_order), -1) + 1 AS next FROM items WHERE category_id = $1",
+        [categoryId]
+      );
+      const { rows } = await pool.query(
+        `INSERT INTO items (category_id, name, description, price_numeric, image_url, is_available, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING *`,
+        [categoryId, name, description, priceNum, imageUrl, isAvailable, maxRows[0].next]
+      );
+      return sendJson(res, 201, { ...rows[0], price_numeric: Number(rows[0].price_numeric) });
+    }
+
+    const itemMatch = pathname.match(/^\/api\/admin\/items\/(\d+)$/);
+    if (itemMatch) {
+      const id = Number(itemMatch[1]);
+      if (method === "PATCH") {
+        const b = await readJsonBody(req);
+        const { rows: existingRows } = await pool.query("SELECT * FROM items WHERE id = $1", [id]);
+        if (!existingRows.length) return sendJson(res, 404, { error: "Ürün bulunamadı." });
+        const cur = existingRows[0];
+        const categoryId =
+          b.category_id !== undefined && Number.isInteger(Number(b.category_id))
+            ? Number(b.category_id)
+            : cur.category_id;
+        const name = b.name !== undefined ? String(b.name).trim() || cur.name : cur.name;
+        const description = b.description !== undefined ? String(b.description).trim() : cur.description;
+        const priceNum =
+          b.price_numeric !== undefined
+            ? Math.max(0, toSafeNumber(b.price_numeric, Number(cur.price_numeric)))
+            : Number(cur.price_numeric);
+        const imageUrl = b.image_url !== undefined ? String(b.image_url).trim() : cur.image_url;
+        const isAvailable = b.is_available !== undefined ? Boolean(b.is_available) : cur.is_available;
+        const sortOrder = b.sort_order !== undefined ? toSafeNumber(b.sort_order, cur.sort_order) : cur.sort_order;
+        const { rows } = await pool.query(
+          `UPDATE items
+           SET category_id = $1, name = $2, description = $3, price_numeric = $4,
+               image_url = $5, is_available = $6, sort_order = $7, updated_at = NOW()
+           WHERE id = $8
+           RETURNING *`,
+          [categoryId, name, description, priceNum, imageUrl, isAvailable, sortOrder, id]
+        );
+        return sendJson(res, 200, { ...rows[0], price_numeric: Number(rows[0].price_numeric) });
+      }
+      if (method === "DELETE") {
+        const { rowCount } = await pool.query("DELETE FROM items WHERE id = $1", [id]);
+        if (!rowCount) return sendJson(res, 404, { error: "Ürün bulunamadı." });
+        return sendJson(res, 200, { ok: true });
+      }
+    }
+
+    // Campaigns CRUD
+    if (method === "POST" && pathname === "/api/admin/campaigns") {
+      const b = await readJsonBody(req);
+      const title = String(b.title || "").trim();
+      if (!title) return sendJson(res, 400, { error: "Kampanya başlığı zorunludur." });
+      const { rows } = await pool.query(
+        `INSERT INTO campaigns (title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, starts_at, ends_at, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+         RETURNING *`,
+        [
+          title,
+          String(b.subtitle || "").trim(),
+          String(b.body || "").trim(),
+          String(b.badge || "Kampanya").trim(),
+          String(b.image_url || "").trim(),
+          String(b.cta_label || "").trim(),
+          String(b.cta_target || "").trim(),
+          b.is_active !== false,
+          b.show_popup !== false,
+          b.starts_at || null,
+          b.ends_at || null,
+          toSafeNumber(b.sort_order, 0),
+        ]
+      );
+      return sendJson(res, 201, rows[0]);
+    }
+
+    const campMatch = pathname.match(/^\/api\/admin\/campaigns\/(\d+)$/);
+    if (campMatch) {
+      const id = Number(campMatch[1]);
+      if (method === "PATCH") {
+        const b = await readJsonBody(req);
+        const { rows: existingRows } = await pool.query("SELECT * FROM campaigns WHERE id = $1", [id]);
+        if (!existingRows.length) return sendJson(res, 404, { error: "Kampanya bulunamadı." });
+        const cur = existingRows[0];
+        const { rows } = await pool.query(
+          `UPDATE campaigns
+           SET title = $1, subtitle = $2, body = $3, badge = $4, image_url = $5,
+               cta_label = $6, cta_target = $7, is_active = $8, show_popup = $9,
+               starts_at = $10, ends_at = $11, sort_order = $12, updated_at = NOW()
+           WHERE id = $13
+           RETURNING *`,
+          [
+            b.title !== undefined ? String(b.title).trim() || cur.title : cur.title,
+            b.subtitle !== undefined ? String(b.subtitle).trim() : cur.subtitle,
+            b.body !== undefined ? String(b.body).trim() : cur.body,
+            b.badge !== undefined ? String(b.badge).trim() : cur.badge,
+            b.image_url !== undefined ? String(b.image_url).trim() : cur.image_url,
+            b.cta_label !== undefined ? String(b.cta_label).trim() : cur.cta_label,
+            b.cta_target !== undefined ? String(b.cta_target).trim() : cur.cta_target,
+            b.is_active !== undefined ? Boolean(b.is_active) : cur.is_active,
+            b.show_popup !== undefined ? Boolean(b.show_popup) : cur.show_popup,
+            b.starts_at !== undefined ? b.starts_at || null : cur.starts_at,
+            b.ends_at !== undefined ? b.ends_at || null : cur.ends_at,
+            b.sort_order !== undefined ? toSafeNumber(b.sort_order, cur.sort_order) : cur.sort_order,
+            id,
+          ]
+        );
+        return sendJson(res, 200, rows[0]);
+      }
+      if (method === "DELETE") {
+        const { rowCount } = await pool.query("DELETE FROM campaigns WHERE id = $1", [id]);
+        if (!rowCount) return sendJson(res, 404, { error: "Kampanya bulunamadı." });
+        return sendJson(res, 200, { ok: true });
+      }
+    }
+
+    // Settings update (venue, wifi, about, reviews)
+    const setMatch = pathname.match(/^\/api\/admin\/settings\/(venue|wifi|about|reviews)$/);
+    if (setMatch && method === "PUT") {
+      const key = setMatch[1];
+      const value = await readJsonBody(req);
+      await pool.query(
+        `INSERT INTO site_settings (key, value, updated_at)
+         VALUES ($1, $2::jsonb, NOW())
+         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
+        [key, JSON.stringify(value)]
+      );
+      return sendJson(res, 200, { key, value });
+    }
+  }
+
+  return sendJson(res, 404, { error: "Not found" });
+}
+
+function serveStatic(req, res, pathname) {
+  const entry = ALLOWED_STATIC_FILES.get(pathname);
+  if (!entry) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Not Found");
+    return;
+  }
+  const fullPath = path.join(ROOT_DIR, entry.file);
+  fs.readFile(fullPath, (err, content) => {
+    if (err) {
+      res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Read Error");
+      return;
+    }
+    const isHtml = entry.mime.startsWith("text/html");
+    res.writeHead(200, {
+      "Content-Type": entry.mime,
+      "Cache-Control": isHtml ? "no-cache" : "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+    });
+    res.end(content);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+    if (url.pathname.startsWith("/api/")) {
+      await handleApi(req, res, url);
+      return;
+    }
+    if (req.method === "GET" || req.method === "HEAD") {
+      serveStatic(req, res, url.pathname);
+      return;
+    }
+    res.writeHead(405, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Method Not Allowed");
+  } catch (err) {
+    const status = err?.status || 500;
+    if (status >= 500) console.error("[server error]", err);
+    sendJson(res, status, { error: status >= 500 ? "Sunucu hatası oluştu." : err.message });
+  }
+});
+
+async function main() {
+  await initDatabase();
+  server.listen(PORT, HOST, () => {
+    console.log(`[quickestqr] listening on http://${HOST}:${PORT}`);
+  });
+}
+
+process.on("SIGTERM", async () => {
+  server.close();
+  await pool.end();
+  process.exit(0);
+});
+
+main().catch((err) => {
+  console.error("[fatal]", err);
+  process.exit(1);
+});

@@ -1,0 +1,823 @@
+(function () {
+  "use strict";
+
+  const THEME_KEY = "quickestqr-theme";
+  const THEME_LABELS = { system: "Sistem", light: "Açık", dark: "Koyu" };
+  const GROUP_LABELS = {
+    food: "Mutfak",
+    drinks: "İçecekler",
+    cocktails: "Kokteyller",
+    bar: "Bar & Şarap",
+  };
+
+  const state = {
+    categories: [],
+    items: [],
+    campaigns: [],
+    settings: {},
+    activeTab: "items",
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    themeToggle: $("admin-theme-toggle"),
+    themeLabel: $("admin-theme-label"),
+    logoutBtn: $("logout-btn"),
+    loginView: $("login-view"),
+    loginForm: $("login-form"),
+    loginUser: $("login-user"),
+    loginPass: $("login-pass"),
+    loginError: $("login-error"),
+    loginStatusNote: $("login-status-note"),
+    dashboardView: $("dashboard-view"),
+
+    statItems: $("stat-items"),
+    statCats: $("stat-cats"),
+    statCamps: $("stat-camps"),
+
+    adminTabs: $("admin-tabs"),
+    itemSearch: $("admin-item-search"),
+    catFilter: $("admin-cat-filter"),
+    itemsList: $("admin-items-list"),
+    campaignsList: $("admin-campaigns-list"),
+    categoriesList: $("admin-categories-list"),
+    reviewsList: $("admin-reviews-list"),
+
+    // Modals
+    itemModal: $("item-editor-modal"),
+    itemForm: $("item-editor-form"),
+    bulkModal: $("bulk-price-modal"),
+    bulkForm: $("bulk-price-form"),
+    bulkPreview: $("bulk-preview"),
+    campModal: $("campaign-editor-modal"),
+    campForm: $("campaign-editor-form"),
+    catModal: $("cat-editor-modal"),
+    catForm: $("cat-editor-form"),
+
+    toast: $("toast"),
+  };
+
+  /* ---- Theme ---- */
+  function getTheme() {
+    try {
+      const v = localStorage.getItem(THEME_KEY);
+      if (v === "light" || v === "dark") return v;
+    } catch {}
+    return "system";
+  }
+
+  function applyTheme(mode) {
+    if (mode === "light" || mode === "dark") {
+      document.documentElement.setAttribute("data-theme", mode);
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+      } catch {}
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      try {
+        localStorage.removeItem(THEME_KEY);
+      } catch {}
+    }
+    els.themeLabel.textContent = THEME_LABELS[mode] || "Sistem";
+  }
+
+  els.themeToggle.addEventListener("click", () => {
+    const order = ["system", "light", "dark"];
+    const next = order[(order.indexOf(getTheme()) + 1) % order.length];
+    applyTheme(next);
+  });
+  applyTheme(getTheme());
+
+  /* ---- Toast & API Helper ---- */
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.toast.hidden = true;
+    }, 2600);
+  }
+
+  async function api(url, options = {}) {
+    const res = await fetch(url, {
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      ...options,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (res.status === 401 && url !== "/api/admin/login") {
+        showLoginView();
+      }
+      throw new Error(data.error || `İstek hatası (${res.status})`);
+    }
+    return data;
+  }
+
+  function normalizeText(s) {
+    return String(s || "")
+      .toLocaleLowerCase("tr-TR")
+      .replace(/ı/g, "i")
+      .replace(/ğ/g, "g")
+      .replace(/ü/g, "u")
+      .replace(/ş/g, "s")
+      .replace(/ö/g, "o")
+      .replace(/ç/g, "c");
+  }
+
+  function showLoginView() {
+    els.loginView.hidden = false;
+    els.dashboardView.hidden = true;
+    els.logoutBtn.hidden = true;
+  }
+
+  function showDashboardView() {
+    els.loginView.hidden = true;
+    els.dashboardView.hidden = false;
+    els.logoutBtn.hidden = false;
+  }
+
+  /* ---- Auth ---- */
+  els.loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    els.loginError.hidden = true;
+    try {
+      await api("/api/admin/login", {
+        method: "POST",
+        body: JSON.stringify({
+          username: els.loginUser.value.trim(),
+          password: els.loginPass.value,
+        }),
+      });
+      els.loginPass.value = "";
+      showDashboardView();
+      await loadBootstrap();
+      showToast("Giriş yapıldı");
+    } catch (err) {
+      els.loginError.textContent = err.message;
+      els.loginError.hidden = false;
+    }
+  });
+
+  els.logoutBtn.addEventListener("click", async () => {
+    await api("/api/admin/logout", { method: "POST" }).catch(() => {});
+    showLoginView();
+    showToast("Çıkış yapıldı");
+  });
+
+  /* ---- Tabs ---- */
+  els.adminTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".admin-tab");
+    if (!btn) return;
+    state.activeTab = btn.dataset.tab;
+    els.adminTabs.querySelectorAll(".admin-tab").forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    ["items", "campaigns", "categories", "settings"].forEach((t) => {
+      $(`tab-${t}`).hidden = t !== state.activeTab;
+    });
+  });
+
+  /* ---- Bootstrap & Render ---- */
+  async function loadBootstrap() {
+    const data = await api("/api/admin/bootstrap");
+    state.categories = data.categories || [];
+    state.items = data.items || [];
+    state.campaigns = data.campaigns || [];
+    state.settings = data.settings || {};
+
+    renderStats();
+    populateCategorySelects();
+    renderItems();
+    renderCampaigns();
+    renderCategories();
+    renderSettingsForms();
+  }
+
+  function renderStats() {
+    els.statItems.textContent = String(state.items.length);
+    els.statCats.textContent = String(state.categories.length);
+    els.statCamps.textContent = String(state.campaigns.filter((c) => c.is_active).length);
+  }
+
+  function populateCategorySelects() {
+    const curFilter = els.catFilter.value;
+    els.catFilter.innerHTML = '<option value="">Tüm Kategoriler</option>';
+    $("bulk-cat").innerHTML = `<option value="">Tüm Menü (${state.items.length} ürün)</option>`;
+    $("edit-item-cat").innerHTML = "";
+
+    for (const c of state.categories) {
+      const opt1 = document.createElement("option");
+      opt1.value = String(c.id);
+      opt1.textContent = c.title;
+      els.catFilter.appendChild(opt1);
+
+      const opt2 = opt1.cloneNode(true);
+      $("bulk-cat").appendChild(opt2);
+
+      const opt3 = opt1.cloneNode(true);
+      $("edit-item-cat").appendChild(opt3);
+    }
+    els.catFilter.value = curFilter;
+  }
+
+  function categoryTitleById(id) {
+    const found = state.categories.find((c) => c.id === id);
+    return found ? found.title : "Kategori";
+  }
+
+  /* ---- Render Items (Inline Fast Price Editing) ---- */
+  function renderItems() {
+    const q = normalizeText(els.itemSearch.value.trim());
+    const catId = els.catFilter.value ? Number(els.catFilter.value) : null;
+
+    const filtered = state.items.filter((it) => {
+      if (catId && it.category_id !== catId) return false;
+      if (!q) return true;
+      const catTitle = normalizeText(categoryTitleById(it.category_id));
+      return (
+        normalizeText(it.name).includes(q) ||
+        normalizeText(it.description).includes(q) ||
+        catTitle.includes(q)
+      );
+    });
+
+    els.itemsList.innerHTML = "";
+    if (!filtered.length) {
+      els.itemsList.innerHTML = '<p class="admin-muted">Eşleşen ürün bulunamadı.</p>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const it of filtered.slice(0, 150)) {
+      const row = document.createElement("article");
+      row.className = "admin-row" + (it.is_available ? "" : " is-dimmed");
+
+      row.innerHTML = `
+        <div class="row-main">
+          <div class="row-meta">
+            <span></span>
+            <span class="pill-badge ${it.is_available ? "" : "pill-muted"}">${it.is_available ? "Aktif" : "Tükendi / Gizli"}</span>
+          </div>
+          <h3 class="row-title"></h3>
+          <p class="row-sub"></p>
+        </div>
+        <div class="row-controls">
+          <div class="inline-price-group">
+            <input type="number" class="inline-price-input" step="0.01" min="0" value="${Number(it.price_numeric).toFixed(2)}" aria-label="Fiyat (TL)">
+            <button type="button" class="small-btn small-btn-accent" data-act="save-price">Kaydet</button>
+          </div>
+          <button type="button" class="small-btn" data-act="toggle-avail">${it.is_available ? "Tükendi Yap" : "Aktif Et"}</button>
+          <button type="button" class="small-btn" data-act="edit">Düzenle</button>
+          <button type="button" class="small-btn small-btn-danger" data-act="delete">Sil</button>
+        </div>
+      `;
+
+      row.querySelector(".row-meta span").textContent = categoryTitleById(it.category_id);
+      row.querySelector(".row-title").textContent = it.name;
+      row.querySelector(".row-sub").textContent = it.description || "Açıklama yok";
+
+      const priceInput = row.querySelector(".inline-price-input");
+      const savePrice = async () => {
+        const val = Number(priceInput.value);
+        if (!Number.isFinite(val) || val < 0) return showToast("Geçerli bir fiyat girin");
+        try {
+          const updated = await api(`/api/admin/items/${it.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ price_numeric: val }),
+          });
+          it.price_numeric = updated.price_numeric;
+          priceInput.value = Number(updated.price_numeric).toFixed(2);
+          showToast(`${it.name}: ₺${Number(updated.price_numeric).toFixed(2)} kaydedildi`);
+        } catch (err) {
+          showToast(err.message);
+        }
+      };
+
+      row.querySelector('[data-act="save-price"]').addEventListener("click", savePrice);
+      priceInput.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          savePrice();
+        }
+      });
+
+      row.querySelector('[data-act="toggle-avail"]').addEventListener("click", async () => {
+        try {
+          const updated = await api(`/api/admin/items/${it.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ is_available: !it.is_available }),
+          });
+          it.is_available = updated.is_available;
+          renderItems();
+          showToast(it.is_available ? "Ürün tekrar menüde aktif" : "Ürün tükendi olarak gizlendi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      row.querySelector('[data-act="edit"]').addEventListener("click", () => openItemModal(it));
+
+      row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+        if (!confirm(`"${it.name}" ürününü silmek istediğinize emin misiniz?`)) return;
+        try {
+          await api(`/api/admin/items/${it.id}`, { method: "DELETE" });
+          state.items = state.items.filter((x) => x.id !== it.id);
+          renderStats();
+          renderItems();
+          showToast("Ürün silindi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      frag.appendChild(row);
+    }
+
+    if (filtered.length > 150) {
+      const note = document.createElement("p");
+      note.className = "admin-hint";
+      note.textContent = `İlk 150 sonuç gösteriliyor (toplam ${filtered.length}). Kategori seçerek veya arayarak daraltabilirsiniz.`;
+      frag.appendChild(note);
+    }
+    els.itemsList.appendChild(frag);
+  }
+
+  els.itemSearch.addEventListener("input", renderItems);
+  els.catFilter.addEventListener("change", renderItems);
+
+  /* ---- Item Add/Edit Modal ---- */
+  function openItemModal(item) {
+    $("item-editor-title").textContent = item ? "Ürünü Düzenle" : "Yeni Ürün Ekle";
+    $("edit-item-id").value = item ? String(item.id) : "";
+    $("edit-item-name").value = item ? item.name : "";
+    $("edit-item-cat").value = item
+      ? String(item.category_id)
+      : els.catFilter.value || (state.categories[0] ? String(state.categories[0].id) : "");
+    $("edit-item-price").value = item ? Number(item.price_numeric).toFixed(2) : "";
+    $("edit-item-desc").value = item ? item.description || "" : "";
+    $("edit-item-img").value = item ? item.image_url || "" : "";
+    $("edit-item-avail").checked = item ? Boolean(item.is_available) : true;
+    els.itemModal.showModal();
+  }
+
+  $("open-new-item").addEventListener("click", () => openItemModal(null));
+  $("item-editor-close").addEventListener("click", () => els.itemModal.close());
+  $("item-editor-cancel").addEventListener("click", () => els.itemModal.close());
+
+  els.itemForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = $("edit-item-id").value;
+    const payload = {
+      name: $("edit-item-name").value.trim(),
+      category_id: Number($("edit-item-cat").value),
+      price_numeric: Number($("edit-item-price").value),
+      description: $("edit-item-desc").value.trim(),
+      image_url: $("edit-item-img").value.trim(),
+      is_available: $("edit-item-avail").checked,
+    };
+    try {
+      if (id) {
+        await api(`/api/admin/items/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+        showToast("Ürün güncellendi");
+      } else {
+        await api("/api/admin/items", { method: "POST", body: JSON.stringify(payload) });
+        showToast("Yeni ürün eklendi");
+      }
+      els.itemModal.close();
+      await loadBootstrap();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  /* ---- Bulk Price Modal ---- */
+  $("open-bulk-price").addEventListener("click", () => {
+    els.bulkPreview.hidden = true;
+    els.bulkPreview.innerHTML = "";
+    els.bulkModal.showModal();
+  });
+  $("bulk-close").addEventListener("click", () => els.bulkModal.close());
+
+  async function runBulkPrice(dryRun) {
+    const payload = {
+      categoryId: $("bulk-cat").value ? Number($("bulk-cat").value) : null,
+      percent: Number($("bulk-percent").value),
+      roundTo: Number($("bulk-round").value),
+      dryRun,
+    };
+    const res = await api("/api/admin/items/bulk-price", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (dryRun) {
+      els.bulkPreview.hidden = false;
+      els.bulkPreview.innerHTML = `<strong>${res.affectedCount} ürün etkilenecek (örnek):</strong>`;
+      for (const s of res.sample || []) {
+        const line = document.createElement("div");
+        line.textContent = `${s.name}: ₺${s.oldPrice.toFixed(2)} → ₺${s.newPrice.toFixed(2)}`;
+        els.bulkPreview.appendChild(line);
+      }
+    } else {
+      els.bulkModal.close();
+      await loadBootstrap();
+      showToast(`${res.affectedCount} ürünün fiyatı güncellendi`);
+    }
+  }
+
+  $("bulk-preview-btn").addEventListener("click", () => {
+    runBulkPrice(true).catch((err) => showToast(err.message));
+  });
+
+  els.bulkForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!confirm("Seçili ürünlerin fiyatlarını topluca güncellemek istediğinize emin misiniz?")) return;
+    runBulkPrice(false).catch((err) => showToast(err.message));
+  });
+
+  /* ---- Campaigns (Pop-ups) ---- */
+  function renderCampaigns() {
+    els.campaignsList.innerHTML = "";
+    if (!state.campaigns.length) {
+      els.campaignsList.innerHTML = '<p class="admin-muted">Henüz kampanya eklenmemiş.</p>';
+      return;
+    }
+
+    for (const c of state.campaigns) {
+      const row = document.createElement("article");
+      row.className = "admin-row" + (c.is_active ? "" : " is-dimmed");
+      row.innerHTML = `
+        <div class="row-main">
+          <div class="row-meta">
+            <span class="pill-badge"></span>
+            <span class="pill-badge ${c.is_active ? "" : "pill-muted"}">${c.is_active ? "Aktif" : "Pasif"}</span>
+            <span class="pill-badge ${c.show_popup ? "" : "pill-muted"}">${c.show_popup ? "Açılış Pop-up Açık" : "Pop-up Kapalı"}</span>
+          </div>
+          <h3 class="row-title"></h3>
+          <p class="row-sub"></p>
+        </div>
+        <div class="row-controls">
+          <button type="button" class="small-btn" data-act="toggle-active">${c.is_active ? "Pasif Yap" : "Aktif Et"}</button>
+          <button type="button" class="small-btn" data-act="toggle-popup">${c.show_popup ? "Pop-up Kapat" : "Pop-up Aç"}</button>
+          <button type="button" class="small-btn" data-act="edit">Düzenle</button>
+          <button type="button" class="small-btn small-btn-danger" data-act="delete">Sil</button>
+        </div>
+      `;
+      row.querySelector(".row-meta .pill-badge").textContent = c.badge || "Kampanya";
+      row.querySelector(".row-title").textContent = c.title;
+      row.querySelector(".row-sub").textContent = c.subtitle || c.body || "";
+
+      row.querySelector('[data-act="toggle-active"]').addEventListener("click", async () => {
+        try {
+          await api(`/api/admin/campaigns/${c.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ is_active: !c.is_active }),
+          });
+          await loadBootstrap();
+          showToast("Kampanya durumu güncellendi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      row.querySelector('[data-act="toggle-popup"]').addEventListener("click", async () => {
+        try {
+          await api(`/api/admin/campaigns/${c.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ show_popup: !c.show_popup }),
+          });
+          await loadBootstrap();
+          showToast("Pop-up ayarı güncellendi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      row.querySelector('[data-act="edit"]').addEventListener("click", () => openCampModal(c));
+
+      row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+        if (!confirm(`"${c.title}" kampanyasını silmek istiyor musunuz?`)) return;
+        try {
+          await api(`/api/admin/campaigns/${c.id}`, { method: "DELETE" });
+          await loadBootstrap();
+          showToast("Kampanya silindi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      els.campaignsList.appendChild(row);
+    }
+  }
+
+  function openCampModal(camp) {
+    $("camp-editor-title").textContent = camp ? "Kampanyayı Düzenle" : "Yeni Kampanya Pop-up";
+    $("edit-camp-id").value = camp ? String(camp.id) : "";
+    $("edit-camp-badge").value = camp ? camp.badge || "Kampanya" : "Kampanya";
+    $("edit-camp-order").value = camp ? String(camp.sort_order ?? 0) : "0";
+    $("edit-camp-title").value = camp ? camp.title || "" : "";
+    $("edit-camp-subtitle").value = camp ? camp.subtitle || "" : "";
+    $("edit-camp-body").value = camp ? camp.body || "" : "";
+    $("edit-camp-img").value = camp ? camp.image_url || "" : "";
+    $("edit-camp-cta-label").value = camp ? camp.cta_label || "" : "";
+    $("edit-camp-cta-target").value = camp ? camp.cta_target || "" : "";
+    $("edit-camp-active").checked = camp ? Boolean(camp.is_active) : true;
+    $("edit-camp-popup").checked = camp ? Boolean(camp.show_popup) : true;
+    els.campModal.showModal();
+  }
+
+  $("open-new-campaign").addEventListener("click", () => openCampModal(null));
+  $("camp-editor-close").addEventListener("click", () => els.campModal.close());
+  $("camp-editor-cancel").addEventListener("click", () => els.campModal.close());
+
+  els.campForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = $("edit-camp-id").value;
+    const payload = {
+      badge: $("edit-camp-badge").value.trim(),
+      sort_order: Number($("edit-camp-order").value) || 0,
+      title: $("edit-camp-title").value.trim(),
+      subtitle: $("edit-camp-subtitle").value.trim(),
+      body: $("edit-camp-body").value.trim(),
+      image_url: $("edit-camp-img").value.trim(),
+      cta_label: $("edit-camp-cta-label").value.trim(),
+      cta_target: $("edit-camp-cta-target").value,
+      is_active: $("edit-camp-active").checked,
+      show_popup: $("edit-camp-popup").checked,
+    };
+    try {
+      if (id) {
+        await api(`/api/admin/campaigns/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+        showToast("Kampanya güncellendi");
+      } else {
+        await api("/api/admin/campaigns", { method: "POST", body: JSON.stringify(payload) });
+        showToast("Kampanya eklendi");
+      }
+      els.campModal.close();
+      await loadBootstrap();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  /* ---- Categories ---- */
+  function renderCategories() {
+    els.categoriesList.innerHTML = "";
+    const counts = new Map();
+    for (const it of state.items) counts.set(it.category_id, (counts.get(it.category_id) || 0) + 1);
+
+    for (const c of state.categories) {
+      const row = document.createElement("article");
+      row.className = "admin-row" + (c.is_active ? "" : " is-dimmed");
+      row.innerHTML = `
+        <div class="row-main">
+          <div class="row-meta">
+            <span class="pill-badge">${GROUP_LABELS[c.group_key] || c.group_key}</span>
+            <span>Sıra: ${c.sort_order}</span>
+            <span>${counts.get(c.id) || 0} ürün</span>
+          </div>
+          <h3 class="row-title"></h3>
+        </div>
+        <div class="row-controls">
+          <button type="button" class="small-btn" data-act="edit">Düzenle</button>
+          <button type="button" class="small-btn small-btn-danger" data-act="delete">Sil</button>
+        </div>
+      `;
+      row.querySelector(".row-title").textContent = c.title;
+      row.querySelector('[data-act="edit"]').addEventListener("click", () => openCatModal(c));
+      row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+        if (!confirm(`"${c.title}" kategorisi ve içindeki tüm ürünler silinecek. Emin misiniz?`)) return;
+        try {
+          await api(`/api/admin/categories/${c.id}`, { method: "DELETE" });
+          await loadBootstrap();
+          showToast("Kategori silindi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+      els.categoriesList.appendChild(row);
+    }
+  }
+
+  function openCatModal(cat) {
+    $("cat-editor-title").textContent = cat ? "Kategoriyi Düzenle" : "Yeni Kategori Ekle";
+    $("edit-cat-id").value = cat ? String(cat.id) : "";
+    $("edit-cat-title").value = cat ? cat.title : "";
+    $("edit-cat-group").value = cat ? cat.group_key : "food";
+    $("edit-cat-order").value = cat ? String(cat.sort_order ?? 0) : String(state.categories.length);
+    $("edit-cat-active").checked = cat ? Boolean(cat.is_active) : true;
+    els.catModal.showModal();
+  }
+
+  $("open-new-category").addEventListener("click", () => openCatModal(null));
+  $("cat-editor-close").addEventListener("click", () => els.catModal.close());
+  $("cat-editor-cancel").addEventListener("click", () => els.catModal.close());
+
+  els.catForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = $("edit-cat-id").value;
+    const payload = {
+      title: $("edit-cat-title").value.trim(),
+      group_key: $("edit-cat-group").value,
+      sort_order: Number($("edit-cat-order").value) || 0,
+      is_active: $("edit-cat-active").checked,
+    };
+    try {
+      if (id) {
+        await api(`/api/admin/categories/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+        showToast("Kategori güncellendi");
+      } else {
+        await api("/api/admin/categories", { method: "POST", body: JSON.stringify(payload) });
+        showToast("Kategori eklendi");
+      }
+      els.catModal.close();
+      await loadBootstrap();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  /* ---- Settings (Wi-Fi, Venue, About, Google Reviews) ---- */
+  function renderSettingsForms() {
+    const wifi = state.settings.wifi || {};
+    $("set-wifi-ssid").value = wifi.ssid || "ChopsBJK";
+    $("set-wifi-pass").value = wifi.password || "Chops2009";
+    $("set-wifi-note").value = wifi.note || "";
+
+    const venue = state.settings.venue || {};
+    $("set-venue-name").value = venue.name || "";
+    $("set-venue-sub").value = venue.subtitle || "";
+    $("set-venue-address").value = venue.address || "";
+    $("set-venue-phone").value = venue.phone || "";
+    $("set-venue-hours").value = venue.hours || "";
+    $("set-venue-maps-url").value = venue.mapsUrl || "";
+    $("set-venue-maps-embed").value = venue.mapsEmbedUrl || "";
+
+    const about = state.settings.about || {};
+    $("set-about-title").value = about.title || "";
+    $("set-about-desc").value = about.description || "";
+    $("set-about-highlights").value = (about.highlights || []).join("\n");
+
+    const reviews = state.settings.reviews || { rating: 4.2, googleUrl: "", items: [] };
+    $("set-rev-rating").value = reviews.rating ?? 4.2;
+    $("set-rev-url").value = reviews.googleUrl || "";
+    renderReviewsList(reviews.items || []);
+  }
+
+  function renderReviewsList(items) {
+    els.reviewsList.innerHTML = "";
+    if (!items.length) {
+      els.reviewsList.innerHTML = '<p class="admin-muted">Kayıtlı yorum yok.</p>';
+      return;
+    }
+    items.forEach((r, idx) => {
+      const row = document.createElement("div");
+      row.className = "admin-row";
+      row.innerHTML = `
+        <div class="row-main">
+          <div class="row-meta"><strong></strong> <span>${"★".repeat(Math.round(r.rating || 5))}</span></div>
+          <p class="row-sub"></p>
+        </div>
+        <div class="row-controls">
+          <button type="button" class="small-btn small-btn-danger" data-act="del">Sil</button>
+        </div>
+      `;
+      row.querySelector("strong").textContent = r.author || "Misafir";
+      row.querySelector(".row-sub").textContent = r.text || "";
+      row.querySelector('[data-act="del"]').addEventListener("click", async () => {
+        try {
+          const reviews = { ...(state.settings.reviews || {}), items: items.filter((_, i) => i !== idx) };
+          await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
+          state.settings.reviews = reviews;
+          renderReviewsList(reviews.items);
+          showToast("Yorum silindi");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+      els.reviewsList.appendChild(row);
+    });
+  }
+
+  $("form-wifi").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const wifi = {
+        ssid: $("set-wifi-ssid").value.trim(),
+        password: $("set-wifi-pass").value.trim(),
+        note: $("set-wifi-note").value.trim(),
+      };
+      await api("/api/admin/settings/wifi", { method: "PUT", body: JSON.stringify(wifi) });
+      state.settings.wifi = wifi;
+      showToast("Wi-Fi bilgileri kaydedildi");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  $("form-venue").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const venue = {
+        ...(state.settings.venue || {}),
+        name: $("set-venue-name").value.trim(),
+        subtitle: $("set-venue-sub").value.trim(),
+        address: $("set-venue-address").value.trim(),
+        phone: $("set-venue-phone").value.trim(),
+        hours: $("set-venue-hours").value.trim(),
+        mapsUrl: $("set-venue-maps-url").value.trim(),
+        mapsEmbedUrl: $("set-venue-maps-embed").value.trim(),
+      };
+      await api("/api/admin/settings/venue", { method: "PUT", body: JSON.stringify(venue) });
+      state.settings.venue = venue;
+      showToast("Mekan ve harita bilgileri kaydedildi");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  $("form-about").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const about = {
+        title: $("set-about-title").value.trim(),
+        description: $("set-about-desc").value.trim(),
+        highlights: $("set-about-highlights")
+          .value.split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      };
+      await api("/api/admin/settings/about", { method: "PUT", body: JSON.stringify(about) });
+      state.settings.about = about;
+      showToast("Hakkımızda bilgisi kaydedildi");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  $("form-reviews-meta").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const reviews = {
+        ...(state.settings.reviews || { items: [] }),
+        rating: Number($("set-rev-rating").value) || 4.2,
+        googleUrl: $("set-rev-url").value.trim(),
+      };
+      await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
+      state.settings.reviews = reviews;
+      showToast("Google puan ve linki kaydedildi");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  $("form-add-review").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const current = state.settings.reviews || { rating: 4.2, googleUrl: "", items: [] };
+      const nextItem = {
+        id: "rev-" + Date.now(),
+        author: $("new-rev-author").value.trim(),
+        rating: Number($("new-rev-stars").value) || 5,
+        date: "Google Yorumu",
+        text: $("new-rev-text").value.trim(),
+      };
+      const reviews = { ...current, items: [nextItem, ...(current.items || [])] };
+      await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
+      state.settings.reviews = reviews;
+      $("new-rev-author").value = "";
+      $("new-rev-text").value = "";
+      renderReviewsList(reviews.items);
+      showToast("Google yorumu eklendi");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  /* ---- Init ---- */
+  async function init() {
+    try {
+      const me = await api("/api/admin/me");
+      if (!me.configured) {
+        els.loginStatusNote.textContent =
+          "Sunucuda ADMIN_PASSWORD_HASH ve SESSION_SECRET henüz ayarlanmamış (.env dosyasını yapılandırın).";
+      }
+      if (me.authenticated) {
+        showDashboardView();
+        await loadBootstrap();
+      } else {
+        showLoginView();
+      }
+    } catch {
+      els.loginStatusNote.textContent =
+        "Admin paneli PostgreSQL backend sunucusuna bağlanamadı (statik önizleme modundasınız).";
+      showLoginView();
+    }
+  }
+
+  init();
+})();

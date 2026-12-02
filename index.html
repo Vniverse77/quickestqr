@@ -1,216 +1,433 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chops Bistro Beşiktaş — Dijital Menü</title>
-    <meta name="description" content="Chops Bistro Beşiktaş dijital menüsü — yemekler, kokteyller, sıcak ve soğuk içecekler." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f8f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14110f">
+  <title>Chops Bistro Beşiktaş — Dijital Menü</title>
+  <meta name="description" content="Chops Bistro Beşiktaş Cafe & Pub dijital QR menüsü. Sistem temasına uyumlu hızlı menü, kampanyalar, Wi-Fi ve konum bilgileri.">
+
+  <script>
+    (function () {
+      try {
         var saved = localStorage.getItem("quickestqr-theme");
         if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
         }
-      })();
-    </script>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#menu-content">Menüye atla</a>
+      } catch (e) {}
+    })();
+  </script>
 
-    <header class="topbar" id="topbar">
-      <div class="container topbar-inner">
-        <a class="brand" href="#top" aria-label="Chops Bistro Beşiktaş">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          <span class="brand-text">
-            <span class="brand-name">Chops Bistro</span>
-            <span class="brand-loc">Beşiktaş · İstanbul</span>
-          </span>
-        </a>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu-content">Menüye atla</a>
 
-        <div class="topbar-actions">
-          <button
-            type="button"
-            class="icon-btn"
-            id="theme-toggle"
-            aria-label="Tema değiştir (Sistem / Açık / Koyu)"
-            title="Tema: Sistem"
-          >
-            <svg class="icon" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-              <path d="M8 21h8M12 17v4"></path>
-            </svg>
-            <span class="btn-label" id="theme-label">Sistem</span>
-          </button>
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="Chops Bistro Beşiktaş ana menü">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name">Chops Bistro</span>
+          <span class="brand-loc">Beşiktaş · İstanbul</span>
+        </span>
+      </a>
 
-          <button
-            type="button"
-            class="tray-btn"
-            id="tray-toggle"
-            aria-label="Seçtiklerim listesini aç"
-            aria-expanded="false"
-            aria-controls="tray-drawer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <path d="M3 6h18"></path>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span class="tray-label">Listem</span>
-            <span class="tray-count" id="tray-count">0</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <section class="hero" id="top">
-      <div class="hero-media">
-        <img
-          id="hero-cover"
-          src="https://menu.quickly.com.tr/uploads/restorants/395c2fc2-43dc-4975-ac72-27d835226cd4_large.jpg"
-          alt="Chops Bistro Beşiktaş"
-          width="1200"
-          height="640"
-          referrerpolicy="no-referrer"
-          fetchpriority="high"
-        />
-        <div class="hero-scrim" aria-hidden="true"></div>
-      </div>
-      <div class="container hero-content">
-        <div class="hero-card">
-          <p class="hero-eyebrow">Cafe &amp; Pub · Dijital Menü</p>
-          <h1 id="restaurant-name">Chops Bistro Beşiktaş</h1>
-          <div class="hero-meta">
-            <span class="meta-item">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span id="restaurant-address">Beşiktaş, İstanbul</span>
-            </span>
-            <a class="meta-item meta-link" id="restaurant-phone" href="tel:+902122583179">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"></path>
-              </svg>
-              <span>+90 212 258 31 79</span>
-            </a>
-            <span class="meta-item" id="menu-stats">50 kategori · 337 ürün</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="controls-sticky" id="controls">
-      <div class="container controls-inner">
-        <div class="search-row">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="search"
-              id="search-input"
-              placeholder="Yemek, kokteyl veya içerik ara…"
-              autocomplete="off"
-              aria-label="Menüde ara"
-            />
-            <button type="button" class="clear-btn" id="search-clear" hidden aria-label="Aramayı temizle">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6 6 18M6 6l12 12"></path>
-              </svg>
-            </button>
-          </div>
-
-          <div class="group-tabs" role="tablist" aria-label="Menü grupları" id="group-tabs">
-            <button type="button" class="group-tab is-active" role="tab" aria-selected="true" data-group="all">Tümü</button>
-            <button type="button" class="group-tab" role="tab" aria-selected="false" data-group="food">Mutfak</button>
-            <button type="button" class="group-tab" role="tab" aria-selected="false" data-group="soft">İçecekler</button>
-            <button type="button" class="group-tab" role="tab" aria-selected="false" data-group="cocktails">Kokteyller</button>
-            <button type="button" class="group-tab" role="tab" aria-selected="false" data-group="bar">Bar &amp; Şarap</button>
-          </div>
-        </div>
-
-        <nav class="cat-rail" id="cat-rail" aria-label="Kategoriler"></nav>
-      </div>
-    </div>
-
-    <main class="container menu-main" id="menu-content">
-      <div class="loading-state" id="loading-state">Menü yükleniyor…</div>
-      <div id="menu-sections"></div>
-      <div class="empty-state" id="empty-state" hidden>
-        <p class="empty-title">Eşleşen ürün bulunamadı</p>
-        <p class="empty-sub">Arama kelimesini değiştirebilir veya tüm kategorilere dönebilirsiniz.</p>
-        <button type="button" class="reset-btn" id="reset-filters">Filtreleri temizle</button>
-      </div>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <p class="footer-brand">Chops Bistro Beşiktaş</p>
-          <p class="footer-note">Fiyatlar ve içerikler güncel menü verisinden alınmıştır. Alerjen bilgisi için servis ekibine danışabilirsiniz.</p>
-        </div>
-        <p class="footer-credit">QuickestQR · Vniverse77</p>
-      </div>
-    </footer>
-
-    <!-- Product Detail Modal -->
-    <dialog class="item-modal" id="item-modal" aria-labelledby="modal-title">
-      <div class="modal-shell">
-        <button type="button" class="modal-close" id="modal-close" aria-label="Kapat">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn mobile-search-trigger" id="mobile-search-btn" aria-label="Menüde ara">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
           </svg>
         </button>
-        <div class="modal-media" id="modal-media">
-          <img id="modal-img" src="" alt="" width="640" height="420" referrerpolicy="no-referrer" />
+
+        <button type="button" class="icon-btn desktop-only-btn" id="campaign-trigger" aria-label="Kampanyaları gör" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2Z"></path>
+          </svg>
+          <span class="btn-label">Kampanya</span>
+        </button>
+
+        <button type="button" class="icon-btn desktop-only-btn" id="about-toggle" aria-label="Hakkımızda, Wi-Fi ve Harita">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          <span class="btn-label">Hakkımızda</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir: Sistem" title="Tema: Sistem">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+          <span class="btn-label" id="theme-label">Sistem</span>
+        </button>
+
+        <button type="button" class="tray-btn" id="tray-toggle" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="tray-label">Listem</span>
+          <span class="tray-count" id="tray-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <img
+        id="hero-cover-img"
+        src="https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png"
+        alt=""
+        loading="eager"
+        decoding="async"
+        referrerpolicy="no-referrer"
+      >
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-card">
+        <p class="hero-eyebrow" id="hero-eyebrow">Cafe &amp; Pub · Dijital Menü</p>
+        <h1 id="hero-title">Chops Bistro Beşiktaş</h1>
+        <div class="hero-meta">
+          <span class="meta-item" id="hero-address-short">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"></path>
+              <circle cx="12" cy="11" r="2.2"></circle>
+            </svg>
+            Barbaros Bulvarı, Beşiktaş
+          </span>
+          <a class="meta-item meta-link" id="hero-phone" href="tel:+902122583179">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"></path>
+            </svg>
+            +90 212 258 31 79
+          </a>
+          <span class="meta-item" id="hero-stats">50 kategori · 337 ürün</span>
         </div>
-        <div class="modal-body">
-          <p class="modal-cat" id="modal-cat"></p>
-          <h2 class="modal-title" id="modal-title"></h2>
-          <p class="modal-price" id="modal-price"></p>
-          <p class="modal-desc" id="modal-desc"></p>
-          <div class="modal-actions">
-            <button type="button" class="primary-btn" id="modal-add-btn">Listeme Ekle</button>
-          </div>
+
+        <div class="hero-quickbar">
+          <button type="button" class="quick-chip" id="wifi-quick-btn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+            <span>Wi-Fi: <strong id="hero-wifi-ssid">ChopsBJK</strong></span>
+          </button>
+
+          <button type="button" class="quick-chip" id="map-quick-btn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+              <line x1="9" y1="3" x2="9" y2="18"></line>
+              <line x1="15" y1="6" x2="15" y2="21"></line>
+            </svg>
+            <span>Konum &amp; Hakkımızda</span>
+          </button>
+
+          <button type="button" class="quick-chip" id="campaign-quick-btn" hidden>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2Z"></path>
+            </svg>
+            <span>Kampanyalar</span>
+          </button>
         </div>
       </div>
-    </dialog>
+    </div>
+  </section>
 
-    <!-- Selection / Table Tray Drawer -->
-    <aside class="tray-drawer" id="tray-drawer" hidden aria-label="Seçtiklerim">
-      <div class="tray-backdrop" id="tray-backdrop"></div>
-      <div class="tray-panel" role="dialog" aria-labelledby="tray-heading">
-        <div class="tray-header">
-          <h2 id="tray-heading">Seçtiklerim</h2>
-          <button type="button" class="icon-btn" id="tray-close" aria-label="Kapat">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <div class="controls-sticky" id="controls">
+    <div class="container controls-inner">
+      <div class="search-row">
+        <div class="search-box" id="inline-search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Yemek, kokteyl veya içerik ara..."
+            autocomplete="off"
+            aria-label="Menüde ara"
+          >
+          <button type="button" id="search-clear" class="clear-btn" aria-label="Aramayı temizle" hidden>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
           </button>
         </div>
-        <p class="tray-hint">Masada sipariş verirken garsona göstermek için seçtiğiniz ürünler burada toplanır.</p>
-        <div class="tray-items" id="tray-items"></div>
-        <div class="tray-footer">
-          <div class="tray-total-row">
-            <span>Tahmini Toplam</span>
-            <strong id="tray-total">₺0,00</strong>
-          </div>
-          <button type="button" class="secondary-btn" id="tray-clear">Listeyi Temizle</button>
+
+        <nav class="group-tabs" id="group-tabs" aria-label="Menü grupları" role="tablist">
+          <button type="button" class="group-tab is-active" data-group="all" role="tab" aria-selected="true">Tümü</button>
+          <button type="button" class="group-tab" data-group="food" role="tab" aria-selected="false">Mutfak</button>
+          <button type="button" class="group-tab" data-group="drinks" role="tab" aria-selected="false">İçecekler</button>
+          <button type="button" class="group-tab" data-group="cocktails" role="tab" aria-selected="false">Kokteyller</button>
+          <button type="button" class="group-tab" data-group="bar" role="tab" aria-selected="false">Bar &amp; Şarap</button>
+        </nav>
+      </div>
+
+      <nav class="cat-rail" id="cat-rail" aria-label="Kategoriler"></nav>
+
+      <div class="active-cat-bar" id="active-cat-bar" hidden>
+        <button type="button" class="back-pill" id="active-cat-back">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Tüm Kategoriler</span>
+        </button>
+        <span class="active-cat-name" id="active-cat-name"></span>
+      </div>
+    </div>
+  </div>
+
+  <main id="menu-content" class="container menu-main">
+    <div id="loading-state" class="loading-state" role="status" aria-live="polite">
+      Menü yükleniyor...
+    </div>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p class="empty-title">Aramanıza uygun ürün bulunamadı</p>
+      <p class="empty-sub">Farklı bir kelime deneyin veya filtreyi sıfırlayın.</p>
+      <button type="button" class="reset-btn" id="reset-filters">Filtreyi Temizle</button>
+    </div>
+
+    <div id="menu-sections" class="menu-sections"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-venue-name">Chops Bistro Beşiktaş</strong>
+        <p class="footer-note">Fiyatlara KDV dahildir. Masa seçimleriniz yalnızca tahmin amaçlıdır; siparişinizi garsonunuza iletebilirsiniz.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" id="footer-about-btn">Hakkımızda · Wi-Fi · Harita</button>
+        <a class="footer-admin-link" href="/admin">Yönetici Girişi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Full-Screen Search Sheet -->
+  <div class="sheet-overlay" id="search-sheet" hidden role="dialog" aria-modal="true" aria-label="Menüde ara">
+    <div class="search-sheet-panel">
+      <div class="search-sheet-header">
+        <button type="button" class="sheet-back-btn" id="search-sheet-back" aria-label="Geri dön">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <div class="search-sheet-input-wrap">
+          <input
+            type="search"
+            id="sheet-search-input"
+            placeholder="Ne arıyorsunuz? (ör. burger, bira, tost...)"
+            autocomplete="off"
+            aria-label="Menüde hızlı ara"
+          >
+          <button type="button" class="clear-btn" id="sheet-search-clear" aria-label="Temizle" hidden>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
         </div>
       </div>
-    </aside>
 
-    <script src="app.js" defer></script>
-  </body>
+      <div class="search-sheet-body">
+        <div class="quick-terms" id="quick-terms">
+          <p class="quick-terms-label">Hızlı Aramalar</p>
+          <div class="quick-terms-list">
+            <button type="button" class="term-chip" data-term="Burger">Burger</button>
+            <button type="button" class="term-chip" data-term="Bira">Bira</button>
+            <button type="button" class="term-chip" data-term="Kokteyl">Kokteyl</button>
+            <button type="button" class="term-chip" data-term="Tost">Tost</button>
+            <button type="button" class="term-chip" data-term="Makarna">Makarna</button>
+            <button type="button" class="term-chip" data-term="Salata">Salata</button>
+            <button type="button" class="term-chip" data-term="Kahve">Kahve</button>
+            <button type="button" class="term-chip" data-term="Tatlı">Tatlı</button>
+          </div>
+        </div>
+
+        <p class="search-result-meta" id="sheet-result-meta" hidden></p>
+        <div class="sheet-results" id="sheet-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <dialog class="item-modal" id="item-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Kapat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div class="modal-media" id="modal-media">
+        <img id="modal-img" src="" alt="" referrerpolicy="no-referrer">
+      </div>
+      <div class="modal-body">
+        <p class="modal-cat" id="modal-cat"></p>
+        <h2 id="modal-title"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-foot">
+          <span class="modal-price" id="modal-price"></span>
+          <button type="button" class="primary-btn" id="modal-add-btn">Listeme Ekle</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Campaign Pop-up Modal -->
+  <dialog class="campaign-modal" id="campaign-modal" aria-labelledby="campaign-title">
+    <div class="campaign-shell">
+      <button type="button" class="modal-close" id="campaign-close" aria-label="Kampanyayı kapat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div class="campaign-media" id="campaign-media" hidden>
+        <img id="campaign-img" src="" alt="" referrerpolicy="no-referrer">
+      </div>
+      <div class="campaign-body">
+        <span class="campaign-badge" id="campaign-badge">Kampanya</span>
+        <h2 id="campaign-title"></h2>
+        <p class="campaign-subtitle" id="campaign-subtitle"></p>
+        <p class="campaign-text" id="campaign-text"></p>
+        <div class="campaign-actions">
+          <button type="button" class="primary-btn" id="campaign-cta" hidden></button>
+          <button type="button" class="secondary-btn" id="campaign-dismiss">Menüye Devam Et</button>
+        </div>
+        <div class="campaign-pager" id="campaign-pager" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- About / Wi-Fi / Map / Google Reviews Sheet -->
+  <div class="drawer" id="about-drawer" hidden>
+    <div class="drawer-backdrop" id="about-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-wide" role="dialog" aria-modal="true" aria-labelledby="about-heading">
+      <div class="drawer-head">
+        <h2 id="about-heading">Hakkımızda &amp; Bilgiler</h2>
+        <button type="button" class="icon-btn" id="about-close" aria-label="Kapat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body about-body">
+        <!-- Wi-Fi Card -->
+        <section class="info-card wifi-card" aria-label="Wi-Fi Bilgileri">
+          <div class="info-card-head">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+            <div>
+              <h3>Misafir Wi-Fi</h3>
+              <p class="info-sub" id="wifi-note">Ücretsiz misafir Wi-Fi ağı</p>
+            </div>
+          </div>
+          <div class="wifi-grid">
+            <div class="wifi-field">
+              <span class="wifi-label">Ağ Adı</span>
+              <strong class="wifi-value" id="wifi-ssid">ChopsBJK</strong>
+            </div>
+            <div class="wifi-field">
+              <span class="wifi-label">Şifre</span>
+              <strong class="wifi-value" id="wifi-password">Chops2009</strong>
+            </div>
+          </div>
+          <button type="button" class="primary-btn full-width" id="copy-wifi-btn">Wi-Fi Şifresini Kopyala</button>
+        </section>
+
+        <!-- About Venue -->
+        <section class="info-card" aria-label="Mekan Hakkında">
+          <h3 id="about-venue-title">Chops Bistro Beşiktaş Hakkında</h3>
+          <p class="about-desc" id="about-venue-desc"></p>
+          <ul class="about-highlights" id="about-highlights"></ul>
+          <div class="about-contact-row">
+            <span class="contact-pill" id="about-hours"></span>
+            <a class="contact-pill contact-link" id="about-phone" href="tel:+902122583179"></a>
+          </div>
+        </section>
+
+        <!-- Map & Location -->
+        <section class="info-card" aria-label="Konum ve Harita">
+          <h3>Konum &amp; Harita</h3>
+          <p class="about-address" id="about-address"></p>
+          <div class="map-frame-wrap">
+            <iframe
+              id="about-map-iframe"
+              title="Chops Bistro Beşiktaş Harita"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <a class="secondary-btn full-width" id="about-maps-link" href="#" target="_blank" rel="noopener noreferrer">
+            Google Haritalar'da Yol Tarifi Al
+          </a>
+        </section>
+
+        <!-- Google Reviews (inside About) -->
+        <section class="info-card" aria-label="Google Yorumları">
+          <details class="reviews-details" id="reviews-details">
+            <summary class="reviews-summary">
+              <div>
+                <h3>Google Yorumları</h3>
+                <p class="info-sub" id="reviews-summary-sub">Misafir değerlendirmelerini gör</p>
+              </div>
+              <div class="rating-pill">
+                <span class="rating-star" aria-hidden="true">★</span>
+                <strong id="reviews-rating">4.2</strong>
+                <span>/ 5</span>
+              </div>
+            </summary>
+            <div class="reviews-list" id="reviews-list"></div>
+            <a class="secondary-btn full-width" id="reviews-google-link" href="#" target="_blank" rel="noopener noreferrer">
+              Google'da Tüm Yorumları Gör / Yorum Yaz
+            </a>
+          </details>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Selection / Estimate Tray Drawer -->
+  <div class="drawer" id="tray-drawer" hidden>
+    <div class="drawer-backdrop" id="tray-backdrop"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="tray-heading">
+      <div class="drawer-head">
+        <h2 id="tray-heading">Seçim Listem</h2>
+        <button type="button" class="icon-btn" id="tray-close" aria-label="Listeyi kapat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="tray-items">
+        <p class="tray-hint">Henüz ürün eklemediniz.</p>
+      </div>
+      <div class="drawer-foot">
+        <div class="tray-total-row">
+          <span>Tahmini Toplam</span>
+          <strong id="tray-total">₺0.00</strong>
+        </div>
+        <button type="button" class="secondary-btn" id="tray-clear">Listeyi Temizle</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
 </html>

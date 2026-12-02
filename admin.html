@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>QuickestQR Admin — Chops Bistro Beşiktaş</title>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("quickestqr-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/admin" class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-text">
+          <span class="brand-name">QuickestQR Admin</span>
+          <span class="brand-loc">Chops Bistro Beşiktaş</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" rel="noopener" class="icon-btn" title="Canlı menüyü aç">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span class="btn-label">Menüyü Gör</span>
+        </a>
+        <button type="button" class="icon-btn" id="admin-theme-toggle" aria-label="Tema değiştir">
+          <span id="admin-theme-label">Sistem</span>
+        </button>
+        <button type="button" class="icon-btn" id="logout-btn" hidden>Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Login View -->
+    <section class="login-shell" id="login-view">
+      <div class="admin-card login-card">
+        <p class="hero-eyebrow" style="color: var(--accent);">Yönetim Paneli</p>
+        <h1>Yönetici Girişi</h1>
+        <p class="admin-muted" id="login-status-note">Menü, fiyatlar, kampanya pop-up'ları ve mekan bilgilerini buradan anlık yönetebilirsiniz.</p>
+        <form id="login-form" class="admin-form">
+          <label class="field">
+            <span>Kullanıcı Adı</span>
+            <input type="text" id="login-user" name="username" value="admin" autocomplete="username" required>
+          </label>
+          <label class="field">
+            <span>Parola</span>
+            <input type="password" id="login-pass" name="password" autocomplete="current-password" required>
+          </label>
+          <p class="form-error" id="login-error" hidden></p>
+          <button type="submit" class="primary-btn">Giriş Yap</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" hidden>
+      <div class="admin-stats" id="admin-stats">
+        <div class="stat-box">
+          <span class="stat-label">Toplam Ürün</span>
+          <strong class="stat-val" id="stat-items">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Kategori</span>
+          <strong class="stat-val" id="stat-cats">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Aktif Kampanya</span>
+          <strong class="stat-val" id="stat-camps">0</strong>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" id="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab is-active" data-tab="items" role="tab" aria-selected="true">Ürünler &amp; Fiyatlar</button>
+        <button type="button" class="admin-tab" data-tab="campaigns" role="tab" aria-selected="false">Kampanyalar (Pop-up)</button>
+        <button type="button" class="admin-tab" data-tab="categories" role="tab" aria-selected="false">Kategoriler</button>
+        <button type="button" class="admin-tab" data-tab="settings" role="tab" aria-selected="false">Mekan · Wi-Fi · Yorumlar</button>
+      </nav>
+
+      <!-- TAB 1: Items & Quick Price -->
+      <section class="tab-panel" id="tab-items">
+        <div class="toolbar">
+          <input type="search" id="admin-item-search" class="toolbar-input" placeholder="Ürün veya kategori ara...">
+          <select id="admin-cat-filter" class="toolbar-select" aria-label="Kategori filtresi">
+            <option value="">Tüm Kategoriler</option>
+          </select>
+          <div class="toolbar-actions">
+            <button type="button" class="secondary-btn compact-btn" id="open-bulk-price">+ Toplu Fiyat (%)</button>
+            <button type="button" class="primary-btn compact-btn" id="open-new-item">+ Yeni Ürün</button>
+          </div>
+        </div>
+        <p class="admin-hint">İpucu: Her satırdaki fiyat kutusunu değiştirip <strong>Kaydet</strong>'e veya <strong>Enter</strong>'a basarak fiyatı saniyeler içinde güncelleyebilirsiniz.</p>
+        <div class="admin-list" id="admin-items-list"></div>
+      </section>
+
+      <!-- TAB 2: Campaigns (Pop-ups) -->
+      <section class="tab-panel" id="tab-campaigns" hidden>
+        <div class="toolbar">
+          <div>
+            <h2 class="panel-title">Kampanyalar &amp; Açılış Pop-up'ları</h2>
+            <p class="admin-muted">Aktif ve "Açılışta Pop-up" seçili kampanyalar müşteri menüyü açtığında otomatik gösterilir.</p>
+          </div>
+          <button type="button" class="primary-btn compact-btn" id="open-new-campaign">+ Yeni Kampanya</button>
+        </div>
+        <div class="admin-list" id="admin-campaigns-list"></div>
+      </section>
+
+      <!-- TAB 3: Categories -->
+      <section class="tab-panel" id="tab-categories" hidden>
+        <div class="toolbar">
+          <div>
+            <h2 class="panel-title">Menü Kategorileri</h2>
+            <p class="admin-muted">Kategori sıralamasını, grubunu ve görünürlüğünü yönetin.</p>
+          </div>
+          <button type="button" class="primary-btn compact-btn" id="open-new-category">+ Yeni Kategori</button>
+        </div>
+        <div class="admin-list" id="admin-categories-list"></div>
+      </section>
+
+      <!-- TAB 4: Venue, Wi-Fi, About & Google Reviews -->
+      <section class="tab-panel" id="tab-settings" hidden>
+        <div class="settings-grid">
+          <!-- Wi-Fi -->
+          <form class="admin-card admin-form" id="form-wifi">
+            <h2>Wi-Fi Bilgileri</h2>
+            <label class="field">
+              <span>Wi-Fi Ağ Adı (SSID)</span>
+              <input type="text" id="set-wifi-ssid" required>
+            </label>
+            <label class="field">
+              <span>Wi-Fi Şifresi</span>
+              <input type="text" id="set-wifi-pass" required>
+            </label>
+            <label class="field">
+              <span>Açıklama Notu</span>
+              <input type="text" id="set-wifi-note">
+            </label>
+            <button type="submit" class="primary-btn">Wi-Fi Bilgilerini Kaydet</button>
+          </form>
+
+          <!-- Venue & Map -->
+          <form class="admin-card admin-form" id="form-venue">
+            <h2>Mekan &amp; Harita Bilgileri</h2>
+            <label class="field">
+              <span>Mekan Adı</span>
+              <input type="text" id="set-venue-name" required>
+            </label>
+            <label class="field">
+              <span>Alt Başlık</span>
+              <input type="text" id="set-venue-sub">
+            </label>
+            <label class="field">
+              <span>Adres</span>
+              <textarea id="set-venue-address" rows="2"></textarea>
+            </label>
+            <label class="field">
+              <span>Telefon</span>
+              <input type="text" id="set-venue-phone">
+            </label>
+            <label class="field">
+              <span>Çalışma Saatleri</span>
+              <input type="text" id="set-venue-hours">
+            </label>
+            <label class="field">
+              <span>Google Haritalar Yol Tarifi Linki</span>
+              <input type="url" id="set-venue-maps-url">
+            </label>
+            <label class="field">
+              <span>Google Haritalar Embed (iframe) URL</span>
+              <input type="url" id="set-venue-maps-embed">
+            </label>
+            <button type="submit" class="primary-btn">Mekan Bilgilerini Kaydet</button>
+          </form>
+
+          <!-- About -->
+          <form class="admin-card admin-form" id="form-about">
+            <h2>Hakkımızda Metni</h2>
+            <label class="field">
+              <span>Başlık</span>
+              <input type="text" id="set-about-title" required>
+            </label>
+            <label class="field">
+              <span>Açıklama</span>
+              <textarea id="set-about-desc" rows="4"></textarea>
+            </label>
+            <label class="field">
+              <span>Öne Çıkan Özellikler (her satıra bir madde)</span>
+              <textarea id="set-about-highlights" rows="4"></textarea>
+            </label>
+            <button type="submit" class="primary-btn">Hakkımızda Bilgisini Kaydet</button>
+          </form>
+
+          <!-- Google Reviews -->
+          <div class="admin-card admin-form">
+            <h2>Google Yorumları (Hakkımızda İçinde)</h2>
+            <form id="form-reviews-meta" class="admin-form">
+              <div class="two-col">
+                <label class="field">
+                  <span>Google Puanı (örn. 4.2)</span>
+                  <input type="number" id="set-rev-rating" step="0.1" min="1" max="5" required>
+                </label>
+                <label class="field">
+                  <span>Google Profil / Yorum Linki</span>
+                  <input type="url" id="set-rev-url" required>
+                </label>
+              </div>
+              <button type="submit" class="secondary-btn">Puan &amp; Linki Kaydet</button>
+            </form>
+
+            <hr class="admin-divider">
+            <h3 class="sub-heading">Kayıtlı Yorumlar</h3>
+            <div class="admin-list" id="admin-reviews-list"></div>
+
+            <form id="form-add-review" class="admin-form">
+              <h3 class="sub-heading">Yeni Yorum Ekle</h3>
+              <div class="two-col">
+                <label class="field">
+                  <span>Misafir Adı</span>
+                  <input type="text" id="new-rev-author" placeholder="ör. Ahmet Y." required>
+                </label>
+                <label class="field">
+                  <span>Yıldız (1-5)</span>
+                  <input type="number" id="new-rev-stars" min="1" max="5" value="5" required>
+                </label>
+              </div>
+              <label class="field">
+                <span>Yorum Metni</span>
+                <textarea id="new-rev-text" rows="2" placeholder="Yorum metni..." required></textarea>
+              </label>
+              <button type="submit" class="primary-btn">Yorum Ekle</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modal: Add / Edit Item -->
+  <dialog class="admin-modal" id="item-editor-modal">
+    <form class="admin-modal-body admin-form" id="item-editor-form">
+      <div class="modal-top">
+        <h2 id="item-editor-title">Yeni Ürün</h2>
+        <button type="button" class="icon-btn" id="item-editor-close" aria-label="Kapat">×</button>
+      </div>
+      <input type="hidden" id="edit-item-id">
+      <label class="field">
+        <span>Ürün Adı</span>
+        <input type="text" id="edit-item-name" required>
+      </label>
+      <div class="two-col">
+        <label class="field">
+          <span>Kategori</span>
+          <select id="edit-item-cat" required></select>
+        </label>
+        <label class="field">
+          <span>Fiyat (₺)</span>
+          <input type="number" id="edit-item-price" step="0.01" min="0" required>
+        </label>
+      </div>
+      <label class="field">
+        <span>Açıklama / İçerik</span>
+        <textarea id="edit-item-desc" rows="3"></textarea>
+      </label>
+      <label class="field">
+        <span>Görsel URL (isteğe bağlı)</span>
+        <input type="url" id="edit-item-img" placeholder="https://...">
+      </label>
+      <label class="checkbox-field">
+        <input type="checkbox" id="edit-item-avail" checked>
+        <span>Menüde aktif / stokta göster</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="item-editor-cancel">İptal</button>
+        <button type="submit" class="primary-btn">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Bulk Price Update -->
+  <dialog class="admin-modal" id="bulk-price-modal">
+    <form class="admin-modal-body admin-form" id="bulk-price-form">
+      <div class="modal-top">
+        <h2>Toplu Fiyat Güncelleme (%)</h2>
+        <button type="button" class="icon-btn" id="bulk-close" aria-label="Kapat">×</button>
+      </div>
+      <p class="admin-muted">Fiyat dalgalanmalarında tüm menüyü veya tek bir kategoriyi yüzdelik oranla anında güncelleyin.</p>
+      <label class="field">
+        <span>Hedef Kategori</span>
+        <select id="bulk-cat">
+          <option value="">Tüm Menü (337+ ürün)</option>
+        </select>
+      </label>
+      <div class="two-col">
+        <label class="field">
+          <span>Değişim Oranı (%) — Örn: 10 veya -5</span>
+          <input type="number" id="bulk-percent" step="0.5" value="10" required>
+        </label>
+        <label class="field">
+          <span>Yuvarlama</span>
+          <select id="bulk-round">
+            <option value="5">En yakın 5 ₺</option>
+            <option value="10">En yakın 10 ₺</option>
+            <option value="1">En yakın 1 ₺</option>
+            <option value="0">Yuvarlama yok (kuruşlu)</option>
+          </select>
+        </label>
+      </div>
+      <div class="bulk-preview" id="bulk-preview" hidden></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="bulk-preview-btn">Önizle</button>
+        <button type="submit" class="primary-btn">Fiyatları Güncelle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Add / Edit Campaign -->
+  <dialog class="admin-modal" id="campaign-editor-modal">
+    <form class="admin-modal-body admin-form" id="campaign-editor-form">
+      <div class="modal-top">
+        <h2 id="camp-editor-title">Yeni Kampanya Pop-up</h2>
+        <button type="button" class="icon-btn" id="camp-editor-close" aria-label="Kapat">×</button>
+      </div>
+      <input type="hidden" id="edit-camp-id">
+      <div class="two-col">
+        <label class="field">
+          <span>Rozet (örn. Fırsat, Maç Günü)</span>
+          <input type="text" id="edit-camp-badge" value="Kampanya">
+        </label>
+        <label class="field">
+          <span>Sıra</span>
+          <input type="number" id="edit-camp-order" value="0">
+        </label>
+      </div>
+      <label class="field">
+        <span>Başlık</span>
+        <input type="text" id="edit-camp-title" required>
+      </label>
+      <label class="field">
+        <span>Alt Başlık</span>
+        <input type="text" id="edit-camp-subtitle">
+      </label>
+      <label class="field">
+        <span>Açıklama</span>
+        <textarea id="edit-camp-body" rows="3"></textarea>
+      </label>
+      <label class="field">
+        <span>Görsel URL (isteğe bağlı)</span>
+        <input type="url" id="edit-camp-img" placeholder="https://...">
+      </label>
+      <div class="two-col">
+        <label class="field">
+          <span>Buton Yazısı (isteğe bağlı)</span>
+          <input type="text" id="edit-camp-cta-label" placeholder="örn. Kokteylleri Gör">
+        </label>
+        <label class="field">
+          <span>Buton Hedefi</span>
+          <select id="edit-camp-cta-target">
+            <option value="">Hedef yok</option>
+            <option value="group:food">Mutfak sekmesi</option>
+            <option value="group:drinks">İçecekler sekmesi</option>
+            <option value="group:cocktails">Kokteyller sekmesi</option>
+            <option value="group:bar">Bar &amp; Şarap sekmesi</option>
+            <option value="about">Hakkımızda / Wi-Fi / Harita</option>
+          </select>
+        </label>
+      </div>
+      <label class="checkbox-field">
+        <input type="checkbox" id="edit-camp-active" checked>
+        <span>Kampanya aktif</span>
+      </label>
+      <label class="checkbox-field">
+        <input type="checkbox" id="edit-camp-popup" checked>
+        <span>Menü açıldığında otomatik pop-up olarak göster</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="camp-editor-cancel">İptal</button>
+        <button type="submit" class="primary-btn">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Add / Edit Category -->
+  <dialog class="admin-modal" id="cat-editor-modal">
+    <form class="admin-modal-body admin-form" id="cat-editor-form">
+      <div class="modal-top">
+        <h2 id="cat-editor-title">Yeni Kategori</h2>
+        <button type="button" class="icon-btn" id="cat-editor-close" aria-label="Kapat">×</button>
+      </div>
+      <input type="hidden" id="edit-cat-id">
+      <label class="field">
+        <span>Kategori Adı</span>
+        <input type="text" id="edit-cat-title" required>
+      </label>
+      <div class="two-col">
+        <label class="field">
+          <span>Grup</span>
+          <select id="edit-cat-group">
+            <option value="food">Mutfak</option>
+            <option value="drinks">İçecekler</option>
+            <option value="cocktails">Kokteyller</option>
+            <option value="bar">Bar &amp; Şarap</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sıra No</span>
+          <input type="number" id="edit-cat-order" value="0">
+        </label>
+      </div>
+      <label class="checkbox-field">
+        <input type="checkbox" id="edit-cat-active" checked>
+        <span>Menüde görünür</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cat-editor-cancel">İptal</button>
+        <button type="submit" class="primary-btn">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>
