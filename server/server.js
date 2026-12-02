@@ -31,8 +31,10 @@ const ALLOWED_STATIC_FILES = new Map([
   ["/admin.js", { file: "admin.js", mime: "application/javascript; charset=utf-8" }],
   ["/data/menu.json", { file: "data/menu.json", mime: "application/json; charset=utf-8" }],
   ["/assets/chops-logo.png", { file: "assets/chops-logo.png", mime: "image/png" }],
+  ["/assets/chops-logo-white.png", { file: "assets/chops-logo-white.png", mime: "image/png" }],
   ["/assets/chops-logo-full.png", { file: "assets/chops-logo-full.png", mime: "image/png" }],
   ["/assets/chops-wordmark.png", { file: "assets/chops-wordmark.png", mime: "image/png" }],
+  ["/assets/chops-wordmark-white.png", { file: "assets/chops-wordmark-white.png", mime: "image/png" }],
   ["/assets/chops-c-mark.png", { file: "assets/chops-c-mark.png", mime: "image/png" }],
   ["/assets/chops-c-badge.png", { file: "assets/chops-c-badge.png", mime: "image/png" }],
   ["/assets/favicon-32.png", { file: "assets/favicon-32.png", mime: "image/png" }],
@@ -576,11 +578,10 @@ function serveStatic(req, res, pathname) {
       res.end("Read Error");
       return;
     }
-    const isHtml = entry.mime.startsWith("text/html");
     const isImage = entry.mime.startsWith("image/");
     res.writeHead(200, {
       "Content-Type": entry.mime,
-      "Cache-Control": isHtml ? "no-cache" : isImage ? "public, max-age=86400" : "public, max-age=300",
+      "Cache-Control": isImage ? "public, max-age=86400" : "no-cache, must-revalidate",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
     });

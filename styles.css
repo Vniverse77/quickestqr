@@ -175,6 +175,10 @@ input {
   color: inherit;
 }
 
+a {
+  color: inherit;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -2318,7 +2322,7 @@ body.has-floating-tray .site-footer {
   display: block;
   width: min(260px, 68vw);
   height: auto;
-  filter: invert(1) brightness(0.97) drop-shadow(0 4px 18px oklch(0.05 0.01 55 / 0.45));
+  filter: drop-shadow(0 4px 18px oklch(0.05 0.01 55 / 0.45));
 }
 
 @media (min-width: 768px) {
