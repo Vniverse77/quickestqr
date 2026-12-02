@@ -238,8 +238,8 @@
       rating: 4.2,
       googleUrl:
         "https://www.google.com/maps/search/?api=1&query=Chops+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
-      tripadvisorUrl: "https://www.tripadvisor.com.tr/UserReview",
-      eksiUrl: "https://eksisozluk.com/chops-cafe-pub",
+      tripadvisorUrl: "https://www.tripadvisor.com.tr/Restaurant_Review-g293974-d7828114-Reviews-Chops_Cafe_Pub-Istanbul.html",
+      eksiUrl: "https://eksisozluk.com/chops--1301680",
       items: [
         {
           id: "rev-1",
