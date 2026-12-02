@@ -23,14 +23,21 @@ const HOST = process.env.HOST || "0.0.0.0";
 const ALLOWED_STATIC_FILES = new Map([
   ["/", { file: "index.html", mime: "text/html; charset=utf-8" }],
   ["/index.html", { file: "index.html", mime: "text/html; charset=utf-8" }],
-  ["/admin", { file: "admin.html", mime: "text/html; charset=utf-8" }],
-  ["/admin/", { file: "admin.html", mime: "text/html; charset=utf-8" }],
-  ["/admin.html", { file: "admin.html", mime: "text/html; charset=utf-8" }],
+  ["/v77", { file: "admin.html", mime: "text/html; charset=utf-8" }],
+  ["/v77/", { file: "admin.html", mime: "text/html; charset=utf-8" }],
   ["/styles.css", { file: "styles.css", mime: "text/css; charset=utf-8" }],
   ["/admin.css", { file: "admin.css", mime: "text/css; charset=utf-8" }],
   ["/app.js", { file: "app.js", mime: "application/javascript; charset=utf-8" }],
   ["/admin.js", { file: "admin.js", mime: "application/javascript; charset=utf-8" }],
   ["/data/menu.json", { file: "data/menu.json", mime: "application/json; charset=utf-8" }],
+  ["/assets/chops-logo.png", { file: "assets/chops-logo.png", mime: "image/png" }],
+  ["/assets/chops-logo-full.png", { file: "assets/chops-logo-full.png", mime: "image/png" }],
+  ["/assets/chops-wordmark.png", { file: "assets/chops-wordmark.png", mime: "image/png" }],
+  ["/assets/chops-c-mark.png", { file: "assets/chops-c-mark.png", mime: "image/png" }],
+  ["/assets/chops-c-badge.png", { file: "assets/chops-c-badge.png", mime: "image/png" }],
+  ["/assets/favicon-32.png", { file: "assets/favicon-32.png", mime: "image/png" }],
+  ["/assets/favicon-192.png", { file: "assets/favicon-192.png", mime: "image/png" }],
+  ["/assets/apple-touch-icon.png", { file: "assets/apple-touch-icon.png", mime: "image/png" }],
 ]);
 
 function sendJson(res, status, data, extraHeaders = {}) {
@@ -113,12 +120,12 @@ async function fetchPublicPayload() {
        ORDER BY sort_order ASC, id ASC`
     ),
     pool.query(
-      `SELECT id, title, subtitle, body, badge, image_url, cta_label, cta_target, show_popup, starts_at, ends_at, sort_order
+      `SELECT id, kind, event_date, title, subtitle, body, badge, image_url, cta_label, cta_target, show_popup, starts_at, ends_at, sort_order
        FROM campaigns
        WHERE is_active = TRUE
          AND (starts_at IS NULL OR starts_at <= NOW())
          AND (ends_at IS NULL OR ends_at >= NOW())
-       ORDER BY sort_order ASC, id DESC`
+       ORDER BY (CASE WHEN kind = 'event' THEN 0 ELSE 1 END) ASC, sort_order ASC, id DESC`
     ),
     fetchSettingsMap(),
   ]);
@@ -178,9 +185,9 @@ async function fetchAdminBootstrap() {
        ORDER BY category_id ASC, sort_order ASC, id ASC`
     ),
     pool.query(
-      `SELECT id, title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, starts_at, ends_at, sort_order, updated_at
+      `SELECT id, kind, event_date, title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, starts_at, ends_at, sort_order, updated_at
        FROM campaigns
-       ORDER BY sort_order ASC, id DESC`
+       ORDER BY (CASE WHEN kind = 'event' THEN 0 ELSE 1 END) ASC, sort_order ASC, id DESC`
     ),
     fetchSettingsMap(),
   ]);
@@ -231,8 +238,8 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, payload);
   }
 
-  // Admin Session Check
-  if (method === "GET" && pathname === "/api/admin/me") {
+  // Admin Session Check (hidden /api/v77/* namespace)
+  if (method === "GET" && pathname === "/api/v77/me") {
     const configured = isAuthConfigured();
     const session = configured ? getAdminSession(req) : null;
     return sendJson(res, 200, {
@@ -243,9 +250,9 @@ async function handleApi(req, res, url) {
   }
 
   // Admin Login
-  if (method === "POST" && pathname === "/api/admin/login") {
+  if (method === "POST" && pathname === "/api/v77/login") {
     if (!isAuthConfigured()) {
-      return sendJson(res, 503, { error: "Admin kimlik doğrulaması sunucuda yapılandırılmamış." });
+      return sendJson(res, 503, { error: "Yönetici kimlik doğrulaması sunucuda yapılandırılmamış." });
     }
     const ip = getClientIp(req);
     const limit = checkRateLimit(ip);
@@ -271,23 +278,23 @@ async function handleApi(req, res, url) {
   }
 
   // Admin Logout
-  if (method === "POST" && pathname === "/api/admin/logout") {
+  if (method === "POST" && pathname === "/api/v77/logout") {
     return sendJson(res, 200, { ok: true }, { "Set-Cookie": buildSessionCookie("", true) });
   }
 
-  // ---- Protected Admin Routes ----
-  if (pathname.startsWith("/api/admin/")) {
+  // ---- Protected Admin Routes (/api/v77/*) ----
+  if (pathname.startsWith("/api/v77/")) {
     const session = requireAdmin(req, res);
     if (!session) return;
 
     // Bootstrap
-    if (method === "GET" && pathname === "/api/admin/bootstrap") {
+    if (method === "GET" && pathname === "/api/v77/bootstrap") {
       const data = await fetchAdminBootstrap();
       return sendJson(res, 200, data);
     }
 
     // Categories CRUD
-    if (method === "POST" && pathname === "/api/admin/categories") {
+    if (method === "POST" && pathname === "/api/v77/categories") {
       const b = await readJsonBody(req);
       const title = String(b.title || "").trim();
       if (!title) return sendJson(res, 400, { error: "Kategori adı zorunludur." });
@@ -307,7 +314,7 @@ async function handleApi(req, res, url) {
       return sendJson(res, 201, rows[0]);
     }
 
-    const catMatch = pathname.match(/^\/api\/admin\/categories\/(\d+)$/);
+    const catMatch = pathname.match(/^\/api\/v77\/categories\/(\d+)$/);
     if (catMatch) {
       const id = Number(catMatch[1]);
       if (method === "PATCH") {
@@ -338,7 +345,7 @@ async function handleApi(req, res, url) {
     }
 
     // Bulk Price Update (Price Fluctuations)
-    if (method === "POST" && pathname === "/api/admin/items/bulk-price") {
+    if (method === "POST" && pathname === "/api/v77/items/bulk-price") {
       const b = await readJsonBody(req);
       const percent = toSafeNumber(b.percent, NaN);
       if (!Number.isFinite(percent) || percent < -90 || percent > 500) {
@@ -402,7 +409,7 @@ async function handleApi(req, res, url) {
     }
 
     // Items CRUD
-    if (method === "POST" && pathname === "/api/admin/items") {
+    if (method === "POST" && pathname === "/api/v77/items") {
       const b = await readJsonBody(req);
       const name = String(b.name || "").trim();
       const categoryId = Number(b.category_id);
@@ -426,7 +433,7 @@ async function handleApi(req, res, url) {
       return sendJson(res, 201, { ...rows[0], price_numeric: Number(rows[0].price_numeric) });
     }
 
-    const itemMatch = pathname.match(/^\/api\/admin\/items\/(\d+)$/);
+    const itemMatch = pathname.match(/^\/api\/v77\/items\/(\d+)$/);
     if (itemMatch) {
       const id = Number(itemMatch[1]);
       if (method === "PATCH") {
@@ -464,20 +471,23 @@ async function handleApi(req, res, url) {
       }
     }
 
-    // Campaigns CRUD
-    if (method === "POST" && pathname === "/api/admin/campaigns") {
+    // Campaigns & Events CRUD
+    if (method === "POST" && pathname === "/api/v77/campaigns") {
       const b = await readJsonBody(req);
       const title = String(b.title || "").trim();
-      if (!title) return sendJson(res, 400, { error: "Kampanya başlığı zorunludur." });
+      if (!title) return sendJson(res, 400, { error: "Başlık zorunludur." });
+      const kind = b.kind === "event" ? "event" : "campaign";
       const { rows } = await pool.query(
-        `INSERT INTO campaigns (title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, starts_at, ends_at, sort_order)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+        `INSERT INTO campaigns (kind, event_date, title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, starts_at, ends_at, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
          RETURNING *`,
         [
+          kind,
+          String(b.event_date || "").trim(),
           title,
           String(b.subtitle || "").trim(),
           String(b.body || "").trim(),
-          String(b.badge || "Kampanya").trim(),
+          String(b.badge || (kind === "event" ? "Etkinlik" : "Kampanya")).trim(),
           String(b.image_url || "").trim(),
           String(b.cta_label || "").trim(),
           String(b.cta_target || "").trim(),
@@ -491,22 +501,25 @@ async function handleApi(req, res, url) {
       return sendJson(res, 201, rows[0]);
     }
 
-    const campMatch = pathname.match(/^\/api\/admin\/campaigns\/(\d+)$/);
+    const campMatch = pathname.match(/^\/api\/v77\/campaigns\/(\d+)$/);
     if (campMatch) {
       const id = Number(campMatch[1]);
       if (method === "PATCH") {
         const b = await readJsonBody(req);
         const { rows: existingRows } = await pool.query("SELECT * FROM campaigns WHERE id = $1", [id]);
-        if (!existingRows.length) return sendJson(res, 404, { error: "Kampanya bulunamadı." });
+        if (!existingRows.length) return sendJson(res, 404, { error: "Kayıt bulunamadı." });
         const cur = existingRows[0];
+        const kind = b.kind === "event" ? "event" : b.kind === "campaign" ? "campaign" : cur.kind || "campaign";
         const { rows } = await pool.query(
           `UPDATE campaigns
-           SET title = $1, subtitle = $2, body = $3, badge = $4, image_url = $5,
-               cta_label = $6, cta_target = $7, is_active = $8, show_popup = $9,
-               starts_at = $10, ends_at = $11, sort_order = $12, updated_at = NOW()
-           WHERE id = $13
+           SET kind = $1, event_date = $2, title = $3, subtitle = $4, body = $5, badge = $6, image_url = $7,
+               cta_label = $8, cta_target = $9, is_active = $10, show_popup = $11,
+               starts_at = $12, ends_at = $13, sort_order = $14, updated_at = NOW()
+           WHERE id = $15
            RETURNING *`,
           [
+            kind,
+            b.event_date !== undefined ? String(b.event_date).trim() : cur.event_date || "",
             b.title !== undefined ? String(b.title).trim() || cur.title : cur.title,
             b.subtitle !== undefined ? String(b.subtitle).trim() : cur.subtitle,
             b.body !== undefined ? String(b.body).trim() : cur.body,
@@ -526,13 +539,13 @@ async function handleApi(req, res, url) {
       }
       if (method === "DELETE") {
         const { rowCount } = await pool.query("DELETE FROM campaigns WHERE id = $1", [id]);
-        if (!rowCount) return sendJson(res, 404, { error: "Kampanya bulunamadı." });
+        if (!rowCount) return sendJson(res, 404, { error: "Kayıt bulunamadı." });
         return sendJson(res, 200, { ok: true });
       }
     }
 
     // Settings update (venue, wifi, payments, about, reviews)
-    const setMatch = pathname.match(/^\/api\/admin\/settings\/(venue|wifi|payments|about|reviews)$/);
+    const setMatch = pathname.match(/^\/api\/v77\/settings\/(venue|wifi|payments|about|reviews)$/);
     if (setMatch && method === "PUT") {
       const key = setMatch[1];
       const value = await readJsonBody(req);
@@ -564,9 +577,10 @@ function serveStatic(req, res, pathname) {
       return;
     }
     const isHtml = entry.mime.startsWith("text/html");
+    const isImage = entry.mime.startsWith("image/");
     res.writeHead(200, {
       "Content-Type": entry.mime,
-      "Cache-Control": isHtml ? "no-cache" : "public, max-age=300",
+      "Cache-Control": isHtml ? "no-cache" : isImage ? "public, max-age=86400" : "public, max-age=300",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
     });

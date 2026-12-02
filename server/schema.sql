@@ -30,6 +30,8 @@ CREATE INDEX IF NOT EXISTS idx_categories_sort ON categories (sort_order, id);
 
 CREATE TABLE IF NOT EXISTS campaigns (
   id SERIAL PRIMARY KEY,
+  kind TEXT NOT NULL DEFAULT 'campaign',
+  event_date TEXT NOT NULL DEFAULT '',
   title TEXT NOT NULL,
   subtitle TEXT NOT NULL DEFAULT '',
   body TEXT NOT NULL DEFAULT '',
@@ -45,6 +47,9 @@ CREATE TABLE IF NOT EXISTS campaigns (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE campaigns ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'campaign';
+ALTER TABLE campaigns ADD COLUMN IF NOT EXISTS event_date TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS site_settings (
   key TEXT PRIMARY KEY,

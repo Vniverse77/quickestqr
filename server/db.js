@@ -120,9 +120,11 @@ export async function initDatabase() {
   if (campCountRows[0].cnt === 0) {
     for (const c of DEFAULT_CAMPAIGNS) {
       await pool.query(
-        `INSERT INTO campaigns (title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, sort_order)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        `INSERT INTO campaigns (kind, event_date, title, subtitle, body, badge, image_url, cta_label, cta_target, is_active, show_popup, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
         [
+          c.kind || "campaign",
+          c.event_date || "",
           c.title,
           c.subtitle,
           c.body,

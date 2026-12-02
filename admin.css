@@ -437,3 +437,26 @@
   flex-direction: column;
   gap: 6px;
 }
+
+
+.login-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--s-4);
+}
+
+.login-logo-img {
+  width: 170px;
+  height: auto;
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .login-logo-img {
+    filter: invert(1) brightness(0.95);
+  }
+}
+
+:root[data-theme="dark"] .login-logo-img {
+  filter: invert(1) brightness(0.95);
+}

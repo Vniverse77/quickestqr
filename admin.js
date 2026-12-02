@@ -40,6 +40,7 @@
     itemSearch: $("admin-item-search"),
     catFilter: $("admin-cat-filter"),
     itemsList: $("admin-items-list"),
+    eventsList: $("admin-events-list"),
     campaignsList: $("admin-campaigns-list"),
     categoriesList: $("admin-categories-list"),
     reviewsList: $("admin-reviews-list"),
@@ -108,7 +109,7 @@
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      if (res.status === 401 && url !== "/api/admin/login") {
+      if (res.status === 401 && url !== "/api/v77/login") {
         showLoginView();
       }
       throw new Error(data.error || `İstek hatası (${res.status})`);
@@ -144,7 +145,7 @@
     e.preventDefault();
     els.loginError.hidden = true;
     try {
-      await api("/api/admin/login", {
+      await api("/api/v77/login", {
         method: "POST",
         body: JSON.stringify({
           username: els.loginUser.value.trim(),
@@ -162,7 +163,7 @@
   });
 
   els.logoutBtn.addEventListener("click", async () => {
-    await api("/api/admin/logout", { method: "POST" }).catch(() => {});
+    await api("/api/v77/logout", { method: "POST" }).catch(() => {});
     showLoginView();
     showToast("Çıkış yapıldı");
   });
@@ -177,14 +178,14 @@
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", String(active));
     });
-    ["items", "campaigns", "categories", "settings"].forEach((t) => {
+    ["items", "events", "campaigns", "categories", "settings"].forEach((t) => {
       $(`tab-${t}`).hidden = t !== state.activeTab;
     });
   });
 
   /* ---- Bootstrap & Render ---- */
   async function loadBootstrap() {
-    const data = await api("/api/admin/bootstrap");
+    const data = await api("/api/v77/bootstrap");
     state.categories = data.categories || [];
     state.items = data.items || [];
     state.campaigns = data.campaigns || [];
@@ -286,7 +287,7 @@
         const val = Number(priceInput.value);
         if (!Number.isFinite(val) || val < 0) return showToast("Geçerli bir fiyat girin");
         try {
-          const updated = await api(`/api/admin/items/${it.id}`, {
+          const updated = await api(`/api/v77/items/${it.id}`, {
             method: "PATCH",
             body: JSON.stringify({ price_numeric: val }),
           });
@@ -308,7 +309,7 @@
 
       row.querySelector('[data-act="toggle-avail"]').addEventListener("click", async () => {
         try {
-          const updated = await api(`/api/admin/items/${it.id}`, {
+          const updated = await api(`/api/v77/items/${it.id}`, {
             method: "PATCH",
             body: JSON.stringify({ is_available: !it.is_available }),
           });
@@ -325,7 +326,7 @@
       row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
         if (!confirm(`"${it.name}" ürününü silmek istediğinize emin misiniz?`)) return;
         try {
-          await api(`/api/admin/items/${it.id}`, { method: "DELETE" });
+          await api(`/api/v77/items/${it.id}`, { method: "DELETE" });
           state.items = state.items.filter((x) => x.id !== it.id);
           renderStats();
           renderItems();
@@ -382,10 +383,10 @@
     };
     try {
       if (id) {
-        await api(`/api/admin/items/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+        await api(`/api/v77/items/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
         showToast("Ürün güncellendi");
       } else {
-        await api("/api/admin/items", { method: "POST", body: JSON.stringify(payload) });
+        await api("/api/v77/items", { method: "POST", body: JSON.stringify(payload) });
         showToast("Yeni ürün eklendi");
       }
       els.itemModal.close();
@@ -410,7 +411,7 @@
       roundTo: Number($("bulk-round").value),
       dryRun,
     };
-    const res = await api("/api/admin/items/bulk-price", {
+    const res = await api("/api/v77/items/bulk-price", {
       method: "POST",
       body: JSON.stringify(payload),
     });
@@ -439,21 +440,22 @@
     runBulkPrice(false).catch((err) => showToast(err.message));
   });
 
-  /* ---- Campaigns (Pop-ups) ---- */
-  function renderCampaigns() {
-    els.campaignsList.innerHTML = "";
-    if (!state.campaigns.length) {
-      els.campaignsList.innerHTML = '<p class="admin-muted">Henüz kampanya eklenmemiş.</p>';
+  /* ---- Events & Campaigns (Pop-ups) ---- */
+  function renderPromoList(container, list, emptyMsg) {
+    container.innerHTML = "";
+    if (!list.length) {
+      container.innerHTML = `<p class="admin-muted">${emptyMsg}</p>`;
       return;
     }
 
-    for (const c of state.campaigns) {
+    for (const c of list) {
       const row = document.createElement("article");
       row.className = "admin-row" + (c.is_active ? "" : " is-dimmed");
       row.innerHTML = `
         <div class="row-main">
           <div class="row-meta">
             <span class="pill-badge"></span>
+            <span class="pill-badge pill-muted" data-date-slot hidden></span>
             <span class="pill-badge ${c.is_active ? "" : "pill-muted"}">${c.is_active ? "Aktif" : "Pasif"}</span>
             <span class="pill-badge ${c.show_popup ? "" : "pill-muted"}">${c.show_popup ? "Açılış Pop-up Açık" : "Pop-up Kapalı"}</span>
           </div>
@@ -467,18 +469,24 @@
           <button type="button" class="small-btn small-btn-danger" data-act="delete">Sil</button>
         </div>
       `;
-      row.querySelector(".row-meta .pill-badge").textContent = c.badge || "Kampanya";
+      row.querySelector(".row-meta .pill-badge").textContent =
+        c.badge || (c.kind === "event" ? "Etkinlik" : "Kampanya");
+      const dateSlot = row.querySelector("[data-date-slot]");
+      if (c.event_date) {
+        dateSlot.hidden = false;
+        dateSlot.textContent = c.event_date;
+      }
       row.querySelector(".row-title").textContent = c.title;
       row.querySelector(".row-sub").textContent = c.subtitle || c.body || "";
 
       row.querySelector('[data-act="toggle-active"]').addEventListener("click", async () => {
         try {
-          await api(`/api/admin/campaigns/${c.id}`, {
+          await api(`/api/v77/campaigns/${c.id}`, {
             method: "PATCH",
             body: JSON.stringify({ is_active: !c.is_active }),
           });
           await loadBootstrap();
-          showToast("Kampanya durumu güncellendi");
+          showToast("Durum güncellendi");
         } catch (err) {
           showToast(err.message);
         }
@@ -486,7 +494,7 @@
 
       row.querySelector('[data-act="toggle-popup"]').addEventListener("click", async () => {
         try {
-          await api(`/api/admin/campaigns/${c.id}`, {
+          await api(`/api/v77/campaigns/${c.id}`, {
             method: "PATCH",
             body: JSON.stringify({ show_popup: !c.show_popup }),
           });
@@ -497,27 +505,47 @@
         }
       });
 
-      row.querySelector('[data-act="edit"]').addEventListener("click", () => openCampModal(c));
+      row.querySelector('[data-act="edit"]').addEventListener("click", () => openCampModal(c, c.kind || "campaign"));
 
       row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
-        if (!confirm(`"${c.title}" kampanyasını silmek istiyor musunuz?`)) return;
+        if (!confirm(`"${c.title}" kaydını silmek istiyor musunuz?`)) return;
         try {
-          await api(`/api/admin/campaigns/${c.id}`, { method: "DELETE" });
+          await api(`/api/v77/campaigns/${c.id}`, { method: "DELETE" });
           await loadBootstrap();
-          showToast("Kampanya silindi");
+          showToast("Silindi");
         } catch (err) {
           showToast(err.message);
         }
       });
 
-      els.campaignsList.appendChild(row);
+      container.appendChild(row);
     }
   }
 
-  function openCampModal(camp) {
-    $("camp-editor-title").textContent = camp ? "Kampanyayı Düzenle" : "Yeni Kampanya Pop-up";
+  function renderCampaigns() {
+    const events = state.campaigns.filter((c) => c.kind === "event");
+    const campaigns = state.campaigns.filter((c) => c.kind !== "event");
+    renderPromoList(
+      els.eventsList,
+      events,
+      "Henüz etkinlik eklenmemiş. Maç, derbi veya canlı müzik günleri için '+ Yeni Etkinlik' ile pop-up oluşturabilirsiniz."
+    );
+    renderPromoList(els.campaignsList, campaigns, "Henüz kampanya eklenmemiş.");
+  }
+
+  function openCampModal(camp, defaultKind = "campaign") {
+    const kind = camp ? camp.kind || "campaign" : defaultKind;
+    $("camp-editor-title").textContent = camp
+      ? kind === "event"
+        ? "Etkinliği Düzenle"
+        : "Kampanyayı Düzenle"
+      : kind === "event"
+        ? "Yeni Etkinlik Pop-up"
+        : "Yeni Kampanya Pop-up";
     $("edit-camp-id").value = camp ? String(camp.id) : "";
-    $("edit-camp-badge").value = camp ? camp.badge || "Kampanya" : "Kampanya";
+    $("edit-camp-kind").value = kind;
+    $("edit-camp-date").value = camp ? camp.event_date || "" : "";
+    $("edit-camp-badge").value = camp ? camp.badge || (kind === "event" ? "Etkinlik" : "Kampanya") : kind === "event" ? "Etkinlik" : "Kampanya";
     $("edit-camp-order").value = camp ? String(camp.sort_order ?? 0) : "0";
     $("edit-camp-title").value = camp ? camp.title || "" : "";
     $("edit-camp-subtitle").value = camp ? camp.subtitle || "" : "";
@@ -530,7 +558,8 @@
     els.campModal.showModal();
   }
 
-  $("open-new-campaign").addEventListener("click", () => openCampModal(null));
+  $("open-new-event").addEventListener("click", () => openCampModal(null, "event"));
+  $("open-new-campaign").addEventListener("click", () => openCampModal(null, "campaign"));
   $("camp-editor-close").addEventListener("click", () => els.campModal.close());
   $("camp-editor-cancel").addEventListener("click", () => els.campModal.close());
 
@@ -538,6 +567,8 @@
     e.preventDefault();
     const id = $("edit-camp-id").value;
     const payload = {
+      kind: $("edit-camp-kind").value === "event" ? "event" : "campaign",
+      event_date: $("edit-camp-date").value.trim(),
       badge: $("edit-camp-badge").value.trim(),
       sort_order: Number($("edit-camp-order").value) || 0,
       title: $("edit-camp-title").value.trim(),
@@ -551,11 +582,11 @@
     };
     try {
       if (id) {
-        await api(`/api/admin/campaigns/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
-        showToast("Kampanya güncellendi");
+        await api(`/api/v77/campaigns/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+        showToast("Güncellendi");
       } else {
-        await api("/api/admin/campaigns", { method: "POST", body: JSON.stringify(payload) });
-        showToast("Kampanya eklendi");
+        await api("/api/v77/campaigns", { method: "POST", body: JSON.stringify(payload) });
+        showToast(payload.kind === "event" ? "Yeni etkinlik eklendi" : "Yeni kampanya eklendi");
       }
       els.campModal.close();
       await loadBootstrap();
@@ -592,7 +623,7 @@
       row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
         if (!confirm(`"${c.title}" kategorisi ve içindeki tüm ürünler silinecek. Emin misiniz?`)) return;
         try {
-          await api(`/api/admin/categories/${c.id}`, { method: "DELETE" });
+          await api(`/api/v77/categories/${c.id}`, { method: "DELETE" });
           await loadBootstrap();
           showToast("Kategori silindi");
         } catch (err) {
@@ -628,10 +659,10 @@
     };
     try {
       if (id) {
-        await api(`/api/admin/categories/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
+        await api(`/api/v77/categories/${id}`, { method: "PATCH", body: JSON.stringify(payload) });
         showToast("Kategori güncellendi");
       } else {
-        await api("/api/admin/categories", { method: "POST", body: JSON.stringify(payload) });
+        await api("/api/v77/categories", { method: "POST", body: JSON.stringify(payload) });
         showToast("Kategori eklendi");
       }
       els.catModal.close();
@@ -698,7 +729,7 @@
       row.querySelector('[data-act="del"]').addEventListener("click", async () => {
         try {
           const reviews = { ...(state.settings.reviews || {}), items: items.filter((_, i) => i !== idx) };
-          await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
+          await api("/api/v77/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
           state.settings.reviews = reviews;
           renderReviewsList(reviews.items);
           showToast("Yorum silindi");
@@ -718,7 +749,7 @@
         password: $("set-wifi-pass").value.trim(),
         note: $("set-wifi-note").value.trim(),
       };
-      await api("/api/admin/settings/wifi", { method: "PUT", body: JSON.stringify(wifi) });
+      await api("/api/v77/settings/wifi", { method: "PUT", body: JSON.stringify(wifi) });
       state.settings.wifi = wifi;
       showToast("Wi-Fi bilgileri kaydedildi");
     } catch (err) {
@@ -736,7 +767,7 @@
           .filter(Boolean),
         note: $("set-pay-note").value.trim(),
       };
-      await api("/api/admin/settings/payments", { method: "PUT", body: JSON.stringify(payments) });
+      await api("/api/v77/settings/payments", { method: "PUT", body: JSON.stringify(payments) });
       state.settings.payments = payments;
       showToast("Ödeme seçenekleri kaydedildi");
     } catch (err) {
@@ -758,7 +789,7 @@
         mapsUrl: $("set-venue-maps-url").value.trim(),
         mapsEmbedUrl: $("set-venue-maps-embed").value.trim(),
       };
-      await api("/api/admin/settings/venue", { method: "PUT", body: JSON.stringify(venue) });
+      await api("/api/v77/settings/venue", { method: "PUT", body: JSON.stringify(venue) });
       state.settings.venue = venue;
       showToast("Mekan ve harita bilgileri kaydedildi");
     } catch (err) {
@@ -777,7 +808,7 @@
           .map((s) => s.trim())
           .filter(Boolean),
       };
-      await api("/api/admin/settings/about", { method: "PUT", body: JSON.stringify(about) });
+      await api("/api/v77/settings/about", { method: "PUT", body: JSON.stringify(about) });
       state.settings.about = about;
       showToast("Hakkımızda bilgisi kaydedildi");
     } catch (err) {
@@ -795,7 +826,7 @@
         tripadvisorUrl: $("set-rev-tripadvisor").value.trim(),
         eksiUrl: $("set-rev-eksi").value.trim(),
       };
-      await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
+      await api("/api/v77/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
       state.settings.reviews = reviews;
       showToast("Puan ve platform linkleri kaydedildi");
     } catch (err) {
@@ -815,7 +846,7 @@
         text: $("new-rev-text").value.trim(),
       };
       const reviews = { ...current, items: [nextItem, ...(current.items || [])] };
-      await api("/api/admin/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
+      await api("/api/v77/settings/reviews", { method: "PUT", body: JSON.stringify(reviews) });
       state.settings.reviews = reviews;
       $("new-rev-author").value = "";
       $("new-rev-text").value = "";
@@ -829,7 +860,7 @@
   /* ---- Init ---- */
   async function init() {
     try {
-      const me = await api("/api/admin/me");
+      const me = await api("/api/v77/me");
       if (!me.configured) {
         els.loginStatusNote.textContent =
           "Sunucuda ADMIN_PASSWORD_HASH ve SESSION_SECRET henüz ayarlanmamış (.env dosyasını yapılandırın).";

@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>QuickestQR Admin — Chops Bistro Beşiktaş</title>
+  <title>QuickestQR Yönetim — Chops Cafe&amp;Pub</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <script>
     (function () {
@@ -26,11 +29,11 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/admin" class="brand">
-        <span class="brand-mark" aria-hidden="true">C</span>
+      <a href="/v77" class="brand">
+        <img class="brand-badge-img" src="assets/chops-c-badge.png" alt="" width="34" height="34" decoding="async">
         <span class="brand-text">
-          <span class="brand-name">QuickestQR Admin</span>
-          <span class="brand-loc">Chops Bistro Beşiktaş</span>
+          <span class="brand-name">QuickestQR Panel</span>
+          <span class="brand-loc">Chops Cafe&amp;Pub</span>
         </span>
       </a>
       <div class="topbar-actions">
@@ -54,13 +57,16 @@
     <!-- Login View -->
     <section class="login-shell" id="login-view">
       <div class="admin-card login-card">
+        <div class="login-logo-wrap">
+          <img class="login-logo-img" src="assets/chops-logo.png" alt="Chops Cafe & Pub" width="180" decoding="async">
+        </div>
         <p class="hero-eyebrow" style="color: var(--accent);">Yönetim Paneli</p>
         <h1>Yönetici Girişi</h1>
         <p class="admin-muted" id="login-status-note">Menü, fiyatlar, kampanya pop-up'ları ve mekan bilgilerini buradan anlık yönetebilirsiniz.</p>
         <form id="login-form" class="admin-form">
           <label class="field">
             <span>Kullanıcı Adı</span>
-            <input type="text" id="login-user" name="username" value="admin" autocomplete="username" required>
+            <input type="text" id="login-user" name="username" placeholder="Kullanıcı adı" autocomplete="username" required>
           </label>
           <label class="field">
             <span>Parola</span>
@@ -84,14 +90,15 @@
           <strong class="stat-val" id="stat-cats">0</strong>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Aktif Kampanya</span>
+          <span class="stat-label">Aktif Etkinlik &amp; Kampanya</span>
           <strong class="stat-val" id="stat-camps">0</strong>
         </div>
       </div>
 
       <nav class="admin-tabs" id="admin-tabs" role="tablist">
         <button type="button" class="admin-tab is-active" data-tab="items" role="tab" aria-selected="true">Ürünler &amp; Fiyatlar</button>
-        <button type="button" class="admin-tab" data-tab="campaigns" role="tab" aria-selected="false">Kampanyalar (Pop-up)</button>
+        <button type="button" class="admin-tab" data-tab="events" role="tab" aria-selected="false">Etkinlikler (Pop-up)</button>
+        <button type="button" class="admin-tab" data-tab="campaigns" role="tab" aria-selected="false">Kampanyalar</button>
         <button type="button" class="admin-tab" data-tab="categories" role="tab" aria-selected="false">Kategoriler</button>
         <button type="button" class="admin-tab" data-tab="settings" role="tab" aria-selected="false">Mekan · Wi-Fi · Yorumlar</button>
       </nav>
@@ -112,12 +119,24 @@
         <div class="admin-list" id="admin-items-list"></div>
       </section>
 
-      <!-- TAB 2: Campaigns (Pop-ups) -->
+      <!-- TAB 2: Events (Match / Derby / Live Music Pop-ups) -->
+      <section class="tab-panel" id="tab-events" hidden>
+        <div class="toolbar">
+          <div>
+            <h2 class="panel-title">Etkinlikler &amp; Açılış Pop-up'ları</h2>
+            <p class="admin-muted">Maç günleri, derbi, DJ veya canlı müzik etkinliklerinizi buradan ekleyip menü açılışında pop-up olarak gösterebilirsiniz.</p>
+          </div>
+          <button type="button" class="primary-btn compact-btn" id="open-new-event">+ Yeni Etkinlik</button>
+        </div>
+        <div class="admin-list" id="admin-events-list"></div>
+      </section>
+
+      <!-- TAB 3: Campaigns (Happy Hour / Offers Pop-ups) -->
       <section class="tab-panel" id="tab-campaigns" hidden>
         <div class="toolbar">
           <div>
-            <h2 class="panel-title">Kampanyalar &amp; Açılış Pop-up'ları</h2>
-            <p class="admin-muted">Aktif ve "Açılışta Pop-up" seçili kampanyalar müşteri menüyü açtığında otomatik gösterilir.</p>
+            <h2 class="panel-title">Kampanyalar &amp; Fırsatlar</h2>
+            <p class="admin-muted">Happy Hour ve güncel menü kampanyalarını buradan yönetin.</p>
           </div>
           <button type="button" class="primary-btn compact-btn" id="open-new-campaign">+ Yeni Kampanya</button>
         </div>
@@ -370,8 +389,21 @@
       <input type="hidden" id="edit-camp-id">
       <div class="two-col">
         <label class="field">
-          <span>Rozet (örn. Fırsat, Maç Günü)</span>
-          <input type="text" id="edit-camp-badge" value="Kampanya">
+          <span>Tür</span>
+          <select id="edit-camp-kind">
+            <option value="event">Etkinlik (Maç / Derbi / Canlı Müzik)</option>
+            <option value="campaign">Kampanya / Fırsat</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Tarih / Saat (isteğe bağlı)</span>
+          <input type="text" id="edit-camp-date" placeholder="örn. Pazar 19:00 · Derbi">
+        </label>
+      </div>
+      <div class="two-col">
+        <label class="field">
+          <span>Rozet (örn. Derbi, Maç Günü, Happy Hour)</span>
+          <input type="text" id="edit-camp-badge" value="Etkinlik">
         </label>
         <label class="field">
           <span>Sıra</span>

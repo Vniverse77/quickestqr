@@ -4,10 +4,10 @@
   const I18N = {
     tr: {
       skipToMenu: "Menüye atla",
-      campaigns: "Kampanya",
-      campaignsLong: "Kampanyalar",
+      campaigns: "Etkinlik & Fırsat",
+      campaignsLong: "Etkinlik & Kampanyalar",
       about: "Hakkımızda",
-      myList: "Listem",
+      myList: "Sepet",
       digitalMenu: "Dijital Menü",
       locationAndAbout: "Konum · Ödeme · Hakkımızda",
       searchPlaceholder: "Yemek, kokteyl veya içerik ara...",
@@ -24,7 +24,7 @@
       emptySub: "Farklı bir kelime deneyin veya filtreyi sıfırlayın.",
       resetFilter: "Filtreyi Temizle",
       quickSearches: "Hızlı Aramalar",
-      addToList: "Listeme Ekle",
+      addToList: "Sepete Ekle",
       noDesc: "Açıklama bulunmuyor.",
       continueMenu: "Menüye Devam Et",
       aboutHeading: "Hakkımızda & Bilgiler",
@@ -46,17 +46,16 @@
       rateTripadvisor: "TripAdvisor'da Değerlendir",
       rateEksi: "Ekşi Sözlük'te Yaz",
       readGuestReviews: "Misafir Yorumlarını Oku",
-      mySelectionList: "Seçim Listem",
-      trayEmpty: "Henüz ürün eklemediniz.",
+      mySelectionList: "Sepet",
+      trayEmpty: "Sepetiniz henüz boş.",
       estimatedTotal: "Tahmini Toplam",
       showToWaiter: "Garsona Göster",
-      clearList: "Listeyi Temizle",
+      clearList: "Sepeti Temizle",
       waiterModeEyebrow: "GARSONA GÖSTER",
-      waiterModeTitle: "Sipariş Listem",
+      waiterModeTitle: "Sipariş Sepetim",
       backToMenu: "Menüye Dön",
-      footerNote: "Fiyatlara KDV dahildir. Seçim listenizi garsona göstererek siparişinizi hızlıca iletebilirsiniz.",
+      footerNote: "Fiyatlara KDV dahildir. Sepetinizi garsona göstererek siparişinizi hızlıca iletebilirsiniz.",
       footerAbout: "Hakkımızda · Wi-Fi · Harita",
-      adminLogin: "Yönetici Girişi",
       craftedBy: "QuickestQR · Tasarım ve yazılım:",
       themeSystem: "Sistem",
       themeLight: "Açık",
@@ -66,9 +65,13 @@
       unitItem: "ürün",
       prevCat: "← Önceki Kategori",
       nextCat: "Sonraki Kategori →",
-      floatingLabel: "Listem · Garsona Göster",
-      toastAdded: (name) => `${name} listeye eklendi`,
-      toastCleared: "Seçim listeniz temizlendi",
+      floatingLabel: "Sepet · Garsona Göster",
+      toastAdded: (name) => `${name} sepete eklendi`,
+      toastCleared: "Sepetiniz temizlendi",
+      happyHourDefault: "Happy Hour · 12:00 – 17:00 Fıçı Biralarda",
+      happyHourLive: "Happy Hour Şimdi Aktif · 12:00 – 17:00 Fıçı Biralar",
+      happyHourBadge: "Happy Hour 12:00–17:00",
+      langSwitchLabel: "English",
       toastWifiCopied: (ssid) => `Wi-Fi şifresi kopyalandı (${ssid})`,
       resultsFound: (q, n) => `"${q}" için ${n} sonuç bulundu`,
       resultsNone: (q) => `"${q}" için eşleşen ürün bulunamadı`,
@@ -77,13 +80,27 @@
       defaultHours: "Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00",
       defaultPaymentsNote: "Temassız ödeme ve yemek kartları geçerlidir.",
       defaultPayments: ["Kredi / Banka Kartı", "Nakit", "Pluxee (Sodexo)", "Setcard", "Sodexo"],
+      featuredEyebrow: "KARARSIZ KALANLARA",
+      featuredTitle: "Öne Çıkan Lezzetler",
+      featuredTag: "Popüler",
+      allergenMap: {
+        A: "Gluten",
+        C: "Yumurta",
+        D: "Balık",
+        E: "Yer Fıstığı",
+        F: "Soya",
+        G: "Süt",
+        H: "Kuruyemiş",
+        M: "Hardal",
+        N: "Susam",
+      },
     },
     en: {
       skipToMenu: "Skip to menu",
-      campaigns: "Offers",
-      campaignsLong: "Special Offers",
+      campaigns: "Events & Offers",
+      campaignsLong: "Events & Offers",
       about: "About",
-      myList: "My List",
+      myList: "Cart",
       digitalMenu: "Digital Menu",
       locationAndAbout: "Map · Payment · About",
       searchPlaceholder: "Search food, cocktails or ingredients...",
@@ -100,7 +117,7 @@
       emptySub: "Try another keyword or clear your filters.",
       resetFilter: "Clear Filter",
       quickSearches: "Quick Searches",
-      addToList: "Add to My List",
+      addToList: "Add to Cart",
       noDesc: "No description available.",
       continueMenu: "Continue to Menu",
       aboutHeading: "About & Info",
@@ -122,17 +139,16 @@
       rateTripadvisor: "Review on TripAdvisor",
       rateEksi: "Write on Ekşi Sözlük",
       readGuestReviews: "Read Guest Reviews",
-      mySelectionList: "My Selection",
-      trayEmpty: "No items added yet.",
+      mySelectionList: "Cart",
+      trayEmpty: "Your cart is empty.",
       estimatedTotal: "Estimated Total",
       showToWaiter: "Show to Waiter",
-      clearList: "Clear List",
+      clearList: "Clear Cart",
       waiterModeEyebrow: "SHOW TO WAITER",
-      waiterModeTitle: "Order List",
+      waiterModeTitle: "Order Cart",
       backToMenu: "Back to Menu",
-      footerNote: "Prices include VAT. Show your selection list to your waiter for fast table ordering.",
+      footerNote: "Prices include VAT. Show your cart to your waiter for fast table ordering.",
       footerAbout: "About · Wi-Fi · Map",
-      adminLogin: "Admin Login",
       craftedBy: "QuickestQR · Crafted by",
       themeSystem: "Auto",
       themeLight: "Light",
@@ -142,9 +158,13 @@
       unitItem: "items",
       prevCat: "← Previous Category",
       nextCat: "Next Category →",
-      floatingLabel: "My List · Show to Waiter",
-      toastAdded: (name) => `Added ${name} to your list`,
-      toastCleared: "Selection list cleared",
+      floatingLabel: "Cart · Show to Waiter",
+      toastAdded: (name) => `Added ${name} to cart`,
+      toastCleared: "Cart cleared",
+      happyHourDefault: "Happy Hour · 12:00 – 17:00 Draft Beers",
+      happyHourLive: "Happy Hour Live Now · 12:00 – 17:00 Draft Beers",
+      happyHourBadge: "Happy Hour 12:00–17:00",
+      langSwitchLabel: "Türkçe",
       toastWifiCopied: (ssid) => `Wi-Fi password copied (${ssid})`,
       resultsFound: (q, n) => `${n} results for "${q}"`,
       resultsNone: (q) => `No results for "${q}"`,
@@ -153,20 +173,34 @@
       defaultHours: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
       defaultPaymentsNote: "Contactless cards, cash and meal cards are accepted.",
       defaultPayments: ["Credit / Debit Card", "Cash", "Pluxee (Sodexo)", "Setcard", "Sodexo"],
+      featuredEyebrow: "CHEF & PUB PICKS",
+      featuredTitle: "Popular Highlights",
+      featuredTag: "Popular",
+      allergenMap: {
+        A: "Gluten",
+        C: "Egg",
+        D: "Fish",
+        E: "Peanut",
+        F: "Soy",
+        G: "Dairy",
+        H: "Tree Nuts",
+        M: "Mustard",
+        N: "Sesame",
+      },
     },
   };
 
   const FALLBACK_SETTINGS = {
     venue: {
-      name: "Chops Bistro Beşiktaş",
-      subtitle: "Cafe & Pub",
+      name: "Chops Cafe&Pub",
+      subtitle: "Beşiktaş · İstanbul",
       address: "Cihannüma Mah., Barbaros Bulvarı No: 67, 34353 Beşiktaş / İstanbul",
       phone: "+90 212 258 31 79",
       hours: "Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00",
       hoursEn: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
       coverImage: "https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png",
       mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Chops+Bistro+Besiktas+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
+        "https://www.google.com/maps/search/?api=1&query=Chops+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
       mapsEmbedUrl:
         "https://maps.google.com/maps?q=Chops%20Cafe%20%26%20Pub%20Barbaros%20Bulvar%C4%B1%20No%2067%20Be%C5%9Fikta%C5%9F%20%C4%B0stanbul&t=&z=16&ie=UTF8&iwloc=&output=embed",
     },
@@ -180,12 +214,12 @@
       note: "Temassız ödeme ve yemek kartları geçerlidir.",
     },
     about: {
-      title: "Chops Bistro Beşiktaş Hakkında",
+      title: "Chops Cafe&Pub Hakkında",
       description:
-        "Barbaros Bulvarı üzerinde, Beşiktaş'ın enerjisini sıcak bir bistro ve pub atmosferiyle buluşturan Chops; el yapımı burgerlerden özel imza kokteyllere, fıçı biralardan maç yayını keyfine kadar her gün yanınızda.",
+        "Barbaros Bulvarı üzerinde, Beşiktaş'ın enerjisini sıcak bir pub atmosferiyle buluşturan Chops Cafe&Pub; 12:00–17:00 arası fıçı biralarda Happy Hour, el yapımı burgerler, özel imza kokteyller ve maç keyfiyle her gün yanınızda.",
       highlights: [
+        "Her gün 12:00–17:00 arası Fıçı Biralarda Happy Hour",
         "Hafta içi 12:00–02:00, hafta sonu 12:00–03:00 açık",
-        "Barbaros Bulvarı'nda merkezi konum ve geniş ekran maç yayınları",
         "Kredi/banka kartı, nakit, Pluxee, Setcard ve Sodexo geçerlidir",
         "Ücretsiz yüksek hızlı Wi-Fi (ChopsBJK)",
       ],
@@ -193,10 +227,9 @@
     reviews: {
       rating: 4.2,
       googleUrl:
-        "https://www.google.com/maps/search/?api=1&query=Chops+Bistro+Besiktas+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
-      tripadvisorUrl:
-        "https://www.tripadvisor.com.tr/Search?q=Chops+Cafe+Pub+Besiktas+Istanbul",
-      eksiUrl: "https://eksisozluk.com/?q=chops+cafe+pub",
+        "https://www.google.com/maps/search/?api=1&query=Chops+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
+      tripadvisorUrl: "https://www.tripadvisor.com.tr/UserReview",
+      eksiUrl: "https://eksisozluk.com/chops-cafe-pub",
       items: [
         {
           id: "rev-1",
@@ -226,13 +259,15 @@
   const FALLBACK_CAMPAIGNS = [
     {
       id: 1,
-      title: "Chops'ta Akşam & Maç Keyfi",
-      subtitle: "İmza kokteyller ve paylaşmalık pub tabakları sizi bekliyor",
-      body: "Hafta içi 02:00'ye, hafta sonu 03:00'e kadar açığız. Güncel kampanyalar ve maç günü fırsatları burada yayınlanır.",
-      badge: "Öne Çıkan",
+      kind: "campaign",
+      event_date: "",
+      title: "Fıçı Biralarda Happy Hour!",
+      subtitle: "Her gün 12:00 – 17:00 arası geçerli",
+      body: "Chops Cafe&Pub'da açılıştan saat 17:00'ye kadar fıçı biralarda Happy Hour fırsatını kaçırmayın.",
+      badge: "Happy Hour",
       image_url: "",
-      cta_label: "Kokteylleri Keşfet",
-      cta_target: "group:cocktails",
+      cta_label: "Fıçı Biraları Gör",
+      cta_target: "group:bar",
       is_active: true,
       show_popup: true,
     },
@@ -294,6 +329,8 @@
     heroCoverImg: document.getElementById("hero-cover-img"),
     heroEyebrow: document.getElementById("hero-eyebrow"),
     heroTitle: document.getElementById("hero-title"),
+    happyHourPill: document.getElementById("happy-hour-pill"),
+    happyHourText: document.getElementById("happy-hour-text"),
     heroHoursText: document.getElementById("hero-hours-text"),
     heroPhone: document.getElementById("hero-phone"),
     heroPhoneText: document.getElementById("hero-phone-text"),
@@ -314,6 +351,8 @@
     loadingState: document.getElementById("loading-state"),
     emptyState: document.getElementById("empty-state"),
     resetFilters: document.getElementById("reset-filters"),
+    featuredStrip: document.getElementById("featured-strip"),
+    featuredRail: document.getElementById("featured-rail"),
     menuSections: document.getElementById("menu-sections"),
     catSurfNav: document.getElementById("cat-surf-nav"),
     surfPrev: document.getElementById("surf-prev"),
@@ -368,6 +407,7 @@
     campaignMedia: document.getElementById("campaign-media"),
     campaignImg: document.getElementById("campaign-img"),
     campaignBadge: document.getElementById("campaign-badge"),
+    campaignDate: document.getElementById("campaign-date"),
     campaignTitle: document.getElementById("campaign-title"),
     campaignSubtitle: document.getElementById("campaign-subtitle"),
     campaignText: document.getElementById("campaign-text"),
@@ -416,13 +456,37 @@
   /* ========================================================
      1. Language (Auto Browser Locale + Manual Toggle)
      ======================================================== */
+  function isHappyHourNow() {
+    try {
+      const hourStr = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Istanbul",
+        hour: "2-digit",
+        hour12: false,
+      }).format(new Date());
+      const h = Number(hourStr);
+      return h >= 12 && h < 17;
+    } catch {
+      const h = new Date().getHours();
+      return h >= 12 && h < 17;
+    }
+  }
+
+  function updateHappyHourUI() {
+    if (!els.happyHourPill || !els.happyHourText) return;
+    const live = isHappyHourNow();
+    els.happyHourPill.classList.toggle("is-live", live);
+    els.happyHourText.textContent = live ? t("happyHourLive") : t("happyHourDefault");
+  }
+
   function applyLanguage() {
     document.documentElement.lang = state.lang;
-    els.langLabel.textContent = state.lang.toUpperCase();
-    els.langToggle.setAttribute(
-      "aria-label",
-      state.lang === "tr" ? "Switch to English" : "Türkçe'ye geç"
-    );
+    if (els.langLabel) els.langLabel.textContent = t("langSwitchLabel");
+    if (els.langToggle) {
+      els.langToggle.setAttribute(
+        "aria-label",
+        state.lang === "tr" ? "Switch to English" : "Türkçe'ye geç"
+      );
+    }
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
@@ -434,7 +498,6 @@
     els.sheetSearchInput.placeholder = t("sheetSearchPlaceholder");
     els.floatingTrayLabel.textContent = t("floatingLabel");
 
-    // Quick search chips localized
     els.quickTermsList.innerHTML = "";
     for (const term of t("quickTerms")) {
       const btn = document.createElement("button");
@@ -445,6 +508,7 @@
       els.quickTermsList.appendChild(btn);
     }
 
+    updateHappyHourUI();
     updateThemeLabel(getStoredTheme());
     renderSettings();
     renderTray();
@@ -876,6 +940,7 @@
 
     if (!entries.length) {
       els.trayItems.innerHTML = `<p class="tray-hint">${t("trayEmpty")}</p>`;
+      syncAllCardSteppers();
       return;
     }
 
@@ -900,6 +965,110 @@
       row.querySelector('[data-act="inc"]').addEventListener("click", () => updateTrayQty(e.id, 1));
       els.trayItems.appendChild(row);
     }
+    syncAllCardSteppers();
+  }
+
+  /* ---- Dietary & Allergen Clean Parser + Inline Card Stepper ---- */
+  function parseDietaryMeta(rawDesc) {
+    const src = String(rawDesc || "").trim();
+    if (!src) return { text: "", kcal: null, allergens: [] };
+
+    let kcal = null;
+    const kcalMatch = src.match(/(\d{2,4})\s*k?cal/i);
+    if (kcalMatch) kcal = `${kcalMatch[1]} kcal`;
+
+    const allergens = [];
+    const amap = t("allergenMap") || {};
+    const codeRegex = /\(([ACDEFGHMN])\)/g;
+    let m;
+    while ((m = codeRegex.exec(src)) !== null) {
+      const label = amap[m[1]];
+      if (label && !allergens.includes(label)) allergens.push(label);
+    }
+
+    // Strip trailing "| 🌾(A), 🥛(G)" and standalone kcal marker to leave clean appetizing copy
+    let cleaned = src
+      .replace(/\|[\s\S]*$/, "")
+      .replace(/\b\d{2,4}\s*k?cal\b/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/[\s,|/-]+$/, "")
+      .trim();
+
+    return { text: cleaned, kcal, allergens };
+  }
+
+  function buildThumbFallback() {
+    const wrap = document.createElement("div");
+    wrap.className = "thumb-fallback";
+    wrap.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.className = "thumb-fallback-img";
+    img.src = "assets/chops-c-mark.png";
+    img.alt = "";
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  function renderActionSlot(slot, item) {
+    const id = String(item.id);
+    const qty = state.tray[id] ? state.tray[id].qty : 0;
+    slot.innerHTML = "";
+    if (qty > 0) {
+      const stepper = document.createElement("div");
+      stepper.className = "card-stepper";
+      const dec = document.createElement("button");
+      dec.type = "button";
+      dec.className = "stepper-btn";
+      dec.setAttribute("aria-label", `${item.name} −`);
+      dec.textContent = "−";
+      dec.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        updateTrayQty(id, -1);
+      });
+      const count = document.createElement("span");
+      count.className = "stepper-qty";
+      count.textContent = String(qty);
+      const inc = document.createElement("button");
+      inc.type = "button";
+      inc.className = "stepper-btn";
+      inc.setAttribute("aria-label", `${item.name} +`);
+      inc.textContent = "+";
+      inc.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        addToTray(item);
+      });
+      stepper.appendChild(dec);
+      stepper.appendChild(count);
+      stepper.appendChild(inc);
+      slot.appendChild(stepper);
+    } else {
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "quick-add";
+      addBtn.setAttribute("aria-label", `${item.name} +`);
+      addBtn.innerHTML =
+        '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
+      addBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        addToTray(item);
+      });
+      slot.appendChild(addBtn);
+    }
+  }
+
+  function createActionSlot(item) {
+    const slot = document.createElement("div");
+    slot.className = "card-action-slot";
+    slot.dataset.itemId = String(item.id);
+    renderActionSlot(slot, item);
+    return slot;
+  }
+
+  function syncAllCardSteppers() {
+    document.querySelectorAll(".card-action-slot[data-item-id]").forEach((slot) => {
+      const found = state.itemsById.get(slot.dataset.itemId);
+      if (found) renderActionSlot(slot, found.item);
+    });
   }
 
   function renderWaiterModal() {
@@ -985,7 +1154,11 @@
   function renderCampaignModal() {
     if (!state.campaigns.length) return;
     const camp = state.campaigns[state.campaignIndex] || state.campaigns[0];
-    els.campaignBadge.textContent = camp.badge || t("campaigns");
+    els.campaignBadge.textContent = camp.badge || (camp.kind === "event" ? "Etkinlik" : t("campaigns"));
+    if (els.campaignDate) {
+      els.campaignDate.textContent = camp.event_date || "";
+      els.campaignDate.hidden = !camp.event_date;
+    }
     els.campaignTitle.textContent = camp.title || "";
     els.campaignSubtitle.textContent = camp.subtitle || "";
     els.campaignSubtitle.hidden = !camp.subtitle;
@@ -1111,10 +1284,10 @@
     const about = { ...FALLBACK_SETTINGS.about, ...(state.settings.about || {}) };
     const reviews = { ...FALLBACK_SETTINGS.reviews, ...(state.settings.reviews || {}) };
 
-    els.brandName.textContent = venue.name.replace(/\s*Beşiktaş$/i, "") || "Chops Bistro";
-    els.heroTitle.textContent = venue.name;
-    els.heroEyebrow.textContent = `${venue.subtitle || "Cafe & Pub"} · ${t("digitalMenu")}`;
-    els.footerVenueName.textContent = venue.name;
+    els.brandName.textContent = venue.name || "Chops Cafe&Pub";
+    els.heroTitle.textContent = venue.name || "Chops Cafe&Pub";
+    els.heroEyebrow.textContent = `${venue.subtitle || "Beşiktaş · İstanbul"} · ${t("digitalMenu")}`;
+    els.footerVenueName.textContent = venue.name || "Chops Cafe&Pub";
     if (venue.coverImage) els.heroCoverImg.src = venue.coverImage;
 
     const hoursLabel =
@@ -1165,17 +1338,27 @@
     // Reviews & Feedback links (Google, TripAdvisor, Ekşi Sözlük)
     const revItems = Array.isArray(reviews.items) ? reviews.items : [];
     const googleUrl = reviews.googleUrl || venue.mapsUrl || FALLBACK_SETTINGS.reviews.googleUrl;
-    const tripUrl = reviews.tripadvisorUrl || FALLBACK_SETTINGS.reviews.tripadvisorUrl;
-    const eksiUrl = reviews.eksiUrl || FALLBACK_SETTINGS.reviews.eksiUrl;
+    const tripUrl = reviews.tripadvisorUrl !== undefined ? reviews.tripadvisorUrl : FALLBACK_SETTINGS.reviews.tripadvisorUrl;
+    const eksiUrl = reviews.eksiUrl !== undefined ? reviews.eksiUrl : FALLBACK_SETTINGS.reviews.eksiUrl;
 
     els.reviewsRating.textContent = Number(reviews.rating || 4.2).toFixed(1);
     els.reviewsSummarySub.textContent = t("reviewsSub")(revItems.length);
     els.reviewsGoogleLink.href = googleUrl;
-    els.reviewsTripadvisorLink.href = tripUrl;
-    els.reviewsEksiLink.href = eksiUrl;
     els.gxGoogleLink.href = googleUrl;
-    els.gxTripadvisorLink.href = tripUrl;
-    els.gxEksiLink.href = eksiUrl;
+
+    els.reviewsTripadvisorLink.hidden = !tripUrl;
+    els.gxTripadvisorLink.hidden = !tripUrl;
+    if (tripUrl) {
+      els.reviewsTripadvisorLink.href = tripUrl;
+      els.gxTripadvisorLink.href = tripUrl;
+    }
+
+    els.reviewsEksiLink.hidden = !eksiUrl;
+    els.gxEksiLink.hidden = !eksiUrl;
+    if (eksiUrl) {
+      els.reviewsEksiLink.href = eksiUrl;
+      els.gxEksiLink.href = eksiUrl;
+    }
 
     els.reviewsList.innerHTML = "";
     for (const r of revItems) {
@@ -1270,17 +1453,7 @@
       price.textContent = m.item.price;
       foot.appendChild(price);
 
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "quick-add";
-      addBtn.setAttribute("aria-label", `${m.item.name} +`);
-      addBtn.innerHTML =
-        '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
-      addBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        addToTray(m.item);
-      });
-      foot.appendChild(addBtn);
+      foot.appendChild(createActionSlot(m.item));
       info.appendChild(foot);
       card.appendChild(info);
 
@@ -1294,11 +1467,12 @@
         img.decoding = "async";
         img.referrerPolicy = "no-referrer";
         img.onerror = () => {
-          thumb.innerHTML = '<div class="thumb-fallback" aria-hidden="true">C</div>';
+          thumb.innerHTML = "";
+          thumb.appendChild(buildThumbFallback());
         };
         thumb.appendChild(img);
       } else {
-        thumb.innerHTML = '<div class="thumb-fallback" aria-hidden="true">C</div>';
+        thumb.appendChild(buildThumbFallback());
       }
       card.appendChild(thumb);
 
@@ -1363,8 +1537,140 @@
     };
   }
 
+  let scrollSpyObserver = null;
+
+  function setupScrollSpy() {
+    if (scrollSpyObserver) {
+      scrollSpyObserver.disconnect();
+      scrollSpyObserver = null;
+    }
+    if (state.activeCategory || state.query.trim()) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const sections = els.menuSections.querySelectorAll(".menu-section[id]");
+    if (sections.length < 2) return;
+
+    scrollSpyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.id;
+          const pills = els.catRail.querySelectorAll(".cat-pill");
+          let matched = null;
+          pills.forEach((p) => {
+            const active = p.dataset.catId === id;
+            p.classList.toggle("is-active", active);
+            if (active) matched = p;
+          });
+          if (matched) {
+            matched.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+          break;
+        }
+      },
+      { rootMargin: "-160px 0px -68% 0px", threshold: 0 }
+    );
+
+    sections.forEach((s) => scrollSpyObserver.observe(s));
+  }
+
+  function renderFeaturedStrip() {
+    if (!els.featuredStrip || !state.data) return;
+    const show = state.group === "all" && !state.activeCategory && !state.query.trim();
+    if (!show) {
+      els.featuredStrip.hidden = true;
+      return;
+    }
+
+    // Pick up to 8 diverse visual highlights across signature pub/bistro categories
+    const preferredPatterns = [
+      /burger/i,
+      /aperatif|snacks/i,
+      /şef|chef/i,
+      /imza|signature/i,
+      /fıçı|draft/i,
+      /makarna|pasta/i,
+      /tatlı|dessert/i,
+      /salata|salad/i,
+    ];
+    const picks = [];
+    const usedIds = new Set();
+
+    for (const rx of preferredPatterns) {
+      const cat = state.data.categories.find((c) => rx.test(c.title));
+      if (!cat) continue;
+      const candidate = cat.items.find((it) => it.image && !usedIds.has(it.id)) || cat.items[0];
+      if (candidate && !usedIds.has(candidate.id)) {
+        usedIds.add(candidate.id);
+        picks.push({ item: candidate, catTitle: cat.title });
+      }
+    }
+
+    if (!picks.length) {
+      els.featuredStrip.hidden = true;
+      return;
+    }
+
+    els.featuredStrip.hidden = false;
+    els.featuredRail.innerHTML = "";
+    const frag = document.createDocumentFragment();
+
+    for (const p of picks) {
+      const card = document.createElement("article");
+      card.className = "featured-card";
+      card.tabIndex = 0;
+
+      const media = document.createElement("div");
+      media.className = "featured-media";
+      if (p.item.image) {
+        const img = document.createElement("img");
+        img.src = p.item.image;
+        img.alt = p.item.name;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => {
+          media.innerHTML = "";
+          media.appendChild(buildThumbFallback());
+        };
+        media.appendChild(img);
+      } else {
+        media.appendChild(buildThumbFallback());
+      }
+      const tag = document.createElement("span");
+      tag.className = "featured-tag";
+      tag.textContent = p.catTitle.split(/[-/]/)[0].trim();
+      media.appendChild(tag);
+      card.appendChild(media);
+
+      const body = document.createElement("div");
+      body.className = "featured-body";
+
+      const title = document.createElement("h3");
+      title.className = "featured-name";
+      title.textContent = p.item.name;
+      body.appendChild(title);
+
+      const foot = document.createElement("div");
+      foot.className = "card-footer";
+      const price = document.createElement("span");
+      price.className = "card-price";
+      price.textContent = p.item.price;
+      foot.appendChild(price);
+      foot.appendChild(createActionSlot(p.item));
+      body.appendChild(foot);
+
+      card.appendChild(body);
+      card.addEventListener("click", () => openItemModal(p.item));
+      frag.appendChild(card);
+    }
+
+    els.featuredRail.appendChild(frag);
+  }
+
   function renderMenu() {
     if (!state.data) return;
+    renderFeaturedStrip();
     const allGroupCats = state.data.categories.filter((c) => {
       const grp = classifyCategory(c.title, c.group);
       return state.group === "all" || grp === state.group;
@@ -1377,6 +1683,7 @@
     allGroupCats.forEach((cat, idx) => {
       const pill = document.createElement("button");
       pill.type = "button";
+      pill.dataset.catId = cat.id;
       const isSelected = state.activeCategory
         ? state.activeCategory === cat.id
         : idx === 0 && !state.query;
@@ -1426,7 +1733,14 @@
       const header = document.createElement("div");
       header.className = "section-header";
       header.innerHTML = `<h2 class="section-title"></h2><span class="section-count">${cat.items.length} ${t("unitItem")}</span>`;
-      header.querySelector(".section-title").textContent = cat.title;
+      const titleH2 = header.querySelector(".section-title");
+      titleH2.textContent = cat.title;
+      if (/fıçı|draft\s*beer/i.test(cat.title)) {
+        const hh = document.createElement("span");
+        hh.className = "section-hh-badge";
+        hh.textContent = t("happyHourBadge");
+        titleH2.appendChild(hh);
+      }
       section.appendChild(header);
 
       const grid = document.createElement("div");
@@ -1448,10 +1762,30 @@
         info.appendChild(titleEl);
 
         if (item.description) {
-          const descEl = document.createElement("p");
-          descEl.className = "card-desc";
-          descEl.textContent = item.description;
-          info.appendChild(descEl);
+          const parsed = parseDietaryMeta(item.description);
+          if (parsed.text) {
+            const descEl = document.createElement("p");
+            descEl.className = "card-desc";
+            descEl.textContent = parsed.text;
+            info.appendChild(descEl);
+          }
+          if (parsed.kcal || parsed.allergens.length) {
+            const badges = document.createElement("div");
+            badges.className = "card-badges";
+            if (parsed.kcal) {
+              const kp = document.createElement("span");
+              kp.className = "meta-pill meta-pill-kcal";
+              kp.textContent = parsed.kcal;
+              badges.appendChild(kp);
+            }
+            for (const al of parsed.allergens.slice(0, 3)) {
+              const ap = document.createElement("span");
+              ap.className = "meta-pill";
+              ap.textContent = al;
+              badges.appendChild(ap);
+            }
+            info.appendChild(badges);
+          }
         }
 
         const footer = document.createElement("div");
@@ -1460,18 +1794,7 @@
         priceEl.className = "card-price";
         priceEl.textContent = item.price;
         footer.appendChild(priceEl);
-
-        const addBtn = document.createElement("button");
-        addBtn.type = "button";
-        addBtn.className = "quick-add";
-        addBtn.setAttribute("aria-label", `${item.name} +`);
-        addBtn.innerHTML =
-          '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
-        addBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          addToTray(item);
-        });
-        footer.appendChild(addBtn);
+        footer.appendChild(createActionSlot(item));
         info.appendChild(footer);
         card.appendChild(info);
 
@@ -1489,11 +1812,12 @@
           img.decoding = "async";
           img.referrerPolicy = "no-referrer";
           img.onerror = () => {
-            thumb.innerHTML = '<div class="thumb-fallback" aria-hidden="true">C</div>';
+            thumb.innerHTML = "";
+            thumb.appendChild(buildThumbFallback());
           };
           thumb.appendChild(img);
         } else {
-          thumb.innerHTML = '<div class="thumb-fallback" aria-hidden="true">C</div>';
+          thumb.appendChild(buildThumbFallback());
         }
         card.appendChild(thumb);
 
@@ -1512,6 +1836,7 @@
     });
 
     els.menuSections.appendChild(secFrag);
+    setupScrollSpy();
   }
 
   /* ========================================================
@@ -1614,6 +1939,19 @@
   });
   els.aboutBackdrop.addEventListener("click", () => goBackOrReset({ overlay: null }));
   els.aboutClose.addEventListener("click", () => goBackOrReset({ overlay: null }));
+
+  if (els.happyHourPill) {
+    els.happyHourPill.addEventListener("click", () => {
+      if (!state.data) return;
+      const draftCat = state.data.categories.find((c) => /fıçı|draft\s*beer/i.test(c.title));
+      if (draftCat) {
+        pushViewState({ group: "bar", category: draftCat.id, overlay: null });
+      } else {
+        pushViewState({ group: "bar", category: null, overlay: null });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   els.wifiQuickBtn.addEventListener("click", copyWifiPassword);
   els.copyWifiBtn.addEventListener("click", copyWifiPassword);

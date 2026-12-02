@@ -6,8 +6,11 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14110f">
-  <title>Chops Bistro Beşiktaş — QuickestQR</title>
-  <meta name="description" content="Chops Bistro Beşiktaş Cafe & Pub dijital QR menüsü. Sistem teması ve diline uyumlu hızlı menü, kampanyalar, Wi-Fi, ödeme seçenekleri ve konum bilgileri.">
+  <title>Chops Cafe&amp;Pub — QuickestQR</title>
+  <meta name="description" content="Chops Cafe&amp;Pub Beşiktaş dijital QR menüsü. Sistem teması ve diline uyumlu hızlı menü, Happy Hour, etkinlikler, Wi-Fi, ödeme seçenekleri ve konum bilgileri.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <script>
     (function () {
@@ -33,11 +36,12 @@
 
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand" id="brand-home" aria-label="Chops Bistro Beşiktaş">
-        <span class="brand-mark" aria-hidden="true">C</span>
+      <a href="#top" class="brand" id="brand-home" aria-label="Chops Cafe&amp;Pub">
+        <img class="brand-badge-img" src="assets/chops-c-badge.png" alt="" width="34" height="34" decoding="async">
         <span class="brand-text">
-          <span class="brand-name" id="brand-name">Chops Bistro</span>
+          <img class="brand-wordmark-img" src="assets/chops-wordmark.png" alt="Chops Cafe&amp;Pub" height="22" decoding="async">
           <span class="brand-loc">Beşiktaş · İstanbul</span>
+          <span class="sr-only" id="brand-name">Chops Cafe&amp;Pub</span>
         </span>
       </a>
 
@@ -65,10 +69,6 @@
           <span class="btn-label" data-i18n="about">Hakkımızda</span>
         </button>
 
-        <button type="button" class="icon-btn lang-btn" id="lang-toggle" aria-label="Dil değiştir">
-          <span id="lang-label">TR</span>
-        </button>
-
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir: Sistem" title="Tema: Sistem">
           <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
           <span class="btn-label" id="theme-label">Sistem</span>
@@ -79,7 +79,7 @@
             <path d="M6 8h12l-1 12H7L6 8Z"></path>
             <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
           </svg>
-          <span class="tray-label" data-i18n="myList">Listem</span>
+          <span class="tray-label" data-i18n="myList">Sepet</span>
           <span class="tray-count" id="tray-count">0</span>
         </button>
       </div>
@@ -100,8 +100,23 @@
     </div>
     <div class="container hero-content">
       <div class="hero-card">
-        <p class="hero-eyebrow" id="hero-eyebrow">Cafe &amp; Pub · Dijital Menü</p>
-        <h1 id="hero-title">Chops Bistro Beşiktaş</h1>
+        <p class="hero-eyebrow" id="hero-eyebrow">Beşiktaş · İstanbul · Dijital Menü</p>
+        <h1 class="sr-only" id="hero-title">Chops Cafe&amp;Pub</h1>
+        <div class="hero-logo-wrap">
+          <img
+            class="hero-logo-img"
+            src="assets/chops-logo.png"
+            alt="Chops Cafe&amp;Pub"
+            width="280"
+            height="136"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+        <button type="button" class="happy-hour-pill" id="happy-hour-pill">
+          <span class="hh-dot" aria-hidden="true"></span>
+          <span id="happy-hour-text">Happy Hour · 12:00 – 17:00 Fıçı Biralarda</span>
+        </button>
         <div class="hero-meta">
           <span class="meta-item" id="hero-hours">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -195,9 +210,25 @@
   </div>
 
   <main id="menu-content" class="container menu-main">
-    <div id="loading-state" class="loading-state" role="status" aria-live="polite" data-i18n="loading">
-      Menü yükleniyor...
+    <div id="loading-state" class="skeleton-grid" role="status" aria-live="polite" aria-label="Menü yükleniyor">
+      <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
+      <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
+      <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
+      <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
+      <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
+      <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
     </div>
+
+    <!-- Popular / Chef's Picks Showcase Strip (for undecided guests) -->
+    <section class="featured-strip" id="featured-strip" hidden aria-labelledby="featured-heading">
+      <div class="featured-head">
+        <div>
+          <p class="gx-eyebrow" data-i18n="featuredEyebrow">KARARSIZ KALANLARA</p>
+          <h2 class="featured-title" id="featured-heading" data-i18n="featuredTitle">Öne Çıkan Lezzetler</h2>
+        </div>
+      </div>
+      <div class="featured-rail" id="featured-rail"></div>
+    </section>
 
     <div id="empty-state" class="empty-state" hidden>
       <p class="empty-title" data-i18n="emptyTitle">Aramanıza uygun ürün bulunamadı</p>
@@ -249,13 +280,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong id="footer-venue-name">Chops Bistro Beşiktaş</strong>
-        <p class="footer-note" data-i18n="footerNote">Fiyatlara KDV dahildir. Seçim listenizi garsona göstererek siparişinizi hızlıca iletebilirsiniz.</p>
+        <strong id="footer-venue-name">Chops Cafe&amp;Pub</strong>
+        <p class="footer-note" data-i18n="footerNote">Fiyatlara KDV dahildir. Sepetinizi garsona göstererek siparişinizi hızlıca iletebilirsiniz.</p>
       </div>
       <div class="footer-right">
         <div class="footer-links">
           <button type="button" class="footer-link-btn" id="footer-about-btn" data-i18n="footerAbout">Hakkımızda · Wi-Fi · Harita</button>
-          <a class="footer-admin-link" href="/admin" data-i18n="adminLogin">Yönetici Girişi</a>
+          <button type="button" class="footer-link-btn" id="lang-toggle" aria-label="Dil değiştir"><span id="lang-label">English</span></button>
         </div>
         <p class="v77-signature">
           <span data-i18n="craftedBy">QuickestQR · Tasarım ve yazılım:</span>
@@ -270,7 +301,7 @@
     <button type="button" class="floating-tray-inner" id="floating-tray-btn">
       <div class="floating-tray-left">
         <span class="floating-count" id="floating-tray-count">0</span>
-        <span class="floating-label" id="floating-tray-label">Listem · Garsona Göster</span>
+        <span class="floating-label" id="floating-tray-label">Sepet · Garsona Göster</span>
       </div>
       <strong class="floating-total" id="floating-tray-total">₺0.00</strong>
     </button>
@@ -330,7 +361,7 @@
         <p class="modal-desc" id="modal-desc"></p>
         <div class="modal-foot">
           <span class="modal-price" id="modal-price"></span>
-          <button type="button" class="primary-btn" id="modal-add-btn" data-i18n="addToList">Listeme Ekle</button>
+          <button type="button" class="primary-btn" id="modal-add-btn" data-i18n="addToList">Sepete Ekle</button>
         </div>
       </div>
     </div>
@@ -342,7 +373,7 @@
       <div class="waiter-head">
         <div>
           <p class="modal-cat" data-i18n="waiterModeEyebrow">GARSONA GÖSTER</p>
-          <h2 id="waiter-heading" data-i18n="waiterModeTitle">Sipariş Listem</h2>
+          <h2 id="waiter-heading" data-i18n="waiterModeTitle">Sipariş Sepetim</h2>
         </div>
         <button type="button" class="icon-btn" id="waiter-close" aria-label="Kapat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -373,7 +404,10 @@
         <img id="campaign-img" src="" alt="" referrerpolicy="no-referrer">
       </div>
       <div class="campaign-body">
-        <span class="campaign-badge" id="campaign-badge">Kampanya</span>
+        <div class="campaign-badges-row">
+          <span class="campaign-badge" id="campaign-badge">Kampanya</span>
+          <span class="campaign-date-pill" id="campaign-date" hidden></span>
+        </div>
         <h2 id="campaign-title"></h2>
         <p class="campaign-subtitle" id="campaign-subtitle"></p>
         <p class="campaign-text" id="campaign-text"></p>
@@ -400,6 +434,10 @@
       </div>
 
       <div class="drawer-body about-body">
+        <div class="about-brand-banner">
+          <img class="about-brand-logo" src="assets/chops-logo-full.png" alt="Chops Beşiktaş Cafe & Pub" loading="lazy" decoding="async">
+        </div>
+
         <!-- Wi-Fi Card -->
         <section class="info-card wifi-card" aria-label="Wi-Fi">
           <div class="info-card-head">
@@ -435,7 +473,7 @@
 
         <!-- About Venue & Hours -->
         <section class="info-card" aria-label="Mekan Hakkında">
-          <h3 id="about-venue-title">Chops Bistro Beşiktaş Hakkında</h3>
+          <h3 id="about-venue-title">Chops Cafe&amp;Pub Hakkında</h3>
           <p class="about-desc" id="about-venue-desc"></p>
           <ul class="about-highlights" id="about-highlights"></ul>
           <div class="about-contact-row">
@@ -451,7 +489,7 @@
           <div class="map-frame-wrap">
             <iframe
               id="about-map-iframe"
-              title="Chops Bistro Beşiktaş Harita"
+              title="Chops Cafe&amp;Pub Harita"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
@@ -508,15 +546,15 @@
     <div class="drawer-backdrop" id="tray-backdrop"></div>
     <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="tray-heading">
       <div class="drawer-head">
-        <h2 id="tray-heading" data-i18n="mySelectionList">Seçim Listem</h2>
-        <button type="button" class="icon-btn" id="tray-close" aria-label="Listeyi kapat">
+        <h2 id="tray-heading" data-i18n="mySelectionList">Sepet</h2>
+        <button type="button" class="icon-btn" id="tray-close" aria-label="Sepeti kapat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </div>
       <div class="drawer-body" id="tray-items">
-        <p class="tray-hint" data-i18n="trayEmpty">Henüz ürün eklemediniz.</p>
+        <p class="tray-hint" data-i18n="trayEmpty">Sepetiniz henüz boş.</p>
       </div>
       <div class="drawer-foot">
         <div class="tray-total-row">
@@ -524,7 +562,7 @@
           <strong id="tray-total">₺0.00</strong>
         </div>
         <button type="button" class="primary-btn" id="tray-waiter-btn" data-i18n="showToWaiter">Garsona Göster</button>
-        <button type="button" class="secondary-btn" id="tray-clear" data-i18n="clearList">Listeyi Temizle</button>
+        <button type="button" class="secondary-btn" id="tray-clear" data-i18n="clearList">Sepeti Temizle</button>
       </div>
     </aside>
   </div>

@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-const COOKIE_NAME = "quickestqr_admin";
+const COOKIE_NAME = "quickestqr_v77";
 const SESSION_TTL_SEC = 60 * 60 * 12; // 12 hours
 
 // Simple in-memory rate limiter for admin login attempts
@@ -44,7 +44,7 @@ export function verifyPassword(inputPassword) {
 }
 
 export function verifyCredentials(username, password) {
-  const expectedUser = process.env.ADMIN_USERNAME || "admin";
+  const expectedUser = process.env.ADMIN_USERNAME || "vniverse77";
   if (String(username || "").trim() !== expectedUser) return false;
   return verifyPassword(password);
 }
