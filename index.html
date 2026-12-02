@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203c">
+  <link rel="stylesheet" href="styles.css?v=20261203d">
 </head>
 <body>
   <!-- Subtle Eagle Emblem Watermark (non-intrusive background identity) -->
@@ -112,7 +112,7 @@
             decoding="async"
           >
         </div>
-        <button type="button" class="happy-hour-pill" id="happy-hour-pill">
+        <button type="button" class="happy-hour-strip" id="happy-hour-pill">
           <span class="hh-dot" aria-hidden="true"></span>
           <span id="happy-hour-text">Happy Hour · 12:00 – 17:00 Fıçı Biralarda</span>
         </button>
@@ -134,7 +134,7 @@
         </div>
 
         <div class="hero-quickbar">
-          <button type="button" class="quick-chip" id="wifi-quick-btn">
+          <button type="button" class="hero-action-btn" id="wifi-quick-btn">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
               <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
@@ -143,20 +143,19 @@
             <span>Wi-Fi: <strong id="hero-wifi-ssid">ChopsBJK</strong></span>
           </button>
 
-          <button type="button" class="quick-chip" id="map-quick-btn">
+          <button type="button" class="hero-action-btn" id="map-quick-btn">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
-              <line x1="9" y1="3" x2="9" y2="18"></line>
-              <line x1="15" y1="6" x2="15" y2="21"></line>
+              <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"></path>
+              <circle cx="12" cy="11" r="2.2"></circle>
             </svg>
-            <span data-i18n="locationAndAbout">Konum · Ödeme · Hakkımızda</span>
+            <span data-i18n="locationAndAbout">Bilgiler &amp; Harita</span>
           </button>
 
-          <button type="button" class="quick-chip" id="campaign-quick-btn" hidden>
+          <button type="button" class="hero-action-btn" id="campaign-quick-btn" hidden>
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2Z"></path>
             </svg>
-            <span data-i18n="campaignsLong">Kampanyalar</span>
+            <span data-i18n="campaignsLong">Etkinlikler</span>
           </button>
         </div>
       </div>
@@ -218,13 +217,10 @@
       <div class="skeleton-card"><div class="sk-lines"><span class="sk-bar sk-title"></span><span class="sk-bar sk-desc"></span><span class="sk-bar sk-price"></span></div><div class="sk-thumb"></div></div>
     </div>
 
-    <!-- Popular / Chef's Picks Showcase Strip (for undecided guests) -->
+    <!-- Popular / Chef's Picks Showcase Strip -->
     <section class="featured-strip" id="featured-strip" hidden aria-labelledby="featured-heading">
       <div class="featured-head">
-        <div>
-          <p class="gx-eyebrow" data-i18n="featuredEyebrow">KARARSIZ KALANLARA</p>
-          <h2 class="featured-title" id="featured-heading" data-i18n="featuredTitle">Öne Çıkan Lezzetler</h2>
-        </div>
+        <h2 class="featured-title" id="featured-heading" data-i18n="featuredTitle">En çok tercih edilenler</h2>
       </div>
       <div class="featured-rail" id="featured-rail"></div>
     </section>
@@ -244,25 +240,24 @@
     </div>
 
     <!-- Guest Feedback & Payment Strip at bottom of menu -->
-    <section class="guest-experience-card" aria-label="Geri Bildirim ve Ödeme Seçenekleri">
+    <section class="guest-experience-card" aria-label="Yorumlar ve Ödeme">
       <div class="gx-block">
-        <p class="gx-eyebrow" data-i18n="feedbackEyebrow">GÖRÜŞLERİNİZ BİZİM İÇİN DEĞERLİ</p>
-        <h2 class="gx-title" data-i18n="feedbackTitle">Deneyiminizi Paylaşın</h2>
+        <h2 class="gx-title" data-i18n="feedbackTitle">Nasıl buldunuz?</h2>
         <p class="gx-sub" data-i18n="feedbackSub">
-          Yemeğiniz ve içeceğiniz bittiğinde birkaç saniyenizi ayırıp yorum bırakmanız bizi çok mutlu eder. Diğer misafirlerimizin yorumlarını Hakkımızda bölümünde inceleyebilirsiniz.
+          Keyfiniz yerindeyse bir iki satır yorumunuzu bekleriz.
         </p>
         <div class="review-platform-links">
           <a class="platform-btn platform-btn-primary" id="gx-google-link" href="#" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="rateGoogle">Google'da Yorum Yap</span>
+            <span data-i18n="rateGoogle">Google'da yaz</span>
           </a>
           <a class="platform-btn" id="gx-tripadvisor-link" href="#" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="rateTripadvisor">TripAdvisor'da Değerlendir</span>
+            <span data-i18n="rateTripadvisor">TripAdvisor</span>
           </a>
           <a class="platform-btn" id="gx-eksi-link" href="#" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="rateEksi">Ekşi Sözlük'te Yaz</span>
+            <span data-i18n="rateEksi">Ekşi Sözlük</span>
           </a>
-          <button type="button" class="platform-btn" id="gx-read-reviews-btn">
-            <span data-i18n="readGuestReviews">Misafir Yorumlarını Oku</span>
+          <button type="button" class="platform-text-btn" id="gx-read-reviews-btn">
+            <span data-i18n="readGuestReviews">Yorumları gör</span>
           </button>
         </div>
       </div>
@@ -270,7 +265,7 @@
       <div class="gx-divider"></div>
 
       <div class="gx-block">
-        <p class="gx-eyebrow" data-i18n="paymentsEyebrow">ÖDEME SEÇENEKLERİ</p>
+        <h3 class="gx-mini-title" data-i18n="paymentsTitle">Ödeme yöntemleri</h3>
         <div class="payment-chips" id="footer-payment-chips"></div>
       </div>
     </section>
@@ -371,8 +366,8 @@
     <div class="waiter-shell">
       <div class="waiter-head">
         <div>
-          <p class="modal-cat" data-i18n="waiterModeEyebrow">GARSONA GÖSTER</p>
-          <h2 id="waiter-heading" data-i18n="waiterModeTitle">Sipariş Sepetim</h2>
+          <h2 id="waiter-heading" data-i18n="waiterModeTitle">Siparişiniz</h2>
+          <p class="info-sub" data-i18n="waiterModeSub">Bu ekranı garsona gösterebilirsiniz</p>
         </div>
         <button type="button" class="icon-btn" id="waiter-close" aria-label="Kapat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -568,6 +563,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=20261203c" defer></script>
+  <script src="app.js?v=20261203d" defer></script>
 </body>
 </html>

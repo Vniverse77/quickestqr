@@ -2680,3 +2680,87 @@ body.has-floating-tray .site-footer {
   font-size: var(--t-micro);
   font-weight: 600;
 }
+
+
+/* ========================================================
+   De-slop Polish: Refined Editorial Buttons & Clean Hierarchy
+   ======================================================== */
+
+.happy-hour-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  margin: 0 0 var(--s-2);
+  border: 0;
+  background: transparent;
+  color: oklch(0.86 0.11 60);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: color 150ms var(--ease-out);
+}
+
+.happy-hour-strip:hover {
+  color: oklch(0.95 0.08 65);
+}
+
+.happy-hour-strip.is-live {
+  color: oklch(0.92 0.13 62);
+}
+
+.hero-action-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid oklch(0.96 0.01 75 / 0.22);
+  background: oklch(0.14 0.015 55 / 0.52);
+  color: oklch(0.95 0.008 75);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.hero-action-btn:hover {
+  background: oklch(0.2 0.02 55 / 0.78);
+  border-color: oklch(0.96 0.01 75 / 0.42);
+}
+
+.gx-mini-title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.platform-text-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.platform-text-btn:hover {
+  color: var(--accent);
+}
+
+.payment-chip {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--ink-2);
+  font-size: var(--t-micro);
+  font-weight: 500;
+}
