@@ -2289,7 +2289,7 @@ body.has-floating-tray .site-footer {
 }
 
 .brand-wordmark-img {
-  height: 20px;
+  height: 28px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -2298,13 +2298,13 @@ body.has-floating-tray .site-footer {
 
 @media (min-width: 640px) {
   .brand-wordmark-img {
-    height: 22px;
+    height: 30px;
   }
 }
 
 @media (max-width: 375px) {
   .brand-wordmark-img {
-    height: 17px;
+    height: 24px;
   }
 }
 

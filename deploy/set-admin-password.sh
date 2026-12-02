@@ -8,6 +8,12 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
+if [[ ! -t 0 ]]; then
+  echo "Hata: Etkilesimli terminal (TTY) gerekiyor. Su sekilde calistirin:" >&2
+  echo "  ssh -t root@100.99.84.76 /opt/quickestqr/deploy/set-admin-password.sh" >&2
+  exit 1
+fi
+
 read -r -s -p "Yeni Admin Parolasi (en az 8 karakter): " PW1
 echo
 read -r -s -p "Parolayi tekrar girin: " PW2
@@ -26,12 +32,19 @@ fi
 HASH=$(node /opt/quickestqr/server/hash-password.mjs "$PW1")
 unset PW1 PW2
 
-if grep -q '^ADMIN_PASSWORD_HASH=' "$ENV_FILE"; then
-  sed -i "s|^ADMIN_PASSWORD_HASH=.*|ADMIN_PASSWORD_HASH=${HASH}|" "$ENV_FILE"
-else
-  printf "\nADMIN_PASSWORD_HASH=%s\n" "$HASH" >> "$ENV_FILE"
-fi
+node -e '
+const fs = require("node:fs");
+const [envFile, hash] = process.argv.slice(1);
+let content = fs.readFileSync(envFile, "utf8");
+if (/^ADMIN_PASSWORD_HASH=/m.test(content)) {
+  content = content.replace(/^ADMIN_PASSWORD_HASH=.*/m, `ADMIN_PASSWORD_HASH=${hash}`);
+} else {
+  content = content.trimEnd() + `\nADMIN_PASSWORD_HASH=${hash}\n`;
+}
+fs.writeFileSync(envFile, content, { mode: 0o600 });
+' "$ENV_FILE" "$HASH"
+unset HASH
 
 chmod 600 "$ENV_FILE"
 systemctl restart quickestqr.service
-echo "Admin parolasi guncellendi ve quickestqr.service yeniden baslatildi."
+echo "Tamam! Admin parolasi guncellendi (kullanici: vniverse77) ve servis yeniden baslatildi."
