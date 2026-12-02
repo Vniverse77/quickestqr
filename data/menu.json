@@ -1,0 +1,5024 @@
+{
+  "restaurant": {
+    "name": "Chops Bistro Beşiktaş",
+    "subtitle": "Chops",
+    "address": "Beşiktaş/İstanbul",
+    "phone": "+902122583179",
+    "coverImage": "https://menu.quickly.com.tr/uploads/restorants/395c2fc2-43dc-4975-ac72-27d835226cd4_large.jpg",
+    "sourceUrl": "https://menu.quickly.com.tr/restaurant/chops-cafe-pub-besiktas"
+  },
+  "categories": [
+    {
+      "id": "yumurta-tost-e-itleri-egg-toast-selections-0",
+      "title": "Yumurta,Tost Çeşitleri-Egg,Toast Selections",
+      "items": [
+        {
+          "id": 12218,
+          "name": "Kaşarlı Tost/Yellow Cheese Toast",
+          "description": "Patates Kızartması/Chips 520 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺340.00",
+          "priceNum": 340,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/dcae907b-dfcc-4b1b-bb79-d532954635e6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12219,
+          "name": "Akdeniz Tost/Mediterranean Toast",
+          "description": "Beyaz Peynir, Zeytin Ezmesi, Kekik,Domates,Patates Kızartması/ Feta Cheese, Olive Dip Sauce, Thyme, Tomato,Chips 480 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺360.00",
+          "priceNum": 360,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/762a47d6-afc6-4f51-922d-8f6eb432544d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12221,
+          "name": "Beyaz Peynirli Omlet/Feta Cheese Omelette",
+          "description": "Domates,Salatalık/ Tomato,Cucumber 340 Kcal-🥚(C), 🥛(G)",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6d3d4edc-fb9b-4f1f-8419-b31d7e34d19a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12220,
+          "name": "Kaşar Peynirli Omlet/Yellow Cheese Omelette",
+          "description": "Domates,Salatalık/ Tomato,Cucumber 380 Kcal | 🥚(C), 🥛(G)",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d9528766-2dbb-40a5-8e75-3211891b85f4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12222,
+          "name": "Menemen/Traditional Turkish Scrambled Egg",
+          "description": "Domates,Biber,Yumurta Içerir ( Soğansız😊) Turkish Style Scrambled Egg With Tomato And Pepper 310 Kcal | 🥚(C)",
+          "price": "₺360.00",
+          "priceNum": 360,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1cad4675-9483-474e-bea0-ae0b290ade1b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "salatalar-salads-1",
+      "title": "Salatalar-Salads",
+      "items": [
+        {
+          "id": 12223,
+          "name": "Chops Salata/Juicy Beef Salad",
+          "description": "Domates, Salatalık, Mısır, Közde Biber, Bonfile Parçaları,Yeşillikler, Özel Sos / Tomato, Cucumber, Sweet Corn, Roasted Pepper,Sliced Tenderloin,Greens,Special Sauce 460 Kcal | 🥛(G)",
+          "price": "₺790.00",
+          "priceNum": 790,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/878130fc-4457-4110-a50f-61f3cc482bf1_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12224,
+          "name": "Ton Balık Salatası/Tuna Fish Salad",
+          "description": "Ton Balık, Capari, Zeytin, Mısır, Domates, Salatalık, Turşu, Hardal Sos/ Tuna Fish, Capers, Olive, Sweet Corn, Tomato, Cucumber, Pickle,Mustard Sauce 380 Kcal | 🐟(D), 🥚(C), 🌾(A)",
+          "price": "₺580.00",
+          "priceNum": 580,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9294d845-d84e-4908-9b9f-bf51ebf2f0ea_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12225,
+          "name": "Tavuklu Sezar Salatası/Chicken Caesar Salad",
+          "description": "Göbek, Kruton Ekmek, Domates, Salatalık, Izgara Tavuk, Parmesan Peyniri,Sezar Sos / Lettuce, Crouton Bread, Tomato, Cucumber, Grilled Chicken, Parmesan Cheese,Caesar Dressing. 490 Kcal | 🌾(A), 🥚(C), 🥛(G), 🐟(D)",
+          "price": "₺540.00",
+          "priceNum": 540,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2de847c8-df3a-4c55-9a4a-abdf8d5bbcb2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12226,
+          "name": "Çıtır Tavuk Salatası/Fried Chicken Salad",
+          "description": "Mevsim Yeşillikleri, Domates, Salatalık, Mısır, Çıtır Tavuk, Hardal Sos/ Mediterranean Greens, Tomato, Cucumber, Sweet Corn, Crispy Chicken,Mustard Dressing 520 Kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺540.00",
+          "priceNum": 540,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f0409a15-96e0-45f0-861c-8541c4e63bee_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12227,
+          "name": "Beyaz Peynir Tabağı/Feta Cheese Platter",
+          "description": "2 Dilim Beyaz Peynir,Domates,Salatalık / 2 Slice Feta Cheese,Tomatoes,Cucumber 150 Kcal | 🥛(G)",
+          "price": "₺420.00",
+          "priceNum": 420,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8b49e809-847e-4a1f-b328-9a16841daa37_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "aperatifler-snacks-2",
+      "title": "Aperatifler-Snacks",
+      "items": [
+        {
+          "id": 12243,
+          "name": "Günün Çorbası/Soup Of The Day",
+          "description": "Günlük olarak değişmektedir./ It changes daily",
+          "price": "₺190.00",
+          "priceNum": 190,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9204be9b-7392-4e7e-931d-6ccb39fc6a6b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12242,
+          "name": "Patates Tava/French Fries",
+          "description": "Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 320 Kcal",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e64434db-f32f-46c6-9ed2-ac5a40967299_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12240,
+          "name": "Çedar Soslu Patates Tava/French Fries With Cheddar Sauce",
+          "description": "Çedar soslu,Sarımsaklı mayonez sos,acı biberli sos ile servis edilir/ With cheddar sauce,Served with garlic mayo sauce,chili pepper sauce 680 kcal | 🌾(A), 🥛(G), 🥚(C)",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/76949f46-fb7c-4b4d-97fa-32d048bb305f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12239,
+          "name": "Sigara Böreği/Fried Cheese Pie",
+          "description": "6 Parça,Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ 6 Pieces,French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 520 Kcal | 🌾(A), 🥛(G), 🥚(C)",
+          "price": "₺380.00",
+          "priceNum": 380,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/16ae832c-f86c-417c-bbcb-10d4fc45098f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12238,
+          "name": "Paçanga Böreği/Fried Meat Pie",
+          "description": "2 Parça Pastırma,Kaşar,Biber Içerir,Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ 2 Pieces Contains Pastrami,Yellow Cheese,Peppers,French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 380 Kcal | 🌾(A), 🥛(G), 🥚(C)",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1fb5f1df-d701-4e04-acd8-a26e79760767_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12237,
+          "name": "Soğan Halkası/Onion Rings",
+          "description": "8 Parça,Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ 8 Pieces,French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 480 Kcal | 🌾(A)",
+          "price": "₺380.00",
+          "priceNum": 380,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/78d99e7c-9502-4f1d-856e-b9dc68841a08_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12236,
+          "name": "Sosis Tabağı/Sausage Platter",
+          "description": "8 Parça,Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ 8 Pieces,French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 680 Kcal | 🌾(A), 🥛(G), 🥚(C)",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d11eb766-2e3c-4a12-94cb-e5078796a01f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12235,
+          "name": "Kumpir Kroket/Kumpir Bites",
+          "description": "10 parça(mozarella peyniri,sosis,mısır,turşu içerir),Patates Tava,Sarımsaklı mayonez sos,acı biberli sos ile servis edilir/ 10 pieces(contains mozzarella,sausage,corn,pickle)French Fries,Served with garlic mayo sauce,chili pepper sauce",
+          "price": "₺520.00",
+          "priceNum": 520,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bc0568a8-2d1a-47fc-bed8-6c4ff47cf7b8_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12234,
+          "name": "Pizza Kroket/Pizza Bites",
+          "description": "10 parça(mozarella peyniri,domates,sucuk,zeytin içerir),Patates Tava,Sarımsaklı mayonez sos,acı biberli sos ile servis edilir/ 10 pieces,(mozzarella,tomato,sucuk,olive)French Fries,Served with garlic mayo sauce,chili pepper sauce 980 kcal | 🌾(A), 🥚(C)",
+          "price": "₺520.00",
+          "priceNum": 520,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5014f3e5-2d7e-4583-a2a0-9dbe983cbb71_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12233,
+          "name": "Kızarmış Falafel Topları/Crispy Falafel Basket",
+          "description": "10 parça,Patates Tava,Sarımsaklı mayonez sos,acı biberli sos ile servis edilir/ 10 pieces,French Fries,Served with garlic mayo sauce,chili pepper sauce 740 kcal | 🌾(A), 🥛(G), 🥚(C)",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9922e88a-ecd7-48af-b10b-ffcf6a3a3a80_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12232,
+          "name": "Çıtır Tavuk/Crispy Chicken",
+          "description": "8 Parça,Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ 8 Pieces,French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 780 Kcal | 🌾(A), 🥚(C)",
+          "price": "₺520.00",
+          "priceNum": 520,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/986e1991-858e-4116-958f-232a8274b322_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12231,
+          "name": "Cajun Basket/Cajun Tempura Fried Chicken",
+          "description": "8 Parça,Patates Tava,Sarımsaklı Mayonez Sos,Acı Biberli Sos Ile Servis Edilir/ 8 Pieces,French Fries,Served With Garlic Mayo Sauce,Chili Pepper Sauce 850 Kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺560.00",
+          "priceNum": 560,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/67711ad1-8f39-43f3-bbfc-70f88df874c1_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12230,
+          "name": "Küçük Aperatif Tabağı/Small Snack Plate",
+          "description": "Patates Kızartması, 1 Parça Sosis,2 Parça Soğan Halkası,1 Parça Kroket,3 Parça Çıtır Tavuk,Acı Sos,Sarımsaklı Mayonez/ French Fries, 1 Piece Sausage, 2 Pieces Onion Rings, 1 Piece Croquette, 3 Pieces Crispy Chicken,Spicy Pepper Dip,Garlic Mayo 680 Kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺600.00",
+          "priceNum": 600,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d14ecbbf-b506-428b-85d7-5a898825a427_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12229,
+          "name": "Aperatif Tabağı/Snack Plate",
+          "description": "Patates Kızartması, 3 Parça Sosis,3 Parça Soğan Halkası,2 Parça Kroket,5 Parça Çıtır Tavuk,Acı Sos,Sarımsaklı Mayonez/ French Fries, 3 Pieces Sausage, 3 Pieces Onion Rings,2 Pieces Croquette, 4 Pieces Crispy Chicken,Spicy Pepper Dip,Garlic Mayo 980 Kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺740.00",
+          "priceNum": 740,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5cb7f4ac-aab7-4cd7-9718-4cc175787c70_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12228,
+          "name": "XL Bar Tabağı/XL Bar Plate",
+          "description": "Patates Kızartması, 4 parça Sosis,4 parça Soğan Halkası,4 parça Kroket,4 parça Çıtır Tavuk,4 parça sigara böreği,2 parça paçanga böreği,4 parça falafel,,Acı Sos,Sarımsaklı Mayonez,avakado dip sos/ French fries, 4 pieces Sausage, 4 pieces Onion rings,4 pieces Croquette, 4 pieces Crispy chicken,4 pieces fried cheese pie,2 pieces fried pastrami pie,4 pieces falafel,Spicy pepper dip sauce ,garlic mayo,guacamole dip sauce 1780kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺1,550.00",
+          "priceNum": 1550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/15cb33b5-bad7-4281-a5fc-670d61bde872_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "burgerler-burgers-3",
+      "title": "Burgerler-Burgers",
+      "items": [
+        {
+          "id": 12244,
+          "name": "Çıtır Tavuk Burger/ Crispy Fried Chicken Burger",
+          "description": "Çedar Peyniri, Domates,Turşu,Yeşillikler,Burger Sos,Patates Tava/ Cheddar Cheese,Tomato,Pickle,Greens,Burger Sauce,Chips | ~880 Kcal | 🌾(A), 🥚(C), 🥛(G), 🥜(E)",
+          "price": "₺590.00",
+          "priceNum": 590,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/610b6f53-b5f2-44ac-8119-02ad7818bfe5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12245,
+          "name": "Hamburger",
+          "description": "Domates,Turşu,Yeşillikler,Sos,Patates Kızartması Tomato,Pickle,Greens,Sauce,French Fries | ~750 Kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺610.00",
+          "priceNum": 610,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2370fe1e-f3cb-4d21-aa05-31858e8280d2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12246,
+          "name": "Cheeseburger",
+          "description": "Domates,Turşu,Yeşillikler,Sos,Cheddar Peyniri,Patates Kızartması Tomato,Pickle,Greens,Sauce,Cheddar Cheese,French Fries | ~810 Kcal | 🌾(A), 🥚(C), 🥛(G)",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/09ec0ce6-4cae-456f-9774-3160223cce0d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "makarnalar-pastas-4",
+      "title": "Makarnalar- Pastas",
+      "items": [
+        {
+          "id": 12257,
+          "name": "Domates Soslu Penne/Penne Napolitan",
+          "description": "Tatlı Domates Sos,Parmesan Peyniri/ Tomato Sauce,Parmesan Cheese | ~580 Kcal | 🌾(A), 🥛(G",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/32d0c4eb-ac14-4925-a3e6-d2eba20c3514_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12258,
+          "name": "Acılı Domates Soslu Penne/Penne Arabiatta",
+          "description": "Acılı Domates Sos,Parmesan Sos/ Spicy Tomato Sauce,Parmesan Cheese | ~590 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7d01fda0-83e0-4fd0-8db1-aa44a38c326d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12259,
+          "name": "Çedar Peynirli Penne/Penne With Cheddar Cheese",
+          "description": "Kremalı çedar sos,parmesan peyniri/ Cheddar sauce with cream,parmesan cheese | ~720 kcal | 🌾(A), 🥛(G)",
+          "price": "₺580.00",
+          "priceNum": 580,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7ceb009e-80c9-47d1-9508-474a4362103f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12260,
+          "name": "Dört Peynirli Penne/Penne With Four Cheese",
+          "description": "Kremalı Peynir Sos,Parmesan Peyniri/ Cheese Sauce With Cream,Parmesan Cheese | ~720 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺580.00",
+          "priceNum": 580,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0d30fce9-1e82-4f8f-ade9-be9d3cb6fbe5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12261,
+          "name": "Köri Soslu Tavuklu Penne/Penne With Curry Sauce Chicken",
+          "description": "Kremalı Köri Sos,Tavuk Parçaları,Mantar,Parmesan Peyniri/ Curry Sauce With Cream,Chicken Slices,Mushroom | ~750 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/49da1cb2-6523-4b10-9539-21470a7eab74_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12256,
+          "name": "Domates Soslu Spagetti/Spaghetti Napolitan",
+          "description": "Tatlı Domates Sos,Parmesan Peyniri/ Tomato Sauce,Parmesan Cheese | ~570 Kcal | 🌾(A), 🥛(G",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/51da6c00-6c66-4719-a545-d8855bfe05f5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12255,
+          "name": "Acılı Domates Soslu Spagetti/Spaghetti Arabiatta",
+          "description": "Acılı Domates Sos,Parmesan Peyniri/ Spicy Tomato Sauce,Parmesan Cheese | ~580 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/04ea37b0-62cd-4a2d-9d50-61e11cf84e19_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12254,
+          "name": "Sebzeli Spagetti/Spaghetti Verdure",
+          "description": "SOSSUZ! Karışık Sebzeler(Küçük Dilimler Halinde Havuç,Renkli Biberler,Karnıbahar,Brokoli)Parmesan Peyniri/ NO SAUCE! Mix Vegetables(Carrots, Bell Peppers, Cauliflower, Broccoli Cut Into Small Slices),Parmesan Cheese | ~560 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/388e0558-6ba4-45d3-bdbc-134a56f2293c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12253,
+          "name": "Fesleğenli Spagetti/Spaghetti Basil",
+          "description": "Mantarlı Kremalı Sos,Parmesan Peyniri/ Mushroom Sauce With Cream,Parmesan Cheese 540 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/684ac3eb-0fb1-43da-adf7-56d5697ae2b8_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12252,
+          "name": "Tavuklu Spagetti/Spaghetti Chicken",
+          "description": "Mantarlı Kremalı Sos,Tavuk Parçaları,Parmesan Peyniri/ Mushroom Sauce With Cream,Chicken Slices,Parmesan Cheese | ~710 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/eea61078-5595-40eb-bc62-1842773ed023_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12251,
+          "name": "Kıymalı Spagetti/Spaghetti Bolognese",
+          "description": "Kıymalı Domates Sos,Parmesan Peyniri/ Tomato Sauce With Minced Beef,Parmesan Cheese | ~650 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺590.00",
+          "priceNum": 590,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8fda31b2-4985-4e6a-8961-a19c936d97ef_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12250,
+          "name": "Köfteli Spagetti/Spaghetti With Meatball",
+          "description": "Köfteli Domates Sos,Parmesan Peyniri/ Tomato Sauce With Meatball,Parmesan Cheese | ~650 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺590.00",
+          "priceNum": 590,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e4a5a230-4674-4ab4-be16-6f7bcf4460a0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12249,
+          "name": "Tavuklu Fettucini/Fettucini Alfredo",
+          "description": "Mantarlı Kremalı Sos,Tavuk Parçaları,Parmesan Peyniri/ Mushroom Sauce With Cram,Chicken Slices,Parmesan Cheese | ~740 Kcal | 🌾(A), 🥛(G)",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c06c25d0-0f12-4d5f-96e2-22d930c09c44_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "d-r-mler-wraps-5",
+      "title": "Dürümler-Wraps",
+      "items": [
+        {
+          "id": 12247,
+          "name": "Etli Dürüm/Beef Wrap",
+          "description": "Bonfile Parçaları,Kaşar Peyniri,Kremalı Soya Sos,Renkli Biberler,Mantar,Patates Tava/ Beef Tenderloin Slices,Yellow Cheese,Soy Sauce With Heavy Cream,Peppers,Mushroom,Chips | ~810 Kcal | 🌾(A), 🥛(G), 🫛(F)",
+          "price": "₺790.00",
+          "priceNum": 790,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/da4e9b6f-7382-4cc6-a5a2-b51e7ccd5411_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12248,
+          "name": "Tavuklu Dürüm/Chicken Wrap",
+          "description": "Tavuk Parçaları,Kaşar Peyniri,Kremalı Soya Sos,Renkli Biberler,Mantar,Patates Tava/ Chicken Slices,Yellow Cheese,Soy Sauce With Heavy Cream,Peppers,Mushroom,Chips | ~760 Kcal | 🌾(A), 🥛(G), 🫛(F)",
+          "price": "₺580.00",
+          "priceNum": 580,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2c447630-30ff-4877-b23a-e703b8b5c5ae_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "k-rm-z-etler-red-meats-6",
+      "title": "Kırmızı Etler-Red Meats",
+      "items": [
+        {
+          "id": 12262,
+          "name": "Izgara Köfte/Grilled Meatball",
+          "description": "Pilav,Patates/ Rice,Chips 620 Kcal | 🌾(A), 🥚(C)",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0c98d71a-5761-4508-9b44-6347c17b69d1_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12263,
+          "name": "Izgara Bonfile/Grilled Tenderloin",
+          "description": "Püre,Sebze/ Puree,Boiled Vegetables 640 Kcal | 🥛",
+          "price": "₺1,090.00",
+          "priceNum": 1090,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a623e398-1347-4796-9fcb-f0aac36d2902_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12264,
+          "name": "Mantar Soslu Bonfile/Grilled Tenderloin With Mushroom Sauce",
+          "description": "Püre,Sebze,Mantar Sos/ Puree,Boiled Vegetables,Mushroom Sauce 720 Kcal | 🥛",
+          "price": "₺1,190.00",
+          "priceNum": 1190,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/aab0d5b6-35e7-4604-84b1-384d1ec27ad9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12265,
+          "name": "Cafe De Paris Soslu Bonfile/Grilled Tenderloin With Cafe De Paris Sauce",
+          "description": "Püre,Sebze/ Puree,Boiled Vegetables 720 Kcal | 🥛",
+          "price": "₺1,190.00",
+          "priceNum": 1190,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/39270734-fa7e-4c65-bf3e-b933c6afd897_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "beyaz-etler-white-meats-7",
+      "title": "Beyaz Etler-White Meats",
+      "items": [
+        {
+          "id": 12266,
+          "name": "Tavuk Göğüs Izgara/Grilled Chicken Breast",
+          "description": "Pilav,Patates Tava/ Rice,Chips | 610 Kcal | 🌾",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e7bb36bd-eda2-460c-8bf3-f9fec1036bf8_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12267,
+          "name": "Çedar Soslu Tavuk Göğüs Izgara/Grilled Chicken Breast With Cheddar Sauce",
+          "description": "Çedar soslu patates tava/Chips With Cheddar Sauce | 640 Kcal | 🌾 🥛",
+          "price": "₺640.00",
+          "priceNum": 640,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/506bfa81-d8ee-4a40-8b0f-635351739200_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12271,
+          "name": "Çedar Soslu Tavuk Şinitzel/Chicken Schnitzel With Cheddar Sauce",
+          "description": "Çedar Soslu Parmak Patates,Dereotlu Tereyağı,Limon/ Chips With Cheddar Sauce,Butter Wih Dill,Lemon | 710 Kcal | 🌾, 🥛",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e37ba995-7d61-4766-904a-f1980eb68365_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12268,
+          "name": "Mantar Soslu Tavuk Göğüs Izgara / Grilled Chicken Breast With Mushroom Sauce",
+          "description": "Pilav,Patates Tava/ Rice,Chips | 640 Kcal | 🥛",
+          "price": "₺640.00",
+          "priceNum": 640,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/adefe43d-6042-4958-b9b1-f20768de9cae_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12269,
+          "name": "Cafe De Paris Soslu Tavuk Göğüs Izgara/ Grilled Chicken Breast with Cafe De Paris Sauce",
+          "description": "Pilav,Patates Tava/ Rice,Chips | 640 Kcal | 🥛",
+          "price": "₺640.00",
+          "priceNum": 640,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9c5a52c2-46b8-4f47-bef7-ded8e8dcd933_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12270,
+          "name": "Tavuk Şinitzel/Chicken Schnitzel",
+          "description": "Parmak Patates,Dereotlu Tereyağı,Limon/ Chips,Butter Wih Dill,Lemon | 710 Kcal | 🌾, 🥛",
+          "price": "₺590.00",
+          "priceNum": 590,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e5627319-db41-4dcd-8fab-9e689755c111_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12273,
+          "name": "Soya Soslu Tavuk/Chicken With Soy Sauce",
+          "description": "Pilav,Patates Tava/ Rice,Chips | 630 Kcal | 🌾🥛",
+          "price": "₺590.00",
+          "priceNum": 590,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d3792cb9-b231-4540-8aa1-303434ab1db9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12272,
+          "name": "Köri Soslu Tavuk/ Chicken With Curry Sauce",
+          "description": "Pilav,Parmak Patates/ Rice,Chips | 650 Kcal | 🥛",
+          "price": "₺590.00",
+          "priceNum": 590,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2a63cf07-4f80-482e-98d1-c711066318d2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "deniz-r-nleri-sea-foods-8",
+      "title": "Deniz Ürünleri-Sea Foods",
+      "items": [
+        {
+          "id": 12274,
+          "name": "Somon Fileto Izgara/Grilled Salmon Fillet",
+          "description": "Püre,sebze/ Puree,boiled vegetable 620 Kcal | 🐟, 🥛",
+          "price": "₺900.00",
+          "priceNum": 900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/de4279d1-8792-4adf-803b-32d5f6ab06f4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "ef-in-tabaklar-chef-s-plates-9",
+      "title": "Şef'in Tabakları-Chef's Plates",
+      "items": [
+        {
+          "id": 12280,
+          "name": "Meksika Usulü Piliç/Turkish-Style Chicken With Eggplant",
+          "description": "Patlıcan Beğendi,Tavuk Parçaları,Renkli Biberler,Mantar,Krema,Soya Sos/ Creamy Eggplant,Chicken Slices,Peppes,Mushroom,Cream,Soy Sauce | ~780 Kcal | 🌾(A), 🥛(G), 🫘(S)",
+          "price": "₺640.00",
+          "priceNum": 640,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8e5f4c7a-0bc6-43c9-8a39-bfcc06ca4df0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12281,
+          "name": "Chops Kebap -Turkish-Style Beef With Eggplant",
+          "description": "Patlıcan Beğendi,Bonfile Parçaları,Renkli Biberler,Mantar,Krema,Soya Sos/ Creamy Eggplant,Tenderloin Slices,Peppes,Mushroom,Cream,Soy Sauce | ~820 Kcal | 🌾(A), 🥛(G), 🫘(S)",
+          "price": "₺990.00",
+          "priceNum": 990,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a49eae32-8094-4d20-a80b-774123fefb92_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12282,
+          "name": "Güveçte Tavuk Sote/Sauteed Chicken In Casserole",
+          "description": "Kuşbaşı Doğranmış Tavuk,Mantar,Soğan,Domates,Biber,Kaşar,Özel Sos/ Chicken Slices,Mushroom,Onion,Tomato,Pepper,Yellow Cheese,Special Sauce | 720 Kcal | 🥛",
+          "price": "₺620.00",
+          "priceNum": 620,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7d852b22-08cc-4e74-9792-aa1ed22b7bbb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12283,
+          "name": "Güveçte Et Sote/Sauteed Beef In Casserole",
+          "description": "Kuşbaşı Doğranmış Bonfile,Mantar,Soğan,Domates,Biber,Kaşar,Domates Sos/ Tenderloin Slices,Mushroom,Onion,Tomato,Pepper,Yellow Cheese,Tomato Sauce | ~680 Kcal | 🌾(A)",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4e56b9bd-0226-4a82-a5ff-1dcb59eec2c4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12285,
+          "name": "Güveçte Çoban Kavurma/Braised Beef Stew",
+          "description": "Kuşbaşı Doğranmış Bonfile,Mantar,Soğan,Domates,Biber,Kaşar,Domates Sos/ Tenderloin Slices,Mushroom,Onion,Tomato,Pepper,Yellow Cheese,Tomato Sauce | ~680 Kcal | 🌾(A)",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/43ff6751-db76-4dea-8afd-80ecdf8adb40_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "erezler-nuts-10",
+      "title": "Çerezler/Nuts",
+      "items": [
+        {
+          "id": 12286,
+          "name": "Yeşil Zeytin/Green Olive",
+          "description": "100 gr",
+          "price": "₺150.00",
+          "priceNum": 150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/aeb647b3-a4c6-4c6b-948b-1cbf849f913e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12287,
+          "name": "Tuzlu Fıstık/Salted Peanuts",
+          "description": "100 Gr 180 Kcal | 🥜",
+          "price": "₺160.00",
+          "priceNum": 160,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5b94a7e4-1b6a-4da2-8b4b-660060e88ce2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12288,
+          "name": "Karışık Çerez/Mix Nuts",
+          "description": "Badem,fındık,tuzlu fıstık,kaju/ Almond,nut,salted peanut,caju 100 Gr-220 kcal 🥜, 🌰",
+          "price": "₺220.00",
+          "priceNum": 220,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/021dcdc7-824b-4d75-83f9-68969b448571_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "tatl-lar-desserts-11",
+      "title": "Tatlılar- Desserts",
+      "items": [
+        {
+          "id": 12275,
+          "name": "Çikolatalı Cheesecake/Chocolate Cheesecake",
+          "description": "Klasik Usül,Çikolatalı Sos/ Classic Style,Chocolate Sauce 420 Kcal | 🥛, 🌾",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/181535a0-cff9-4bda-a30f-5a92462a3cbb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12276,
+          "name": "Frambuazlı Cheesecake/ Raspberry Cheesecake",
+          "description": "Klasik Usül,Frambuaz Sos/ Classic Style,Raspberry Sauce 420 Kcal | 🥛, 🌾",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ef3aba03-596f-4ea7-a197-2632a935349c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12277,
+          "name": "Çikolatalı Islak Kek/Handmade Brownie",
+          "description": "Çikolatalı Sos,Dondurma/ Chocolate Sauce,Ice Cream 450 Kcal | 🥛, 🌾",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2d0e4a5d-dd18-4f23-95ba-3ad0ec02e91d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12278,
+          "name": "Meyve Tabağı/Fruit Plate",
+          "description": "Mevsim Meyveleri Günlük Olarak Değişmektedir./ Seasonal Fruits Change Daily 180 Kcal",
+          "price": "₺420.00",
+          "priceNum": 420,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8f1935fa-005a-4cff-9992-ad1fe8a10bf3_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12279,
+          "name": "Dondurma/Ice Cream",
+          "description": "Vanilya, Çilek, Çikolata,Toplam 4 Top Servis Edilir / Vanilla, Strawberry, Chocolate,Served 4 Scoop 360 Kcal | 🥛",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/efd524ea-5641-4127-b5a0-9f521096aca5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "s-cak-i-ecekler-hot-beverages-12",
+      "title": "Sıcak İçecekler - Hot Beverages",
+      "items": [
+        {
+          "id": 12289,
+          "name": "Bardak Çay/Glass Of Turkish Tea",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 4 Kcal",
+          "price": "₺60.00",
+          "priceNum": 60,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4beb1bf7-3abe-4c8c-aaa0-daa3faf38afc_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12290,
+          "name": "Fincan Çay/Cup Of Turkish Tea",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 8 Kcal",
+          "price": "₺75.00",
+          "priceNum": 75,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/3fef0700-c3ef-44d5-9e6b-7390dcea93f8_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12291,
+          "name": "Organik Bitki Çayları/Herbal Tea",
+          "description": "Bal,Limon,Kurabiye Ile Servis Edilir./ Served With Honey,Lemon,Cookie Yeşil Çay,Papatya,Adaçayı,Kış Çayı,Ihlamur/ Green Tea,Chamomile,Sage,Winter Tea,Linden 65 Kcal",
+          "price": "₺180.00",
+          "priceNum": 180,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2028a908-3285-4746-8adb-c8666978beb5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12292,
+          "name": "Türk Kahvesi/Turkish Coffee",
+          "description": "Lokum Ile Servis Edilir/ Served With Delight 95 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c08d0bdb-95d1-4bf1-88a8-6376d4a13cdb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12293,
+          "name": "Espresso",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie | 120 Kcal | 🌾, 🥛",
+          "price": "₺130.00",
+          "priceNum": 130,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7ffe3ea9-9013-4da1-8b59-17a0b22eac04_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12294,
+          "name": "Americano",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 130 Kcal | 🌾, 🥛",
+          "price": "₺160.00",
+          "priceNum": 160,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/99333098-abed-489c-8528-5de081904551_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12295,
+          "name": "Cafe Latte",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie Sade,Karamelli,Vanilyalı/Plain,Caramel,Vanilla 220 Kcal | 🥛, 🌾",
+          "price": "₺200.00",
+          "priceNum": 200,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/607b2c3a-c04c-401b-8b35-e616d120cb51_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12296,
+          "name": "Cappuccino",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 210 Kcal | 🥛, 🌾",
+          "price": "₺200.00",
+          "priceNum": 200,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/47ec083a-930c-415f-826c-a4d575ab7798_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12297,
+          "name": "Cafe Mocha",
+          "description": "Kurabiye Ile Servis Edilir/ Served With Cookie 250 Kcal | 🥛, 🌾",
+          "price": "₺200.00",
+          "priceNum": 200,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bd121a3a-ae6c-4126-8ea8-60ac2914e795_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12298,
+          "name": "Sıcak Çikolata/Hot Chocolate",
+          "description": "Kurabiye Ile Servis Edilir/ Served With Cookie 410 Kcal | 🥛, 🌾",
+          "price": "₺200.00",
+          "priceNum": 200,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1eeac7d4-9f9e-472c-8f5b-91b15a0774ba_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "so-uk-i-ecekler-cold-beverages-13",
+      "title": "Soğuk İçecekler-Cold Beverages",
+      "items": [
+        {
+          "id": 12299,
+          "name": "Su/Water",
+          "description": "Damla Su/50 Cl 1 Kcal",
+          "price": "₺60.00",
+          "priceNum": 60,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9fdc1c73-a2a8-4d23-b779-6eb84fbf8ab6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12300,
+          "name": "Soda/Sparkling Water",
+          "description": "Damla Soda/20 Cl 1 Kcal",
+          "price": "₺100.00",
+          "priceNum": 100,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6114a073-e9ff-4f75-a693-c2769302aa77_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12301,
+          "name": "Coca Cola",
+          "description": "300 Ml/126 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/264b27c1-a841-408a-aa73-6a17b14a18e0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12302,
+          "name": "Coca Cola Zero",
+          "description": "300 Ml 1 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9ccb5c3f-c028-444a-a675-f39c21461430_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12303,
+          "name": "Fanta",
+          "description": "300 Ml 126 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/611e091a-9c13-4441-ad5e-2273d5743270_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12304,
+          "name": "Sprite",
+          "description": "300 Ml\r\n176 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/34d940ed-6e54-4358-b6df-2c356809fd7a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12305,
+          "name": "Fuse Tea Limon/Lemon",
+          "description": "250 Ml 70 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d0caa700-5fa1-4d18-b1de-356d11810a41_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12306,
+          "name": "Fuse Tea Şeftali/Peach",
+          "description": "250 Ml 70 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bcce3d9b-199b-4819-8445-9c779400fc2b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12307,
+          "name": "Hazır Meyve Suları/Instant Juices",
+          "description": "Portakal,Elma,Karışık,Şeftali,Vişne/ Orange,Apple,Mix,Peach,Cherry 150 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/38633a64-68ca-42a8-9c2b-32afcc6938f5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12308,
+          "name": "Hazır Limonata/Instant Lemonade",
+          "description": "250 Ml 150 Kcal",
+          "price": "₺120.00",
+          "priceNum": 120,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/03a0cbda-3d0b-4660-bb66-d3e07138ce85_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12310,
+          "name": "Red Bull Energy Drink",
+          "description": "200 Ml 115 Kcal",
+          "price": "₺220.00",
+          "priceNum": 220,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/75c50a0d-0104-421c-956a-20599bd28bd3_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12309,
+          "name": "Red Bull Sugar Free/Şekersiz",
+          "description": "200 Ml 8 Kcal",
+          "price": "₺220.00",
+          "priceNum": 220,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/74a3ac60-1a98-42c0-98bb-54e96b8422f6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "f-biralar-draft-beers-14",
+      "title": "Fıçı Biralar - Draft Beers",
+      "items": [
+        {
+          "id": 12311,
+          "name": "Efes Pilsen 30 Cl Fıçı",
+          "description": "Fıçı/Draft 120 Kcal | 🌾",
+          "price": "₺190.00",
+          "priceNum": 190,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/afaefac7-2c30-4d3e-978a-ea33f97c7f01_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12312,
+          "name": "Efes Pilsen 50 Cl Fıçı",
+          "description": "Fıçı/Draft 200 Kcal | 🌾",
+          "price": "₺190.00",
+          "priceNum": 190,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4f48d641-dbec-4f8c-9e3e-5d203480395c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12318,
+          "name": "Beck's 30 Cl Fıçı",
+          "description": "Fıçı/Draft 120 Kcal | 🌾",
+          "price": "₺210.00",
+          "priceNum": 210,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/be2d47c5-8911-4a13-8496-ab03511b4c95_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12319,
+          "name": "Beck's 50 Cl Fıçı",
+          "description": "Fıçı/Draft 200 Kcal | 🌾",
+          "price": "₺245.00",
+          "priceNum": 245,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8364f58a-a91f-47bd-869e-75d71d276fc9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "i-e-biralar-bottle-beers-15",
+      "title": "Şişe Biralar - Bottle Beers",
+      "items": [
+        {
+          "id": 12320,
+          "name": "Efes Pilsen 33Cl",
+          "description": "Şişe/Bottle 135 Kcal | 🌾",
+          "price": "₺220.00",
+          "priceNum": 220,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f57fb823-76f1-4370-bf37-2744e98c215a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12321,
+          "name": "Efes Pilsen +1 50Cl",
+          "description": "Şişe/Bottle 200 Kcal | 🌾",
+          "price": "₺245.00",
+          "priceNum": 245,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a575557e-3127-4795-8bb1-6e9a11f1370e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12322,
+          "name": "Efes Malt 50Cl",
+          "description": "Şişe/Bottle 190 Kcal | 🌾",
+          "price": "₺200.00",
+          "priceNum": 200,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/49699f20-5c5c-47bd-b14d-9fa7d01383a9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12323,
+          "name": "Efes Pilsen Green 50Cl",
+          "description": "Şişe/Bottle 200 Kcal | 🌾",
+          "price": "₺245.00",
+          "priceNum": 245,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/82b111cd-1728-402b-b4f2-94cc938bbb60_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12324,
+          "name": "Efes Glutensiz 50Cl",
+          "description": "Glutenfree Şişe/Bottle 190 Kcal",
+          "price": "₺260.00",
+          "priceNum": 260,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/28260cc6-d0f4-4d39-8bf9-23b564fd5a2a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12326,
+          "name": "Bomonti Filtresiz 50Cl",
+          "description": "Non Filtered Şişe/Bottle 210 Kcal | 🌾",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1a8cf210-28c8-4aa9-ab77-db250be21d33_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12327,
+          "name": "Becks 33Cl",
+          "description": "Şişe/Bottle 160 Kcal | 🌾",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/86bf3278-d099-48ff-a2f0-4907a1cddf4a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12328,
+          "name": "Beck's 50Cl",
+          "description": "Şişe/Bottle 200 Kcal | 🌾",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/cd4b00b6-0509-4353-aec0-4a29803e49f3_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12329,
+          "name": "Bud 33Cl",
+          "description": "Şişe/Bottle 145 Kcal | 🌾",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b307bd20-5ccf-43ba-98fb-a76c8f96f125_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12330,
+          "name": "Bud 50Cl",
+          "description": "Şişe/Bottle 175 Kcal | 🌾",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d78d56b3-8e0f-4f85-9462-b679ece60864_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12331,
+          "name": "Belfast 50Cl",
+          "description": "Şişe/Bottle 220 Kcal | 🌾",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9a65575f-50cd-45a5-a283-889fd7f7e3a3_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12332,
+          "name": "Miller 33Cl",
+          "description": "Şişe/Bottle 135 Kcal | 🌾",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/644b589f-f96a-41f7-a7a2-2cbccefa0391_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12333,
+          "name": "Corona 33Cl",
+          "description": "Şişe/Bottle 140 Kcal | 🌾, 🌽",
+          "price": "₺310.00",
+          "priceNum": 310,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/16060aba-ea87-434e-bbe7-45050e72e4a6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12334,
+          "name": "Stella 44Cl",
+          "description": "Şişe/Bottle 185 Kcal | 🌾",
+          "price": "₺330.00",
+          "priceNum": 330,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8d5c3602-8c64-434b-9237-cbd4cb96f64c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12335,
+          "name": "Amsterdam 50Cl",
+          "description": "Şişe/Bottle 250 Kcal | 🌾",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6115efc6-ed6c-4886-96ed-799bdc155814_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12336,
+          "name": "Erdinger 33Cl",
+          "description": "Şişe/Bottle 150 Kcal | 🌾",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e0c9e33b-85be-4a6a-bbc3-557ebb3734e7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12337,
+          "name": "Duvel 33Cl",
+          "description": "Şişe/Bottle 210 Kcal | 🌾",
+          "price": "₺450.00",
+          "priceNum": 450,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4422c8d8-a6a5-45dc-920c-0ec3bd1d7553_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "viski-whiskey-16",
+      "title": "Viski - Whiskey",
+      "items": [
+        {
+          "id": 12351,
+          "name": "J&B 5 Cl",
+          "description": "Scotch 120 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/94ae8c74-0365-4ade-9de7-578af25ff81f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12352,
+          "name": "Dimple Golden Selection 5 Cl",
+          "description": "Scotch 125 kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bb5ee653-37ea-4d67-b7dc-dc3550ec7517_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12353,
+          "name": "Johnie Walker Red Label 5 Cl",
+          "description": "Scotch 120 kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/31e7eca1-3282-4b05-b044-ae0645104f53_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12354,
+          "name": "Johnie Walker Black Label 5 Cl",
+          "description": "Scotch 130 kcal",
+          "price": "₺380.00",
+          "priceNum": 380,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a24d9f86-396b-41eb-b1f7-f915bb91dc59_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12355,
+          "name": "Johnie Walker Double Black 5 Cl",
+          "description": "Scotch 130 kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/3939966a-0cd3-4521-b7f4-5a8023a9586b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12356,
+          "name": "Chivas 12 Years",
+          "description": "Scotch 145 kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a5427119-79ca-433c-a43f-e9d42de95a0d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12357,
+          "name": "Jameson",
+          "description": "Irish 120 kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/724d0e94-a99b-4eaf-b13b-ab5ee334748b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12358,
+          "name": "Jack Daniel's 5 Cl",
+          "description": "Tennessee 135 kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b72eaace-211b-4dcc-9067-676aa8d74386_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12359,
+          "name": "Bulleit 5 Cl",
+          "description": "Bourbon 145 kcal",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8818406d-6de4-4950-9ec7-ecd578dc6dc4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12360,
+          "name": "Talisker 5 CL",
+          "description": "Islay/Single Malt 170 kcal",
+          "price": "₺540.00",
+          "priceNum": 540,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/87758bab-4aeb-44d5-89e7-a7def20d7455_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12361,
+          "name": "Lagavulin 5 Cl",
+          "description": "Islay/Single Malt 170 kcal",
+          "price": "₺580.00",
+          "priceNum": 580,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4a75057d-b604-4842-9ce3-827d95aa4007_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "votka-vodka-17",
+      "title": "Votka - Vodka",
+      "items": [
+        {
+          "id": 12362,
+          "name": "Gilbey's 5 Cl",
+          "description": "England 110 kcal",
+          "price": "₺340.00",
+          "priceNum": 340,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/157a89cc-28df-4d20-8fa9-e84b0f0f3a63_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12364,
+          "name": "Absolut 5 Cl",
+          "description": "Sweden 115 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1a833308-0a35-433b-9bde-81d868ab66c6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12365,
+          "name": "Smirnoff 5 Cl",
+          "description": "Poland,Russia 115 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f2c0f4c8-c826-487e-b4e7-4a509007c684_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12366,
+          "name": "Ketel One 5 Cl",
+          "description": "Netherland 120 kcal",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/080ec3c6-3459-4470-8068-0351481ff106_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "k-rm-z-araplar-red-wines-18",
+      "title": "Kırmızı Şaraplar - Red Wines",
+      "items": [
+        {
+          "id": 12391,
+          "name": "Kavaklıdere Angora Kadeh/Glass",
+          "description": "Üzüm:Cabernet Sauvignon,Alicante,Merlot,Öküzgözü Bölge:Ege,Elazığ/ Grape:Cabernet Sauvignon,Alicante,Merlot,Öküzgözü Region:Ege,Elazığ 15 Cl 160 Kcal🍇, 🍷",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/561cf88d-d7b7-4add-aae1-f470a6d4ed39_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12392,
+          "name": "Kavaklıdere Angora Şişe/Bottle",
+          "description": "Üzüm:Cabernet Sauvignon,Alicante,Merlot,Öküzgözü Bölge:Ege,Elazığ/ Grape:Cabernet Sauvignon,Alicante,Merlot,Öküzgözü Region:Ege,Elazığ 75 Cl 700 Kcal🍇, 🍷",
+          "price": "₺1,300.00",
+          "priceNum": 1300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/cb1d1f53-19ee-4409-9d1f-69d5404d1cb6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12393,
+          "name": "Kavaklıdere Yakut Şişe/Bottle",
+          "description": "Üzüm:Cabernet Sauvignon,Öküzgözü,Boğazkere Bölge:Ege,Elazığ/ Grape:Cabernet Sauvignon,Öküzgözü,Boğazkere Region:Ege,Elazığ 75 Cl 700 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/eef3b275-1167-41f6-a527-951885044d75_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12395,
+          "name": "Kavaklıdere Ancyra Merlot Şişe/Bottle",
+          "description": "Üzüm:Merlot Bölge:Denizli/ Grape:Merlot Region:Denizli 75 Cl 700 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bb589544-3b87-4c25-aa52-26a483d9ed17_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12394,
+          "name": "Kavaklıdere Ancyra Cabernet Sauvignon Şişe/Bottle",
+          "description": "Üzüm:Cabernet Sauvignon Bölge:Bozcaada Grape:Cabernet Sauvignon Region:Bozcaada 75 Cl 700 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a39726c6-64a6-499d-b0ca-08aa45254c2b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "beyaz-araplar-white-wines-19",
+      "title": "Beyaz Şaraplar - White Wines",
+      "items": [
+        {
+          "id": 12386,
+          "name": "Kavaklıdere Angora Kadeh/Glass",
+          "description": "Üzüm:Sultaniye Bölge:Kapadokya/ Grape:Sultaniye Region:Kapadokya 15 Cl 140 Kcal🍇, 🍷",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bc47b326-0d67-4e2b-b8b7-fe8dae2fda43_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12387,
+          "name": "Kavaklıdere Angora Beyaz Şişe/Bottle",
+          "description": "Üzüm:Sultaniye Bölge:Kapadokya/ Grape:Sultaniye Region:Kapadokya 75 Cl 600 Kcal🍇, 🍷",
+          "price": "₺1,300.00",
+          "priceNum": 1300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6e74d9a9-d0c6-41eb-90ab-f873e00f179c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12388,
+          "name": "Kavaklıdere Çankaya Şişe/Bottle",
+          "description": "Üzüm:Emir,Narince,Sultaniye Bölge:Kapadokya,Tokat,Denizli/ Grape:Emir,Narince,Sultaniye Region:Kapadokya,Tokat,Denizli 75 Cl 600 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8c35896f-6332-48bf-a85e-7e820654acdb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12389,
+          "name": "Kavaklıdere Ancyra Narince Şişe/Bottle",
+          "description": "Üzüm:Narince Bölge:Tokat/ Grape:Narince Region:Tokat 75 Cl 600 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7aa4b0fa-1c9f-4576-869e-65ca68112423_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12390,
+          "name": "Kavaklıdere Ancyra Sauvignon Blanc Şişe/Bottle",
+          "description": "Üzüm:Sauvignon Blanc Bölge:Denizli/ Grape:Sauvignon Blanc Region:Denizli 75 Cl 600 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/64f66fb6-b54a-4f6b-a8b3-7fb06ef42529_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "roze-araplar-rose-wines-20",
+      "title": "Roze Şaraplar - Rose Wines",
+      "items": [
+        {
+          "id": 12383,
+          "name": "Kavaklıdere Angora Kadeh/Glass",
+          "description": "Üzüm:Çalkarası,Öküzgözü Bölge:Denizli,Elazığ/ Grape:Çalkarası,Öküzgözü Region:Denizli,Elazığ 15 Cl 120 Kcal🍇, 🍷",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6a80ebe2-a911-4a53-b44b-d3536f35feff_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12384,
+          "name": "Kavaklıdere Angora Şişe/Bottle",
+          "description": "Üzüm:Çalkarası,Öküzgözü Bölge:Denizli,Elazığ/ Grape:Çalkarası,Öküzgözü Region:Denizli,Elazığ 75 Cl 600 Kcal🍇, 🍷",
+          "price": "₺1,300.00",
+          "priceNum": 1300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b5e9476c-3416-4f88-b5dd-099fed7875c8_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12385,
+          "name": "Kavaklıdere Ancyra Blush Şişe/Bottle",
+          "description": "Üzüm:Çalkarası Bölge:Denizli/ Grape:Çalkarası Region:Denizli 75 Cl 600 Kcal🍇, 🍷",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7d2bd7ff-2133-4168-86e1-698818df6b9e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "cin-gin-21",
+      "title": "Cin - Gin",
+      "items": [
+        {
+          "id": 12367,
+          "name": "Gilbey's 5 Cl",
+          "description": "London Dry 115 Kcal",
+          "price": "₺340.00",
+          "priceNum": 340,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a992a88f-3b35-404d-ba73-0fa97ca834d0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12368,
+          "name": "Gordon’s 5 Cl",
+          "description": "London Dry 115 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e7184635-bf68-4a09-b289-197ec7112f6d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12369,
+          "name": "Beefeater 5 Cl",
+          "description": "London Dry 115 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2cab776e-c51c-47b7-8201-7f0f3d42f422_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12370,
+          "name": "Tanqueray 5 Cl",
+          "description": "London Dry 115 Kcal",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/102125ff-3741-46b4-ac25-b0a514fcaa76_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "tekila-tequila-22",
+      "title": "Tekila - Tequila",
+      "items": [
+        {
+          "id": 12374,
+          "name": "Olmeca 3 Cl",
+          "description": "Mexico,Silver 95 Kcal",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0fb2c380-b2ad-4202-b845-c990e430e8c5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12375,
+          "name": "Don Julio 3 Cl",
+          "description": "Mexico,Blanco 95 Kcal",
+          "price": "₺460.00",
+          "priceNum": 460,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/937ff75b-e361-4f17-b804-afb19377d03f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "rom-rum-23",
+      "title": "Rom - Rum",
+      "items": [
+        {
+          "id": 12376,
+          "name": "Captain Morgan 5 Cl",
+          "description": "White Rum 140 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d47057ad-22c1-44fb-a269-32f8f43d4545_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12377,
+          "name": "Havana Club 3 5 Cl",
+          "description": "White Rum 140 Kcal",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/12a03636-c032-43bb-942c-2d4d5aeaab43_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12378,
+          "name": "Bacardi 5 Cl",
+          "description": "White Rum 140 Kcal",
+          "price": "₺380.00",
+          "priceNum": 380,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6cb5a8f4-6258-440d-b6f5-a92ec0e03856_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "lik-r-liqueur-24",
+      "title": "Likör - Liqueur",
+      "items": [
+        {
+          "id": 12379,
+          "name": "Bailey's 5 Cl",
+          "description": "Ireland 130 Kcal | 🥛, 🍫",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/59bc6bd8-e61b-4887-b265-61b909cb8ad4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12380,
+          "name": "Jagermeister 5 Cl",
+          "description": "Germany 110 Kcal | 🌿",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/fc0aacf0-81f2-411b-8eb6-e90265ab4e6d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12381,
+          "name": "Malibu 5 Cl",
+          "description": "Barbados 55 Kcal | 🥥",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/deb0c32e-8217-4849-ae13-4d9d0559a566_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "klasik-kokteyller-classic-coktails-25",
+      "title": "Klasik Kokteyller-Classic Coktails",
+      "items": [
+        {
+          "id": 12338,
+          "name": "Margarita",
+          "description": "Tekila,Portakal Likörü,Lime Suyu,Tuz/ Tequila,Triple Sec,Lime Juice,Salt 280 Kcal",
+          "price": "₺450.00",
+          "priceNum": 450,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c262ffa1-c566-4a7b-a815-6564f84feda5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12404,
+          "name": "Mojito",
+          "description": "Rom,Lime,Nane,Şeker Şurubu,Soda/ Rum, Lime,Mint,Simple Syrup, Soda Water 210 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6f0dd5be-2ccd-49c6-befc-bce9f1be012c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12403,
+          "name": "Çilekli Mojito(Strawberry)",
+          "description": "Rom,Lime,Nane,Çilek Şurubu,Soda/ Rum, Lime,Mint,Strawberry Syrup, Soda Water 276 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/004d619e-cae2-47fe-9c31-21c7baee0259_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12402,
+          "name": "Çarkıfelek Mojito(Passion)",
+          "description": "Rom,Lime,Nane,Çarkıfelek Şurubu,Soda/ Rum, Lime,Mint,Passion Syrup, Soda Water 290 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/af12d89a-4c70-466f-84d0-7dabad0bbd77_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12401,
+          "name": "Mavi Mojito(Blue Curacao)",
+          "description": "Rom,Lime,Nane,Curacao Şurubu,Soda/ Rum, Lime,Mint,Curacao Syrup, Soda Water 295 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8be13fc0-dd23-47bd-9bdb-592cfaaeef74_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12339,
+          "name": "Yeşil Elma Mojito(Green Apple)",
+          "description": "Rom,Lime,Nane,Yeşil Elma Şurubu,Soda/ Rum, Lime,Mint,Green Apple Syrup, Soda Water 210 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/905b8255-f505-43f0-902d-ea43b2323dc5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12349,
+          "name": "Jager Mojito",
+          "description": "Jagermeister,Lime,Nane,Soda/ Jagermeister,Lime,Mint,Sparkling Water 310 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ecbf5564-5a07-448b-8540-63156209b81e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12340,
+          "name": "Cosmopolitan",
+          "description": "Votka,Portakal Likörü,Kızılcık Suyu,Lime Suyu/ Vodka,Triple Sec,Cranberry Juice,Lime Juice 220 Kcal",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/090d91ef-335c-4b41-b2bb-2a826268e44b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12341,
+          "name": "Sex On The Beach",
+          "description": "Votka,Tekila,Şeftali Likörü,Kızılcık Suyu,Portakal Suyu,Lime/ Vodka,Tequila,Peach Liqueur,Cranberry Juice,Orange Juice,Lime 270 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/64101d2b-c8db-4b91-bd75-ef66c597cad0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12345,
+          "name": "Apple Martini",
+          "description": "Votka,Vermut,Elma Suyu,Lime Suyu/ Vodka,Dry Vermouth,Apple Juice,Lime Juice 330 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0897b360-77f7-4496-9048-c37dd61c4988_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12398,
+          "name": "Passion Martini",
+          "description": "Vanilyalı Votka,Çarkıfelek Meyvesi Likörü,Limon Suyu,Köpüklü Beyaz Şarap/ Vanilla Vodka,Passion Fruit Liqueur,Lemon Juice,Prosecco 270 kcal |",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f7cae6c9-615e-4d4f-8021-cf718f476e35_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12343,
+          "name": "Espresso Martini",
+          "description": "Votka,Kahve Likörü,Espresso,Şeker Şurubu/ Vodka,Coffee Liqueur,Espresso,Simple Syrup 150 Kcal 🥛",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/670b3e2a-8ebe-4c39-8769-7202a71cc82d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12344,
+          "name": "Long Island Ice Tea",
+          "description": "Votka,Cin,Rom,Portakal Likörü,Tekila,Tatlı-Ekşi Sos,Kola Şekersiz/ Vodka,Gin,Rum,Triple Sec,Tequila,Sweet-Sour Mix,Coke Zero 350 Kcal",
+          "price": "₺580.00",
+          "priceNum": 580,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/15437100-fba9-4a28-8217-733ba7dcd0a9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12346,
+          "name": "Lynchburg Lemonade",
+          "description": "Viski, portakal likörü,sprite, tatlı-ekşi sos/ Whiskey,cointreau, sprite, sweet-sour mix 560 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f221553a-6d8e-4778-82b1-480248121e25_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12347,
+          "name": "Stay Classic",
+          "description": "Votka,nane,lime suyu,enerji içeceği/ Vodka,mint,lime juice,energy drink 540 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2c2b7c3f-a037-47b1-b4a9-876a51f78ee1_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12348,
+          "name": "Gin Lime",
+          "description": "Cin,nane,lime suyu,enerji içeceği/ Gin,mint,lime juice,energy drink 540 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c611b49d-396a-4b43-bbff-c0fd761f8567_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12350,
+          "name": "Whiskey Sour",
+          "description": "Viski,Tatlı Ekşi Sos/ Whiskey,Sweet Sour Mix 240 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f600c120-6abb-4dd9-9db2-a42a36ba931b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12342,
+          "name": "White Russian",
+          "description": "Votka,Kahve Likörü,Süt Kreması/ Vodka,Coffee Liqueur,Milk Cream 300 Kcal | 🥛",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0ded57cd-c730-4020-8ba8-bb133db27855_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12400,
+          "name": "Aperol Spritz",
+          "description": "Aperol,Köpüklü Beyaz Şarap,Soda/ Aperol,Prosecco,Sparkling Water 190 kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0234261a-758c-40dd-a0ec-b3b81485fd95_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12405,
+          "name": "Old Fashioned",
+          "description": "Burbon viski,şeker şurubu,angostura bitter/\r\nBourbon Whiskey,simple syrup,angostura bitter\r\n226 kcal",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f73bb7bf-166a-4ca6-aa5a-e5cce85371bb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12399,
+          "name": "Negroni",
+          "description": "Cin,Tatlı Vermut,Campari/ Gin,Sweet Vermouth,Campari 200 kcal-🍇, 🍷",
+          "price": "₺490.00",
+          "priceNum": 490,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1b71370c-dff4-42bd-acaf-372c1a33bcac_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12411,
+          "name": "Daiquiri",
+          "description": "Rom,lime suyu,şeker şurubu/\r\nRum,lime juice,simple syrup\r\n365 Kcal",
+          "price": "₺450.00",
+          "priceNum": 450,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d5551c7d-b13b-416a-abae-e2901bb60173_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12409,
+          "name": "Pina Colada",
+          "description": "Rom,hindistan cevizi sütü,ananas suyu/\r\nRum,coconut milk,pineapple juice\r\n496 Kcal 🥛",
+          "price": "₺450.00",
+          "priceNum": 450,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5544af21-cd11-4801-baeb-947105c00721_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12410,
+          "name": "Tequila Sunrise",
+          "description": "Tekila,portakal suyu,el yapımı nar sosu/\r\nTequila,orange juice,handmade pomegranete sauce\r\n426 Kcal",
+          "price": "₺450.00",
+          "priceNum": 450,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ea9845ad-63be-48ff-8a4f-448299116aea_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12406,
+          "name": "Vodka Redbull",
+          "description": "Votka,nane,lime suyu,enerji içeceği/ Vodka,mint,lime juice,energy drink 540 Kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f101e850-5555-43d3-9245-85852e5ce609_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12407,
+          "name": "Tequila Redbull",
+          "description": "Tekila,nane,lime suyu,enerji içeceği/ Tequila,mint,lime juice,energy drink 540 Kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/310ce0ae-56c5-4605-afb0-10df72afee8b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12408,
+          "name": "Campari Redbull",
+          "description": "Campari,nane,lime suyu,enerji içeceği/ Campari,mint,lime juice,energy drink 540 Kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/3ce0db2c-3fff-4da5-aeb2-877550f3d272_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "i-mza-kokteyller-signature-coctails-26",
+      "title": "İmza Kokteyller-Signature Coctails",
+      "items": [
+        {
+          "id": 12417,
+          "name": "Tropical Sunset",
+          "description": "Rom,ananas suyu,mango suyu,lime suyu,nar şurubu/\r\nRum,pineapple juice,mango juice,lime juice,pomegranate syrup",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ccc9e468-a347-477a-abbc-d1022647be05_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12416,
+          "name": "Berry Breeze",
+          "description": "Vodka,kırmızı orman meyveleri sos,lime suyu,şeker şurubu/\r\nVodka,berry sauce,lime juice,simple syrup",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d8d49f2e-fa46-4290-aac2-7f71f9256898_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12415,
+          "name": "Golden Night",
+          "description": "Viski,bal şurubu,limon suyu,elma suyu/\r\nWhiskey,honey syrup,lemon juice,apple juice\r\n620 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ce84a809-ca38-4ed9-8335-0a2230dd3dbc_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12414,
+          "name": "Island Dream",
+          "description": "Rom,hindistan cevizi,ananas,turunç şurubu/\r\nRum,coconut sauce,pineapple,blue curacao syrup\r\n720 Kcal",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e009b9d3-eb7c-4d83-99a7-91dba1a0b21f_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12418,
+          "name": "Chops Special",
+          "description": "Yeşil meyve aromalı özel sos,cin,lime suyu,şeker şurubu/\r\nSpecial green fruits sauce,gin,lime juice,simple syrup",
+          "price": "₺550.00",
+          "priceNum": 550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a3eb77b0-0c7d-4979-ac14-1922ab3c8dfb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12492,
+          "name": "Aronya Dream",
+          "description": "Aronya püresi,tatlı ekşi sos,cin/\r\nAronya sauce,sweet&sour sauce,gin\r\n320 kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2d6e2b6b-a565-43a7-9826-8c31066f2ae0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12412,
+          "name": "Kuzu Kulağı/Sorrel Sour",
+          "description": "Cin,el yapımı kuzu kulağı sosu,lime suyu,soda/\r\nGin,handmade sorrel sauce,lime juice,sparkling water\r\n435 Kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4ebee5d0-54a0-4fcb-ab26-b2667dfd0c25_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12413,
+          "name": "Cin Turşu/Gin And Pickle",
+          "description": "Cin,turşu suyu,lime suyu,soda/\r\nGin,pickle juice,lime juice,sparkling water\r\n276 Kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/04b0b1d7-7d8d-4d44-a378-77f5bc27d13c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "shaker-kokteyller-shaker-cocktails-27",
+      "title": "Shaker Kokteyller-Shaker Cocktails",
+      "items": [
+        {
+          "id": 12449,
+          "name": "Irish Cream",
+          "description": "İrlanda viskisi,çikolata sosu,taze krema/\r\nIrish Whiskey,chocolate sauce,cream\r\n720 Kcal | 🥛",
+          "price": "₺800.00",
+          "priceNum": 800,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/07df98d9-983c-40d8-a677-cb2391c0adef_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12452,
+          "name": "Çilekli Cosmo",
+          "description": "Vodka,Portakal Likörü,Vişne Suyu,Limon Suyu/\r\nVodka,Orange Juice,Cherry Juice,Lemon Juice",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/dd3298ac-4bec-4db4-8abc-edddf6b93b5d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12450,
+          "name": "Pembe Cin",
+          "description": "Pembe cin,portakal suyu,çilek şurubu,limon suyu/\r\nPink gin,orange juice,strawberry sauce,lemon juice\r\n710 Kcal | 🥛",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f888700d-ca6e-4f1c-8cf7-31b1f4efdad3_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12451,
+          "name": "Ekşi Elma",
+          "description": "Cin,Ekşi Elma Suyu,Şeftali,Muz/\r\nGin,Green Apple,Peach,Banana\r\n320 Kcal | 🥛",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c6386f65-1234-45e8-8d20-620e345d32ce_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "universal-evrensel-28",
+      "title": "Universal/ Evrensel",
+      "items": [
+        {
+          "id": 10136,
+          "name": "Apple Martini",
+          "description": "",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10137,
+          "name": "Long Island Ice Tea",
+          "description": "Vodka, Gin, Rum, Tequila, Triple Sec, Sweet and Sour Mix, coke",
+          "price": "₺460.00",
+          "priceNum": 460,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8e6e779b-ea7b-4e3e-94ac-a8b3e2c630ba_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10138,
+          "name": "Pına Colada",
+          "description": "Coconut Liqueur, Rum, Pineapple Juice, Milk Cream",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6bc99dff-8ce2-4e40-b479-ce79f5f67b99_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10139,
+          "name": "Mojito",
+          "description": "Rum,Lime,Mint,Simple Syrup,Soda Water",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/95c2b331-e46a-45b8-9b93-017f3ad8cd92_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10140,
+          "name": "Margarita",
+          "description": "Tequila, Triple Sec, Agave, Lime",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/737c49c8-4830-4918-8dc9-0ab42447e23e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10141,
+          "name": "Cosmopolitan",
+          "description": "Vodka, Triple Sec, Cranberry, Lime",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f6d2d917-6e92-42cc-ae57-ad47ae18007c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10142,
+          "name": "Sex On The Beach",
+          "description": "Vodka, Tequila, Peach Liqueur, Cranberry Juice, Orange Juice, Lime",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a5a544c3-0653-4a1a-9b6c-6f78855b26fe_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10143,
+          "name": "Stay Classic",
+          "description": "Vodka, Energy Drink, Lime Juice",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e1be3e79-8a5a-4df5-b836-1a3b15014d0d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10144,
+          "name": "Gin Lime",
+          "description": "Gin, Energy Drink, Mint, Lime Juice",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d368870b-f2f3-44d1-879c-a93fea549e0a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10145,
+          "name": "White Russian",
+          "description": "Vodka, Coffee Liqueur, Milk Cream",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6ed80c41-d2a5-4c51-9327-6c6597ca2a76_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10146,
+          "name": "Lynchburg Lemonade",
+          "description": "Whiskey, Triple Sec, Sweet and Sour Mix, top up sprite",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1e040d17-e368-4bd0-b549-c71bae9d2654_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10147,
+          "name": "Jager Mojito",
+          "description": "Jager, Lime , Mint, Soda Water",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/46279b75-116a-4d62-ad08-488ede168011_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10148,
+          "name": "Aperol Spritz",
+          "description": "Aperol-Prosecco- Soda Water",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e255728b-b10a-49a3-bb1e-cf2dd94a00b7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10149,
+          "name": "Bloody Mary",
+          "description": "Vodka- Tomato Juice- Tabasco- Lime- Salt-Pepper",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4f483b73-9477-4d37-8880-f6a9496d0d40_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10150,
+          "name": "Espresso Martini",
+          "description": "Vodka, Coffee Liqueur, Espresso shot, Milk cream",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5b4e5fc1-8718-469d-88cb-073402836eba_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10151,
+          "name": "Whiskey Sour",
+          "description": "Whiskey, Triple , Sweet and Sour Mix",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0c331d7f-4244-45a0-bb5c-1a6299a302bb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "rak-raki-29",
+      "title": "Rakı-Raki",
+      "items": [
+        {
+          "id": 12371,
+          "name": "Yeni Rakı 8 Cl",
+          "description": "Turkish 🍇 -230 Kcal",
+          "price": "₺390.00",
+          "priceNum": 390,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2783d6b0-9240-491d-bb9e-5df5275dc1a7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12373,
+          "name": "Tekirdağ Rakısı Altın Seri 8 Cl",
+          "description": "Turkish 🍇 -230 Kcal",
+          "price": "₺420.00",
+          "priceNum": 420,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/51b3f571-3424-4c36-a7b5-f8f79f8a11a5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "bottle-whiskeys-i-e-viskiler-30",
+      "title": "Bottle Whiskeys/ Şişe Viskiler",
+      "items": [
+        {
+          "id": 10167,
+          "name": "Kanyak Cemiyet",
+          "description": "70 Cl",
+          "price": "₺3,100.00",
+          "priceNum": 3100,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/98b06876-e206-4923-ab3a-fe4156ab4e37_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10168,
+          "name": "J&b",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1ce60498-dbd4-45e9-9186-5bfc882c2e4a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2185,
+              "item_id": 10168,
+              "price": 1750,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:26:51.000000Z",
+              "updated_at": "2024-10-15T20:26:51.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,750.00"
+            },
+            {
+              "id": 2186,
+              "item_id": 10168,
+              "price": 3400,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:26:59.000000Z",
+              "updated_at": "2024-10-15T20:26:59.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,400.00"
+            }
+          ]
+        },
+        {
+          "id": 10169,
+          "name": "Jw Red Label",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/49dd044d-6131-4daa-90fe-ba78671f00f7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2187,
+              "item_id": 10169,
+              "price": 1800,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:27:49.000000Z",
+              "updated_at": "2024-10-15T20:27:49.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,800.00"
+            },
+            {
+              "id": 2188,
+              "item_id": 10169,
+              "price": 2475,
+              "name": "50 Cl",
+              "created_at": "2024-10-15T20:28:02.000000Z",
+              "updated_at": "2024-10-15T20:28:02.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,475.00"
+            },
+            {
+              "id": 2189,
+              "item_id": 10169,
+              "price": 3200,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:28:11.000000Z",
+              "updated_at": "2024-10-15T20:28:11.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,200.00"
+            },
+            {
+              "id": 2190,
+              "item_id": 10169,
+              "price": 4100,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:28:19.000000Z",
+              "updated_at": "2024-10-15T20:28:19.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,100.00"
+            }
+          ]
+        },
+        {
+          "id": 10170,
+          "name": "Ballantines",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6d0cc634-7a32-4065-9266-28ab7e0477f9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2191,
+              "item_id": 10170,
+              "price": 1800,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:29:03.000000Z",
+              "updated_at": "2024-10-15T20:29:03.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,800.00"
+            },
+            {
+              "id": 2192,
+              "item_id": 10170,
+              "price": 2650,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:29:09.000000Z",
+              "updated_at": "2024-10-15T20:29:09.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,650.00"
+            },
+            {
+              "id": 2193,
+              "item_id": 10170,
+              "price": 4300,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:29:15.000000Z",
+              "updated_at": "2024-10-15T20:29:15.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,300.00"
+            }
+          ]
+        },
+        {
+          "id": 10171,
+          "name": "Dimple Golden",
+          "description": "70 Cl",
+          "price": "₺3,200.00",
+          "priceNum": 3200,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/79c8fe40-5320-4a87-9b41-a547c1cf02fb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10172,
+          "name": "Jameson",
+          "description": "70 Cl",
+          "price": "₺3,250.00",
+          "priceNum": 3250,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/45ff2c9a-8275-4b69-8023-3d5c616f9e93_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10173,
+          "name": "Jameson Ipa",
+          "description": "70 Cl",
+          "price": "₺3,250.00",
+          "priceNum": 3250,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/057395e3-0be9-4f48-8d43-3ffb7e6330cf_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10174,
+          "name": "Chivas 12",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bd0c0d50-1cc5-4dbb-9b2f-a031347f67b3_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2194,
+              "item_id": 10174,
+              "price": 2050,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:31:30.000000Z",
+              "updated_at": "2024-10-15T20:31:30.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,050.00"
+            },
+            {
+              "id": 2195,
+              "item_id": 10174,
+              "price": 3550,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:31:36.000000Z",
+              "updated_at": "2024-10-15T20:31:36.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,550.00"
+            },
+            {
+              "id": 2196,
+              "item_id": 10174,
+              "price": 4800,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:31:42.000000Z",
+              "updated_at": "2024-10-15T20:31:42.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,800.00"
+            }
+          ]
+        },
+        {
+          "id": 10175,
+          "name": "Jack Daniel’s",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/99326232-907c-44e3-964f-11043f7db6be_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2197,
+              "item_id": 10175,
+              "price": 2050,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:34:30.000000Z",
+              "updated_at": "2024-10-15T20:34:30.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,050.00"
+            },
+            {
+              "id": 2198,
+              "item_id": 10175,
+              "price": 3550,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:34:39.000000Z",
+              "updated_at": "2024-10-15T20:34:39.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,550.00"
+            },
+            {
+              "id": 2199,
+              "item_id": 10175,
+              "price": 4800,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:34:45.000000Z",
+              "updated_at": "2024-10-15T20:34:45.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,800.00"
+            }
+          ]
+        },
+        {
+          "id": 10176,
+          "name": "Jw Black Label",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e1c25be3-69f7-4598-a9be-d922bf1c5dd1_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2200,
+              "item_id": 10176,
+              "price": 1950,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:35:08.000000Z",
+              "updated_at": "2024-10-15T20:35:08.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,950.00"
+            },
+            {
+              "id": 2201,
+              "item_id": 10176,
+              "price": 2525,
+              "name": "50 Cl",
+              "created_at": "2024-10-15T20:35:14.000000Z",
+              "updated_at": "2024-10-15T20:35:24.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,525.00"
+            },
+            {
+              "id": 2202,
+              "item_id": 10176,
+              "price": 3250,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:35:18.000000Z",
+              "updated_at": "2024-10-15T20:35:18.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,250.00"
+            },
+            {
+              "id": 2203,
+              "item_id": 10176,
+              "price": 4400,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:35:30.000000Z",
+              "updated_at": "2024-10-15T20:35:30.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,400.00"
+            }
+          ]
+        },
+        {
+          "id": 10177,
+          "name": "Ballantines Bourbon 7",
+          "description": "70 Cl",
+          "price": "₺3,550.00",
+          "priceNum": 3550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/fdb1646b-b2be-4b44-b68f-33ea47067989_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10178,
+          "name": "Jw Double Black",
+          "description": "70 Cl",
+          "price": "₺3,350.00",
+          "priceNum": 3350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1c223c1d-75d3-44d0-a951-4614170ba19d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10179,
+          "name": "Talisker 10",
+          "description": "70 Cl",
+          "price": "₺4,900.00",
+          "priceNum": 4900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5be2168c-ce0a-45bf-b754-b68203ea92f7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10180,
+          "name": "Lagavulin 8",
+          "description": "70 Cl",
+          "price": "₺5,900.00",
+          "priceNum": 5900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/771dd10b-72ac-4a6b-a16d-9b10f126ba92_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "milkshake-frozen-31",
+      "title": "Milkshake&Frozen",
+      "items": [
+        {
+          "id": 12441,
+          "name": "Çilekli Milkshake/Milkshake Strawberry",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c755a0f3-2746-4979-aeb2-8f68a8d6af5a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2941,
+              "item_id": 12441,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:47:30.000000Z",
+              "updated_at": "2026-08-20T15:47:30.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12435,
+          "name": "Çilekli Frozen/Frozen Strawberry",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 220 Kcal |",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ea355e5f-941f-4d22-b11f-f74997f9b601_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2935,
+              "item_id": 12435,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:42.000000Z",
+              "updated_at": "2026-08-20T15:42:42.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12442,
+          "name": "Muzlu Milkshake/Milkshake Banana",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a954a679-56b6-484f-ad59-e2d2765d74af_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2942,
+              "item_id": 12442,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:48:05.000000Z",
+              "updated_at": "2026-08-20T15:48:05.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12434,
+          "name": "Muzlu Frozen/Frozen Banana",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal |",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/3b9a5fdd-e251-4121-ad52-18840e2c6783_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2934,
+              "item_id": 12434,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:39.000000Z",
+              "updated_at": "2026-08-20T15:42:39.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12443,
+          "name": "Kavunlu Milkshake/Milkshake Melon",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/217af1d8-19e3-4ffb-aef1-be496f459474_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2943,
+              "item_id": 12443,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:48:39.000000Z",
+              "updated_at": "2026-08-20T15:48:39.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12433,
+          "name": "Kavunlu Frozen/Frozen Melon",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal |",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e25d925e-bd7d-4b66-80ca-a95c7e8209e4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2933,
+              "item_id": 12433,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:36.000000Z",
+              "updated_at": "2026-08-20T15:42:36.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12431,
+          "name": "Elmalı Milkshake/Milkshake Apple",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ab27ba64-6812-4d19-932b-501f3ea0d709_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2931,
+              "item_id": 12431,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:30.000000Z",
+              "updated_at": "2026-08-20T15:42:30.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12445,
+          "name": "Elmalı Frozen/Frozen Apple",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b09e86f9-d724-4477-9b70-6409a316707b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2945,
+              "item_id": 12445,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:50:11.000000Z",
+              "updated_at": "2026-08-20T15:50:11.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12444,
+          "name": "Çikolatalı Milkshake/Milkshake Chocolate",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/20f55121-9757-48fb-935d-bacd185e6384_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2944,
+              "item_id": 12444,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:49:38.000000Z",
+              "updated_at": "2026-08-20T15:49:38.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12432,
+          "name": "Çikolatalı Frozen/Frozen Chocolate",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/40952f71-d86f-49cf-91ad-845465bb0fa2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2932,
+              "item_id": 12432,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:33.000000Z",
+              "updated_at": "2026-08-20T15:42:33.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12430,
+          "name": "Ananaslı Milkshake/Milkshake Pineapple",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ac42f7f9-e062-4822-9e41-5dc9027c9a01_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2930,
+              "item_id": 12430,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:27.000000Z",
+              "updated_at": "2026-08-20T15:42:27.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12446,
+          "name": "Ananaslı Frozen/Frozen Pineapple",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f53bfc7c-568c-49d0-b7bf-cc102f0c0c87_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2946,
+              "item_id": 12446,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:50:45.000000Z",
+              "updated_at": "2026-08-20T15:50:45.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12429,
+          "name": "Şeftalili Milkshake/Milkshake Peach",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/69651d9a-2b85-4191-896d-bd2675bc701a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2929,
+              "item_id": 12429,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:42:24.000000Z",
+              "updated_at": "2026-08-20T15:42:24.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12447,
+          "name": "Şeftalili Frozen/Frozen Peach",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/047b548b-093d-4309-bbfb-5ca4177baf11_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2947,
+              "item_id": 12447,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:51:18.000000Z",
+              "updated_at": "2026-08-20T15:51:18.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12448,
+          "name": "Frambuazlı Milkshake/Milkshake Raspberry",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d9e0eccb-c807-45c3-a2ca-973159cfaa3d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2948,
+              "item_id": 12448,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:51:43.000000Z",
+              "updated_at": "2026-08-20T15:51:43.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        },
+        {
+          "id": 12440,
+          "name": "Frambuazlı Frozen/Frozen Raspberry",
+          "description": "Kurabiye Ile Servis Edilir./ Served With Cookie 320 Kcal | 🥛",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6e005071-84a2-4ef5-91db-9fc7054a7794_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2940,
+              "item_id": 12440,
+              "price": 60,
+              "name": "Ekstra Alkol",
+              "created_at": "2026-08-20T15:46:33.000000Z",
+              "updated_at": "2026-08-20T15:46:33.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺60.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glass-of-whiskey-kadeh-viskiler-32",
+      "title": "Glass Of Whiskey/ Kadeh Viskiler",
+      "items": [
+        {
+          "id": 10152,
+          "name": "Cemiyet Kanyak",
+          "description": "5 Cl",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e62a6650-699c-4337-b96c-8d3799b40f62_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10153,
+          "name": "J&b",
+          "description": "5 Cl",
+          "price": "₺275.00",
+          "priceNum": 275,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5f7975c3-7c8e-481c-94d7-4f27e53041da_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10154,
+          "name": "Jw Red Label",
+          "description": "5 cm",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/43afa74f-c15f-4cda-98a5-2f73c88f464e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10155,
+          "name": "Ballantines",
+          "description": "5 Cl",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/338e11b1-1651-4a4d-bb9b-0139b79253c5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10156,
+          "name": "Dimple Golden",
+          "description": "5 cl",
+          "price": "₺280.00",
+          "priceNum": 280,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b60ba5ab-f551-44a7-b18d-9df951cc49aa_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10157,
+          "name": "Jameson",
+          "description": "5 Cl",
+          "price": "₺280.00",
+          "priceNum": 280,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8e7ccf93-d143-4373-a220-6e2895779186_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10158,
+          "name": "Jameson Ipa",
+          "description": "5 Cl",
+          "price": "₺280.00",
+          "priceNum": 280,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/00911304-9100-4615-aaee-1166c09da62a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10159,
+          "name": "Chivas Regal 12",
+          "description": "5 Cl",
+          "price": "₺310.00",
+          "priceNum": 310,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e8a6c2d5-e2de-418c-996e-d663379623f0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10160,
+          "name": "Jack Daniel’s",
+          "description": "5 Cl",
+          "price": "₺310.00",
+          "priceNum": 310,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/77ad57f7-42a0-4e7b-885f-c6c32ccf0a4e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10161,
+          "name": "Jw Black Label",
+          "description": "5 cl",
+          "price": "₺280.00",
+          "priceNum": 280,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/3591d934-c7d7-431c-87d4-b8897719e067_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10162,
+          "name": "Ballantines Bourbon 7",
+          "description": "5 Cl",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5a817e79-514d-4025-b1f2-63ad4a5dcdea_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10163,
+          "name": "Jw Double Black",
+          "description": "5 cl",
+          "price": "₺310.00",
+          "priceNum": 310,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8541d68f-405d-442c-bd72-02a1e3b9bfb4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10164,
+          "name": "Bulleit",
+          "description": "5 cl",
+          "price": "₺290.00",
+          "priceNum": 290,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9568fd2b-d1b9-4331-8a6f-58a11b977a17_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10165,
+          "name": "Talisker 10",
+          "description": "5 Cl",
+          "price": "₺430.00",
+          "priceNum": 430,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c32a1a30-b328-491a-86c9-ae59c66adfce_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10166,
+          "name": "Lagavulin 8",
+          "description": "5 Cl",
+          "price": "₺515.00",
+          "priceNum": 515,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/061d116a-d9cd-4ecf-b065-307bbe1dabbd_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "kampanyalar-f-rsatlar-special-offers-33",
+      "title": "Kampanyalar&Fırsatlar/Special Offers",
+      "items": [
+        {
+          "id": 12453,
+          "name": "Bira+Tekila",
+          "description": "50 Cl Fıçı Bira+Tekila Shot/\r\n50 Cl Draft Beer+Tequila Shot",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9e1138ec-7881-4dc2-862f-4e002989c90d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12454,
+          "name": "Tekila Shot",
+          "description": "1 adet Olmeca tekila shot/\r\n1 pieces Olmeca tequila shot",
+          "price": "₺149.00",
+          "priceNum": 149,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/798556d6-ecf4-4d2d-84d2-3183165d2ecb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12496,
+          "name": "6 Tekila Shot",
+          "description": "6 adet tekila shot/\r\n6 pieces tequila shot",
+          "price": "₺900.00",
+          "priceNum": 900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0a0cff58-050b-4d25-afb3-eb9449139135_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 12455,
+          "name": "6 Signature Shot",
+          "description": "Renki 6 adet shot/\r\nRainbow 6 shots",
+          "price": "₺650.00",
+          "priceNum": 650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/308aaf1f-9179-4259-b49d-820488f012d0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "bottle-vodkas-i-e-votkalar-34",
+      "title": "Bottle Vodkas/ Şişe Votkalar",
+      "items": [
+        {
+          "id": 10181,
+          "name": "Local Vodka 100 Cl",
+          "description": "Bazooka 100 Cl",
+          "price": "₺1,900.00",
+          "priceNum": 1900,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/ca85564a-3e06-4a65-9321-af022eaacf66_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10182,
+          "name": "Absolut",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/90aa5bed-96c9-4ed8-a7bd-e5f18b43efda_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2204,
+              "item_id": 10182,
+              "price": 1550,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:39:11.000000Z",
+              "updated_at": "2024-10-15T20:39:11.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,550.00"
+            },
+            {
+              "id": 2205,
+              "item_id": 10182,
+              "price": 2450,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:39:17.000000Z",
+              "updated_at": "2024-10-15T20:39:17.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,450.00"
+            },
+            {
+              "id": 2206,
+              "item_id": 10182,
+              "price": 3650,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:39:24.000000Z",
+              "updated_at": "2024-10-15T20:39:24.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,650.00"
+            }
+          ]
+        },
+        {
+          "id": 10183,
+          "name": "Smirnoff",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e2828d5d-4aac-4043-a7e7-ddb37dce2f10_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2207,
+              "item_id": 10183,
+              "price": 1600,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:39:46.000000Z",
+              "updated_at": "2024-10-15T20:39:46.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,600.00"
+            },
+            {
+              "id": 2208,
+              "item_id": 10183,
+              "price": 2225,
+              "name": "50 Cl",
+              "created_at": "2024-10-15T20:39:53.000000Z",
+              "updated_at": "2024-10-15T20:39:53.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,225.00"
+            },
+            {
+              "id": 2209,
+              "item_id": 10183,
+              "price": 3050,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:40:00.000000Z",
+              "updated_at": "2024-10-15T20:40:00.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,050.00"
+            },
+            {
+              "id": 2210,
+              "item_id": 10183,
+              "price": 3500,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:40:06.000000Z",
+              "updated_at": "2024-10-15T20:40:06.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,500.00"
+            }
+          ]
+        },
+        {
+          "id": 10184,
+          "name": "Ketel One",
+          "description": "70 Cl",
+          "price": "₺3,850.00",
+          "priceNum": 3850,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f60d722d-4d3b-49c3-aa14-e23d0ea6d754_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10185,
+          "name": "Belvedere",
+          "description": "70 Cl",
+          "price": "₺5,650.00",
+          "priceNum": 5650,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e57472bd-e9f3-4157-a71b-ff6b69aa8092_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10186,
+          "name": "Grey Goose",
+          "description": "70 Cl",
+          "price": "₺6,250.00",
+          "priceNum": 6250,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/35abc5c7-2fa7-479b-b8a1-5a3b26c710f7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "glass-of-vodka-votka-kadeh-35",
+      "title": "Glass Of Vodka/ Votka Kadeh",
+      "items": [
+        {
+          "id": 10187,
+          "name": "Local Vodka",
+          "description": "Bazooka 8 cl",
+          "price": "₺240.00",
+          "priceNum": 240,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/696919f1-1d83-4c80-bc0d-db5fe0930b9c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10188,
+          "name": "Absolut",
+          "description": "5 cl",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/cb173ee1-184c-49da-9b84-ab5e1a7c17bc_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10189,
+          "name": "Smirnoff",
+          "description": "5 cl",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1d792332-55e4-48da-82b2-50912bd700f4_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10190,
+          "name": "Ketel One",
+          "description": "5 cl",
+          "price": "₺330.00",
+          "priceNum": 330,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/22bfb236-e2f1-476d-9e9b-0486adf88cff_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10191,
+          "name": "Belvedere",
+          "description": "5 cl",
+          "price": "₺505.00",
+          "priceNum": 505,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/c8c1defb-8154-4443-b6ac-3a5f7653796d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10192,
+          "name": "Grey Goose",
+          "description": "5 cl",
+          "price": "₺525.00",
+          "priceNum": 525,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6eb5e3fd-6b34-44ff-bb69-f3b780550a2d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "gin-bottles-i-e-cinler-36",
+      "title": "Gin Bottles/ Şişe Cinler",
+      "items": [
+        {
+          "id": 10193,
+          "name": "Gordon’s",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1216007c-8940-4025-9638-c6bf23777b51_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2211,
+              "item_id": 10193,
+              "price": 2900,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:44:34.000000Z",
+              "updated_at": "2024-10-15T20:44:34.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,900.00"
+            },
+            {
+              "id": 2212,
+              "item_id": 10193,
+              "price": 4100,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:44:40.000000Z",
+              "updated_at": "2024-10-15T20:44:40.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,100.00"
+            }
+          ]
+        },
+        {
+          "id": 10194,
+          "name": "Bombay Sapphire",
+          "description": "70 Cl",
+          "price": "₺3,400.00",
+          "priceNum": 3400,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/afafa3ed-6126-4084-979b-2be515b46ab9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10195,
+          "name": "Tanqueray",
+          "description": "70 Cl",
+          "price": "₺3,800.00",
+          "priceNum": 3800,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0f47a88a-8276-4f00-8753-84f01a92d8fc_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "glass-of-gin-kadeh-cin-37",
+      "title": "Glass Of Gin/ Kadeh Cin",
+      "items": [
+        {
+          "id": 10196,
+          "name": "Gilbey’s",
+          "description": "8 Cl",
+          "price": "₺240.00",
+          "priceNum": 240,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a25a878d-c6fd-4f32-a166-8279169b979e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10197,
+          "name": "Gordon’s",
+          "description": "5 Cl",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6ad9dbff-4bcb-4981-8df0-d5f393ca5a96_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10198,
+          "name": "Beefeater",
+          "description": "5 Cl",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2749142d-ff89-4ab7-88e3-fe90f0cef182_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10199,
+          "name": "Bombay Sapphire Gin",
+          "description": "5 Cl",
+          "price": "₺310.00",
+          "priceNum": 310,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e1de764a-410a-44f0-9505-917ac816c94d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10200,
+          "name": "Tanqueray",
+          "description": "5 Cl",
+          "price": "₺325.00",
+          "priceNum": 325,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/76c27d12-cf6d-44ea-a61b-08cdcb9ad193_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "tequila-bottle-38",
+      "title": "Tequila Bottle",
+      "items": [
+        {
+          "id": 10201,
+          "name": "Olmeca Silver Tekila",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d4c4b618-920c-447d-9eb7-06bfb0e3f641_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2213,
+              "item_id": 10201,
+              "price": 1700,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:48:08.000000Z",
+              "updated_at": "2024-10-15T20:48:08.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,700.00"
+            },
+            {
+              "id": 2214,
+              "item_id": 10201,
+              "price": 3250,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:48:17.000000Z",
+              "updated_at": "2024-10-15T20:48:17.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺3,250.00"
+            },
+            {
+              "id": 2215,
+              "item_id": 10201,
+              "price": 4300,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T20:48:22.000000Z",
+              "updated_at": "2024-10-15T20:48:22.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺4,300.00"
+            }
+          ]
+        },
+        {
+          "id": 10202,
+          "name": "Pueblo Tekila",
+          "description": "100 Cl",
+          "price": "₺4,150.00",
+          "priceNum": 4150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/5c448a11-ce00-43fd-ade1-7097433042a2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10203,
+          "name": "Don Julio",
+          "description": "70 Cl",
+          "price": "₺6,550.00",
+          "priceNum": 6550,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4feb33ba-2562-4ecb-93f1-de8d0eab4ee6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "tequila-shut-39",
+      "title": "Tequila Shut",
+      "items": [
+        {
+          "id": 10204,
+          "name": "Pueblo Shot",
+          "description": "3 Cl",
+          "price": "₺175.00",
+          "priceNum": 175,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7225d290-2b5c-4cf9-a90a-3a45b376dec7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10205,
+          "name": "Olmeca Shot",
+          "description": "3 Cl",
+          "price": "₺185.00",
+          "priceNum": 185,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/4203f363-bde6-4cfc-92a5-7dbc130cd027_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10206,
+          "name": "Don Julio Shot",
+          "description": "3 Cl",
+          "price": "₺350.00",
+          "priceNum": 350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0986f600-9deb-414f-b100-e66fd0890cda_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "rum-bottle-i-e-40",
+      "title": "Rum Bottle/ Şişe",
+      "items": [
+        {
+          "id": 10207,
+          "name": "Captain Morgan",
+          "description": "70 Cl",
+          "price": "₺2,750.00",
+          "priceNum": 2750,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d8c29020-2dcd-4056-bfc9-2a6e66507c9b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10208,
+          "name": "Havana Club",
+          "description": "70 Cl",
+          "price": "₺2,850.00",
+          "priceNum": 2850,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/a1eac0bd-cfa8-4923-a0e9-058d4c5c2d1a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10209,
+          "name": "Bacardi",
+          "description": "70 Cl",
+          "price": "₺3,300.00",
+          "priceNum": 3300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/be2122fb-29fa-4abd-b2f5-b88e71117974_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "rum-5-cl-41",
+      "title": "Rum 5 Cl",
+      "items": [
+        {
+          "id": 10210,
+          "name": "Captain Morgan 5 Cl",
+          "description": "",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b144dd66-9a5f-4d8a-92fe-73a7982e03f2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10211,
+          "name": "Havana Club 5 Cl",
+          "description": "",
+          "price": "₺270.00",
+          "priceNum": 270,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b324e673-d61b-4148-a698-ab1933c64c36_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10212,
+          "name": "Bacardi 5 Cl",
+          "description": "",
+          "price": "₺300.00",
+          "priceNum": 300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f284a37a-a075-4c2d-9407-d15d721f6001_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "rak-bottle-i-e-42",
+      "title": "Rakı Bottle/ Şişe",
+      "items": [
+        {
+          "id": 10228,
+          "name": "Beylerbeyi Göbek",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/61668b1f-c7d9-479d-8821-abca060889cd_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2221,
+              "item_id": 10228,
+              "price": 1500,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T20:59:51.000000Z",
+              "updated_at": "2024-10-15T20:59:51.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,500.00"
+            },
+            {
+              "id": 2222,
+              "item_id": 10228,
+              "price": 2550,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T20:59:56.000000Z",
+              "updated_at": "2024-10-15T20:59:56.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,550.00"
+            }
+          ]
+        },
+        {
+          "id": 10229,
+          "name": "Tekirdağ Altın Seri",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8d740d9f-5f53-43e8-9613-e3d650d95264_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2223,
+              "item_id": 10229,
+              "price": 1250,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T21:00:43.000000Z",
+              "updated_at": "2024-10-15T21:00:43.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,250.00"
+            },
+            {
+              "id": 2224,
+              "item_id": 10229,
+              "price": 2200,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T21:00:48.000000Z",
+              "updated_at": "2024-10-15T21:00:48.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,200.00"
+            },
+            {
+              "id": 2225,
+              "item_id": 10229,
+              "price": 2750,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T21:00:54.000000Z",
+              "updated_at": "2024-10-15T21:00:54.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,750.00"
+            }
+          ]
+        },
+        {
+          "id": 10230,
+          "name": "Tekirdağ Rakısı",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d0423f0e-cea7-4e4c-8fc1-b301e880eea6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2226,
+              "item_id": 10230,
+              "price": 1200,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T21:01:06.000000Z",
+              "updated_at": "2024-10-15T21:01:06.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,200.00"
+            },
+            {
+              "id": 2227,
+              "item_id": 10230,
+              "price": 2050,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T21:01:11.000000Z",
+              "updated_at": "2024-10-15T21:01:11.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,050.00"
+            },
+            {
+              "id": 2228,
+              "item_id": 10230,
+              "price": 2700,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T21:01:16.000000Z",
+              "updated_at": "2024-10-15T21:01:16.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,700.00"
+            }
+          ]
+        },
+        {
+          "id": 10231,
+          "name": "Yeni Rakı",
+          "description": "",
+          "price": "₺0.00",
+          "priceNum": 0,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8843314c-02aa-49f7-b6d3-8ce6c99b99fd_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": [
+            {
+              "id": 2229,
+              "item_id": 10231,
+              "price": 1150,
+              "name": "35 Cl",
+              "created_at": "2024-10-15T21:01:28.000000Z",
+              "updated_at": "2024-10-15T21:01:28.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺1,150.00"
+            },
+            {
+              "id": 2230,
+              "item_id": 10231,
+              "price": 2025,
+              "name": "70 Cl",
+              "created_at": "2024-10-15T21:01:33.000000Z",
+              "updated_at": "2024-10-15T21:01:33.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,025.00"
+            },
+            {
+              "id": 2231,
+              "item_id": 10231,
+              "price": 2650,
+              "name": "100 Cl",
+              "created_at": "2024-10-15T21:01:37.000000Z",
+              "updated_at": "2024-10-15T21:01:37.000000Z",
+              "deleted_at": null,
+              "extra_for_all_variants": 1,
+              "priceFormated": "₺2,650.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rak-glass-kadeh-43",
+      "title": "Rakı Glass/ Kadeh",
+      "items": [
+        {
+          "id": 10224,
+          "name": "Yeni Rakı Duble",
+          "description": "",
+          "price": "₺235.00",
+          "priceNum": 235,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/1cbe6876-b746-4c4e-875a-4c93b1269de6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10225,
+          "name": "Tekirdağ Rakısı Duble",
+          "description": "",
+          "price": "₺245.00",
+          "priceNum": 245,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/7866409a-8ee3-4cd4-b0a5-4058d7288bc5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10226,
+          "name": "Tekirdağ Rakısı Altın Seri Duble",
+          "description": "",
+          "price": "₺265.00",
+          "priceNum": 265,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/48c59cf4-3ab4-44e4-9849-bb176c820524_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10227,
+          "name": "Beylerbeyi Göbek Duble",
+          "description": "Soft and Smooth",
+          "price": "₺320.00",
+          "priceNum": 320,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/82513c98-72b8-4f85-81c8-2cea39642335_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "glass-of-wines-kadeh-arap-44",
+      "title": "Glass Of Wines/ Kadeh Şarap",
+      "items": [
+        {
+          "id": 10232,
+          "name": "Angora Red",
+          "description": "Dry",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/29621d7a-ad93-4b2a-ae26-510b83009be7_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "bottle-of-wines-i-e-araplar-45",
+      "title": "Bottle Of Wines/ Şişe Şaraplar",
+      "items": [
+        {
+          "id": 10240,
+          "name": "Yakut",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2c92a2b3-b059-4417-becb-adcca762cac2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10241,
+          "name": "Montes Merlot",
+          "description": "Dry",
+          "price": "₺1,350.00",
+          "priceNum": 1350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/b3b8ebb5-c5ba-45f8-9a1a-5dca7c352786_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10242,
+          "name": "Montes- Cabarnet Sauvignon",
+          "description": "Dry",
+          "price": "₺1,350.00",
+          "priceNum": 1350,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/fd0d1fd9-9802-40c9-95ce-c873da57336c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10243,
+          "name": "Gato Negro Cabarnet Sauvignon",
+          "description": "Dry",
+          "price": "₺1,300.00",
+          "priceNum": 1300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/da0559b5-9ff4-43b6-92bf-a48c261b207c_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10244,
+          "name": "Vın& Art Kalecik Karası- Syrah",
+          "description": "Dry",
+          "price": "₺1,400.00",
+          "priceNum": 1400,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/3851721e-7ece-45da-b781-9435f1d28921_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10245,
+          "name": "Selectıon Öküzgözü",
+          "description": "Dry",
+          "price": "₺1,700.00",
+          "priceNum": 1700,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/780a5106-a588-4d06-b11c-d74922b58f0e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10246,
+          "name": "Egeo Syrah",
+          "description": "Dry",
+          "price": "₺1,750.00",
+          "priceNum": 1750,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/010b2e85-049b-4a04-b40a-097d2cccdd2b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10247,
+          "name": "Egeo Cabarnet Franc- Merlot",
+          "description": "Dry",
+          "price": "₺1,750.00",
+          "priceNum": 1750,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f86c37b5-364d-4b1b-b685-872be8db1a36_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10233,
+          "name": "Angora Red",
+          "description": "Dry",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/be42729b-5769-4060-822d-f3a3909f3ff0_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10234,
+          "name": "Myrina",
+          "description": "Dry",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/34970811-d350-4cb7-904b-c69fece21408_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10235,
+          "name": "Ancyra Öküzgözü",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/6c508a71-8a9b-4b42-950a-248b8a78b7d9_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10236,
+          "name": "Ancyra Boğazkere",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/617297cd-9d44-4463-ac74-e0079d789dcb_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10237,
+          "name": "Ancyra Kalecik Karası",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/57330852-488c-4616-830b-e6f938f299fe_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10238,
+          "name": "Ancyra Merlot",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e0a778f4-0d5e-460c-ab97-39f64fd5111e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10239,
+          "name": "Ancyra Cabarnet Sauvignon- Syrah",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e5744987-86e4-4c64-8bc7-dc716464f112_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "glass-of-wine-kadeh-arap-46",
+      "title": "Glass Of Wine/ Kadeh Şarap",
+      "items": [
+        {
+          "id": 10248,
+          "name": "Angora White Glass",
+          "description": "Dry",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2296f1a9-22ce-4008-98ee-2dc024663c6e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "bottle-of-wines-i-e-araplar-47",
+      "title": "Bottle Of Wines/ Şişe Şaraplar",
+      "items": [
+        {
+          "id": 10249,
+          "name": "Angora White",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8bb2ebaa-8941-4717-b614-69b605cac206_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10250,
+          "name": "Myrina",
+          "description": "Dry",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/57d829be-2f7f-4e53-9028-61b6f777939b_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10251,
+          "name": "Sultaniye",
+          "description": "Semi Sweet",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/145d4c55-9680-4dc7-a4a8-6a2bbe48398e_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10252,
+          "name": "Sartori- Pinot Grigio",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d14b5f32-966d-4ae2-bccb-c9d730d2d627_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10253,
+          "name": "Çankaya",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2943cfb6-0e05-4477-8076-b08ba33389aa_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10254,
+          "name": "Ancyra Narince",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/bfdab496-198a-4550-ae2f-3a3cd1ae1d7d_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10255,
+          "name": "Ancyra Sultaniye Emir",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8b41f43f-2a5a-4c75-968e-c2d8b0c77cda_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10256,
+          "name": "Ancyra Sauvignon Blanc",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/2736a4dc-1bd5-4702-bf45-9d8fa39ae008_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10257,
+          "name": "Gato Negro- Sauvignon Blanc",
+          "description": "Dry",
+          "price": "₺1,300.00",
+          "priceNum": 1300,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/d333ba97-6cb9-4816-9fd1-c34ee01b8567_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10258,
+          "name": "Montes Sauvignon Blanc",
+          "description": "Dry",
+          "price": "₺1,400.00",
+          "priceNum": 1400,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e076c602-3ecc-45c9-8389-30b8237b574a_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10259,
+          "name": "Vın& Art Narince- Chardonnay",
+          "description": "Dry",
+          "price": "₺1,400.00",
+          "priceNum": 1400,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/78e6ab4e-2b81-4e35-93e1-f91a2583d977_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10260,
+          "name": "Selection Narince Emir",
+          "description": "Dry",
+          "price": "₺1,700.00",
+          "priceNum": 1700,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/0f0adc3c-831c-4584-afed-1557fab513f2_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10261,
+          "name": "Egeo Chardonnay",
+          "description": "Dry",
+          "price": "₺1,750.00",
+          "priceNum": 1750,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/949d8690-6d1d-447a-8b26-cd94c7169a99_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10262,
+          "name": "İnci Damlası",
+          "description": "Bubble",
+          "price": "₺1,750.00",
+          "priceNum": 1750,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/8215e150-cd13-4bb3-9fbf-4c27e077bf45_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "glass-of-wine-kadeh-arap-48",
+      "title": "Glass Of Wine/ Kadeh Şarap",
+      "items": [
+        {
+          "id": 10263,
+          "name": "Angora Rose",
+          "description": "Dry",
+          "price": "₺230.00",
+          "priceNum": 230,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/e7b8e61c-8326-4e2f-81c1-1ad908262683_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    },
+    {
+      "id": "bottle-of-wines-i-e-araplar-49",
+      "title": "Bottle Of Wines/ Şişe Şaraplar",
+      "items": [
+        {
+          "id": 10264,
+          "name": "Angora Rose",
+          "description": "Dry",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10265,
+          "name": "Myrina Rose",
+          "description": "Dry",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/813301be-fa16-473d-9dc8-7acc75fac8f6_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10266,
+          "name": "Myrina Blush",
+          "description": "Dry",
+          "price": "₺1,050.00",
+          "priceNum": 1050,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/41e4521e-3548-4562-a61e-464211dd9721_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10267,
+          "name": "Ancyra Blush",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/f204ce22-6f45-4db2-8cbf-63028bfadaa5_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10268,
+          "name": "Lal Rose",
+          "description": "Dry",
+          "price": "₺1,250.00",
+          "priceNum": 1250,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/9848b77a-ca1d-4954-b770-705b90336450_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10269,
+          "name": "Sartori Pinot Grigio Blush",
+          "description": "Dry",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/fbfd59bc-767b-467b-afb4-5b5181b73dbc_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        },
+        {
+          "id": 10270,
+          "name": "Rosato",
+          "description": "Semi-Sweet",
+          "price": "₺1,150.00",
+          "priceNum": 1150,
+          "image": "https://menu.quickly.com.tr/uploads/restorants/856ff73f-321d-4bfb-9125-41fb9697c675_large.jpg",
+          "has_variants": false,
+          "options": [],
+          "variants": [],
+          "extras": []
+        }
+      ]
+    }
+  ]
+}
