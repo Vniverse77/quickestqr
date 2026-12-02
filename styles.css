@@ -179,6 +179,10 @@ a {
   color: inherit;
 }
 
+img {
+  max-width: 100%;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1260,6 +1264,8 @@ input:focus-visible {
 .drawer-body {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
   padding: var(--s-5);
   display: flex;
   flex-direction: column;
@@ -1549,6 +1555,8 @@ input:focus-visible {
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .info-card h3 {
@@ -1974,8 +1982,8 @@ input:focus-visible {
 .review-platform-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
-  margin-top: var(--s-2);
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .platform-btn {
@@ -2189,7 +2197,8 @@ body.has-floating-tray .site-footer {
   color: var(--ink-3);
 }
 
-.v77-signature a {
+.v77-signature a,
+.v77-signature a:visited {
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
