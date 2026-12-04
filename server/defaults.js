@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS = {
     hoursEn: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
     happyHour: "Happy Hour 12:00 – 17:00 · Fıçı Biralarda",
     happyHourEn: "Happy Hour 12:00 – 17:00 · Draft Beers",
-    coverImage: "https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png",
+    coverImage: "",
     mapsQuery: "Chops Cafe & Pub, Barbaros Bulvarı No:67, Beşiktaş, İstanbul",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Chops+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",

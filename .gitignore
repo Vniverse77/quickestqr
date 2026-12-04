@@ -2,5 +2,6 @@ node_modules/
 .env
 .env.local
 notes/
+assets/menu/
 *.log
 .DS_Store

@@ -1880,7 +1880,7 @@ input:focus-visible {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: url("https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png");
+  background-image: url("assets/chops-logo-full.png");
   background-repeat: no-repeat;
   background-position: center 62%;
   background-size: min(560px, 84vw);

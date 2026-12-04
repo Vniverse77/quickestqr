@@ -40,7 +40,16 @@ const ALLOWED_STATIC_FILES = new Map([
   ["/assets/favicon-32.png", { file: "assets/favicon-32.png", mime: "image/png" }],
   ["/assets/favicon-192.png", { file: "assets/favicon-192.png", mime: "image/png" }],
   ["/assets/apple-touch-icon.png", { file: "assets/apple-touch-icon.png", mime: "image/png" }],
+  ["/robots.txt", { file: "robots.txt", mime: "text/plain; charset=utf-8" }],
+  ["/sitemap.xml", { file: "sitemap.xml", mime: "application/xml; charset=utf-8" }],
 ]);
+
+const MENU_MEDIA_MIME = {
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+};
 
 function sendJson(res, status, data, extraHeaders = {}) {
   const payload = JSON.stringify(data);
@@ -565,6 +574,28 @@ async function handleApi(req, res, url) {
 }
 
 function serveStatic(req, res, pathname) {
+  const menuImgMatch = pathname.match(/^\/assets\/menu\/([a-zA-Z0-9._-]+\.(?:webp|png|jpe?g))$/i);
+  if (menuImgMatch) {
+    const fileName = menuImgMatch[1];
+    const ext = path.extname(fileName).toLowerCase();
+    const fullPath = path.join(ROOT_DIR, "assets", "menu", fileName);
+    fs.readFile(fullPath, (err, content) => {
+      if (err) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Not Found");
+        return;
+      }
+      res.writeHead(200, {
+        "Content-Type": MENU_MEDIA_MIME[ext] || "application/octet-stream",
+        "Cache-Control": "public, max-age=604800, immutable",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+      });
+      res.end(req.method === "HEAD" ? undefined : content);
+    });
+    return;
+  }
+
   const entry = ALLOWED_STATIC_FILES.get(pathname);
   if (!entry) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
@@ -579,13 +610,18 @@ function serveStatic(req, res, pathname) {
       return;
     }
     const isImage = entry.mime.startsWith("image/");
-    res.writeHead(200, {
+    const isAdminPage = pathname === "/v77" || pathname === "/v77/";
+    const headers = {
       "Content-Type": entry.mime,
-      "Cache-Control": isImage ? "public, max-age=86400" : "no-cache, must-revalidate",
+      "Cache-Control": isImage ? "public, max-age=604800" : "no-cache, must-revalidate",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-    });
-    res.end(content);
+    };
+    if (isAdminPage) {
+      headers["X-Robots-Tag"] = "noindex, nofollow";
+    }
+    res.writeHead(200, headers);
+    res.end(req.method === "HEAD" ? undefined : content);
   });
 }
 

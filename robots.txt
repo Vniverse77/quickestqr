@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /v77
+Disallow: /v77/
+Disallow: /api/v77/
+
+Sitemap: https://quickestqr.vniverse77.com/sitemap.xml

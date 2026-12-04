@@ -208,7 +208,7 @@
       phone: "+90 212 258 31 79",
       hours: "Hafta içi 12:00 – 02:00 · Hafta sonu 12:00 – 03:00",
       hoursEn: "Weekdays 12:00 – 02:00 · Weekends 12:00 – 03:00",
-      coverImage: "https://menu.quickly.com.tr/media/chops-cafe-pub-besiktas/cover.png",
+      coverImage: "",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Chops+Cafe+%26+Pub+Barbaros+Bulvari+67+Besiktas+Istanbul",
       mapsEmbedUrl:
@@ -1405,7 +1405,13 @@
     els.heroTitle.textContent = venue.name || "Chops Cafe&Pub";
     els.heroEyebrow.textContent = `${venue.subtitle || "Beşiktaş · İstanbul"} · ${t("digitalMenu")}`;
     els.footerVenueName.textContent = venue.name || "Chops Cafe&Pub";
-    if (venue.coverImage) els.heroCoverImg.src = venue.coverImage;
+    if (venue.coverImage) {
+      els.heroCoverImg.src = venue.coverImage;
+      els.heroCoverImg.hidden = false;
+    } else {
+      els.heroCoverImg.removeAttribute("src");
+      els.heroCoverImg.hidden = true;
+    }
 
     const hoursLabel =
       state.lang === "en"
