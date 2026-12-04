@@ -1344,7 +1344,20 @@
       return;
     }
     const target = String(camp.cta_target);
-    if (target.startsWith("group:")) {
+    if (target.startsWith("item:")) {
+      const itemId = target.slice(5);
+      if (state.itemsById.has(itemId)) {
+        history.replaceState({ ...BASE_STATE, overlay: "item", itemId }, "");
+        syncUIWithState(currentHistoryState());
+      } else {
+        goBackOrReset({ overlay: null });
+      }
+    } else if (target.startsWith("cat:")) {
+      const slug = target.slice(4);
+      history.replaceState({ ...BASE_STATE, category: slug, overlay: null }, "");
+      syncUIWithState(currentHistoryState());
+      scrollToMenuStart();
+    } else if (target.startsWith("group:")) {
       const grp = target.slice(6);
       history.replaceState({ ...BASE_STATE, group: grp, overlay: null }, "");
       syncUIWithState(currentHistoryState());

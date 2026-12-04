@@ -428,18 +428,32 @@
       <div class="two-col">
         <label class="field">
           <span>Buton Yazısı (isteğe bağlı)</span>
-          <input type="text" id="edit-camp-cta-label" placeholder="örn. Kokteylleri Gör">
+          <input type="text" id="edit-camp-cta-label" placeholder="örn. Ürünü İncele / Kokteylleri Gör">
         </label>
         <label class="field">
           <span>Buton Hedefi</span>
           <select id="edit-camp-cta-target">
             <option value="">Hedef yok</option>
-            <option value="group:food">Mutfak sekmesi</option>
-            <option value="group:drinks">İçecekler sekmesi</option>
-            <option value="group:cocktails">Kokteyller sekmesi</option>
-            <option value="group:bar">Bar &amp; Şarap sekmesi</option>
-            <option value="about">Hakkımızda / Wi-Fi / Harita</option>
+            <option value="item">Belirli bir ürün (ürün detayını açar)</option>
+            <optgroup label="Sekmeler">
+              <option value="group:food">Mutfak sekmesi</option>
+              <option value="group:drinks">İçecekler sekmesi</option>
+              <option value="group:cocktails">Kokteyller sekmesi</option>
+              <option value="group:bar">Bar &amp; Şarap sekmesi</option>
+              <option value="about">Hakkımızda / Wi-Fi / Harita</option>
+            </optgroup>
+            <optgroup label="Kategoriler" id="camp-target-cats"></optgroup>
           </select>
+        </label>
+      </div>
+      <div class="two-col" id="camp-item-picker" hidden>
+        <label class="field">
+          <span>Ürün Ara</span>
+          <input type="search" id="edit-camp-item-search" placeholder="Ürün adı yazın (örn. Burger, Efes, Mojito)...">
+        </label>
+        <label class="field">
+          <span>Hedef Ürün</span>
+          <select id="edit-camp-item-id"></select>
         </label>
       </div>
       <label class="checkbox-field">
@@ -497,6 +511,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="admin.js?v=20261203c" defer></script>
+  <script src="admin.js?v=20261204a" defer></script>
 </body>
 </html>

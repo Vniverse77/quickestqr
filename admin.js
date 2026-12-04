@@ -533,6 +533,69 @@
     renderPromoList(els.campaignsList, campaigns, "Henüz kampanya eklenmemiş.");
   }
 
+  function populateCampTargetOptions(selectedItemId = "", filterQuery = "") {
+    const catGroup = $("camp-target-cats");
+    if (catGroup) {
+      catGroup.innerHTML = "";
+      for (const c of state.categories) {
+        const opt = document.createElement("option");
+        opt.value = `cat:${c.slug}`;
+        opt.textContent = c.title;
+        catGroup.appendChild(opt);
+      }
+    }
+
+    const itemSel = $("edit-camp-item-id");
+    if (!itemSel) return;
+    const q = (filterQuery || "").toLocaleLowerCase("tr-TR").trim();
+    const catTitleById = new Map(state.categories.map((c) => [c.id, c.title]));
+    itemSel.innerHTML = "";
+
+    const matches = state.items.filter((it) => {
+      if (selectedItemId && String(it.id) === String(selectedItemId)) return true;
+      if (!q) return true;
+      const catTitle = (catTitleById.get(it.category_id) || "").toLocaleLowerCase("tr-TR");
+      return (it.name || "").toLocaleLowerCase("tr-TR").includes(q) || catTitle.includes(q);
+    });
+
+    if (!matches.length) {
+      const empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = "Eşleşen ürün bulunamadı";
+      itemSel.appendChild(empty);
+      return;
+    }
+
+    for (const it of matches) {
+      const opt = document.createElement("option");
+      opt.value = String(it.id);
+      const catTitle = catTitleById.get(it.category_id) || "";
+      opt.textContent = `${it.name}${catTitle ? ` — ${catTitle}` : ""} (${formatTRY(it.price_numeric)})`;
+      itemSel.appendChild(opt);
+    }
+    if (selectedItemId) {
+      itemSel.value = String(selectedItemId);
+    }
+  }
+
+  function syncCampItemPickerVisibility() {
+    const picker = $("camp-item-picker");
+    if (!picker) return;
+    picker.hidden = $("edit-camp-cta-target").value !== "item";
+  }
+
+  $("edit-camp-cta-target").addEventListener("change", () => {
+    syncCampItemPickerVisibility();
+    if ($("edit-camp-cta-target").value === "item" && !$("edit-camp-item-id").options.length) {
+      populateCampTargetOptions();
+    }
+  });
+
+  $("edit-camp-item-search").addEventListener("input", () => {
+    const curSelected = $("edit-camp-item-id").value;
+    populateCampTargetOptions(curSelected, $("edit-camp-item-search").value);
+  });
+
   function openCampModal(camp, defaultKind = "campaign") {
     const kind = camp ? camp.kind || "campaign" : defaultKind;
     $("camp-editor-title").textContent = camp
@@ -552,7 +615,15 @@
     $("edit-camp-body").value = camp ? camp.body || "" : "";
     $("edit-camp-img").value = camp ? camp.image_url || "" : "";
     $("edit-camp-cta-label").value = camp ? camp.cta_label || "" : "";
-    $("edit-camp-cta-target").value = camp ? camp.cta_target || "" : "";
+
+    const rawTarget = camp ? String(camp.cta_target || "") : "";
+    const isItemTarget = rawTarget.startsWith("item:");
+    const selectedItemId = isItemTarget ? rawTarget.slice(5) : "";
+    $("edit-camp-item-search").value = "";
+    populateCampTargetOptions(selectedItemId, "");
+    $("edit-camp-cta-target").value = isItemTarget ? "item" : rawTarget;
+    syncCampItemPickerVisibility();
+
     $("edit-camp-active").checked = camp ? Boolean(camp.is_active) : true;
     $("edit-camp-popup").checked = camp ? Boolean(camp.show_popup) : true;
     els.campModal.showModal();
@@ -566,6 +637,16 @@
   els.campForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const id = $("edit-camp-id").value;
+    const targetMode = $("edit-camp-cta-target").value;
+    let ctaTarget = targetMode;
+    if (targetMode === "item") {
+      const pickedId = $("edit-camp-item-id").value;
+      if (!pickedId) {
+        showToast("Lütfen hedef ürün seçin");
+        return;
+      }
+      ctaTarget = `item:${pickedId}`;
+    }
     const payload = {
       kind: $("edit-camp-kind").value === "event" ? "event" : "campaign",
       event_date: $("edit-camp-date").value.trim(),
@@ -576,7 +657,7 @@
       body: $("edit-camp-body").value.trim(),
       image_url: $("edit-camp-img").value.trim(),
       cta_label: $("edit-camp-cta-label").value.trim(),
-      cta_target: $("edit-camp-cta-target").value,
+      cta_target: ctaTarget,
       is_active: $("edit-camp-active").checked,
       show_popup: $("edit-camp-popup").checked,
     };
