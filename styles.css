@@ -1458,6 +1458,60 @@ input:focus-visible {
 
 .campaign-shell {
   position: relative;
+  touch-action: pan-y;
+}
+
+.campaign-story-bars {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 54px;
+  z-index: 4;
+  display: flex;
+  gap: 5px;
+}
+
+.campaign-story-bar {
+  flex: 1;
+  height: 3.5px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: oklch(0.95 0.01 70 / 0.35);
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out);
+}
+
+.campaign-story-bar.is-done {
+  background: oklch(0.98 0.01 70 / 0.72);
+}
+
+.campaign-story-bar.is-active {
+  background: var(--accent);
+}
+
+.campaign-story-bars:not([hidden]) ~ .campaign-media[hidden] + .campaign-body {
+  padding-top: 30px;
+}
+
+.campaign-shell.is-sliding-next .campaign-body,
+.campaign-shell.is-sliding-next .campaign-media {
+  animation: campaignSlideNext 220ms var(--ease-out);
+}
+
+.campaign-shell.is-sliding-prev .campaign-body,
+.campaign-shell.is-sliding-prev .campaign-media {
+  animation: campaignSlidePrev 220ms var(--ease-out);
+}
+
+@keyframes campaignSlideNext {
+  from { opacity: 0.4; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes campaignSlidePrev {
+  from { opacity: 0.4; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .campaign-media {
@@ -1520,11 +1574,46 @@ input:focus-visible {
   margin-top: var(--s-2);
 }
 
+.campaign-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--hairline);
+}
+
+.campaign-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.campaign-nav-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.campaign-nav-btn:active {
+  transform: scale(0.94);
+}
+
 .campaign-pager {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 8px;
-  padding-top: var(--s-1);
+  flex: 1;
 }
 
 .pager-dot {
