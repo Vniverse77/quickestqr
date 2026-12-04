@@ -570,7 +570,8 @@
       const opt = document.createElement("option");
       opt.value = String(it.id);
       const catTitle = catTitleById.get(it.category_id) || "";
-      opt.textContent = `${it.name}${catTitle ? ` — ${catTitle}` : ""} (${formatTRY(it.price_numeric)})`;
+      const priceTxt = `₺${Number(it.price_numeric || 0).toFixed(2)}`;
+      opt.textContent = `${it.name}${catTitle ? ` — ${catTitle}` : ""} (${priceTxt})`;
       itemSel.appendChild(opt);
     }
     if (selectedItemId) {
