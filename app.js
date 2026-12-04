@@ -9,7 +9,7 @@
       about: "Hakkımızda",
       myList: "Sepet",
       digitalMenu: "Menü",
-      locationAndAbout: "Bilgiler & Harita",
+      locationAndAbout: "Hakkımızda",
       searchPlaceholder: "Ne arıyorsunuz? Burger, bira, kokteyl...",
       sheetSearchPlaceholder: "Menüde ara... (burger, bira, tost)",
       groupAll: "Tümü",
@@ -107,7 +107,7 @@
       about: "Info",
       myList: "Cart",
       digitalMenu: "Menu",
-      locationAndAbout: "Info & Map",
+      locationAndAbout: "About Us",
       searchPlaceholder: "Search burgers, beer, cocktails...",
       sheetSearchPlaceholder: "Search menu... (burger, beer, toast)",
       groupAll: "All",
@@ -865,7 +865,6 @@
 
     const wantAbout = overlay === "about";
     els.aboutDrawer.hidden = !wantAbout;
-    if (wantAbout) ensureMapLoaded();
 
     if (overlay === "waiter") {
       renderWaiterModal();
