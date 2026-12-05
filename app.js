@@ -595,11 +595,9 @@
   if (els.heroLangToggle) els.heroLangToggle.addEventListener("click", toggleLanguage);
 
   /* ========================================================
-     2. System Theme (Rule #1 — Auto System + Manual Cycle)
+     2. Theme (Light / Dark only)
      ======================================================== */
   const THEME_ICONS = {
-    system:
-      '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>',
     light:
       '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>',
     dark:
@@ -611,42 +609,35 @@
       const val = localStorage.getItem(THEME_KEY);
       if (val === "light" || val === "dark") return val;
     } catch {}
-    return "system";
+    if (document.documentElement.getAttribute("data-theme") === "dark") return "dark";
+    if (document.documentElement.getAttribute("data-theme") === "light") return "light";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
   }
 
   function updateThemeLabel(mode) {
-    const labelMap = {
-      system: t("themeSystem"),
-      light: t("themeLight"),
-      dark: t("themeDark"),
-    };
-    const label = labelMap[mode] || labelMap.system;
-    els.themeIcon.innerHTML = THEME_ICONS[mode] || THEME_ICONS.system;
+    const safeMode = mode === "dark" ? "dark" : "light";
+    const label = safeMode === "dark" ? t("themeDark") : t("themeLight");
+    els.themeIcon.innerHTML = THEME_ICONS[safeMode];
     els.themeLabel.textContent = label;
     els.themeToggle.setAttribute("aria-label", `${t("themeAria")}: ${label}`);
+    els.themeToggle.setAttribute("aria-pressed", String(safeMode === "dark"));
     els.themeToggle.title = `${t("themeAria")}: ${label}`;
   }
 
   function applyTheme(mode) {
-    if (mode === "light" || mode === "dark") {
-      document.documentElement.setAttribute("data-theme", mode);
-      try {
-        localStorage.setItem(THEME_KEY, mode);
-      } catch {}
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      try {
-        localStorage.removeItem(THEME_KEY);
-      } catch {}
-    }
-    updateThemeLabel(mode);
+    const safeMode = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", safeMode);
+    try {
+      localStorage.setItem(THEME_KEY, safeMode);
+    } catch {}
+    updateThemeLabel(safeMode);
   }
 
   els.themeToggle.addEventListener("click", () => {
-    const order = ["system", "light", "dark"];
     const cur = getStoredTheme();
-    const next = order[(order.indexOf(cur) + 1) % order.length];
-    applyTheme(next);
+    applyTheme(cur === "dark" ? "light" : "dark");
   });
 
   applyTheme(getStoredTheme());
@@ -682,7 +673,7 @@
       }
       showToast(t("toastWifiCopied")(ssid));
     } catch {
-      showToast(`Wi-Fi: ${ssid} · ${pwd}`);
+      showToast(`Wi-Fi: ${ssid}`);
     }
   }
 
@@ -898,6 +889,10 @@
 
     const wantSearch = overlay === "search";
     els.searchSheet.hidden = !wantSearch;
+    if (els.mobileSearchBtn) {
+      els.mobileSearchBtn.classList.toggle("is-active", wantSearch);
+      els.mobileSearchBtn.setAttribute("aria-expanded", String(wantSearch));
+    }
     if (wantSearch) {
       requestAnimationFrame(() => els.sheetSearchInput.focus());
       renderSearchSheet(els.sheetSearchInput.value);
@@ -905,10 +900,29 @@
 
     const wantTray = overlay === "tray";
     els.trayDrawer.hidden = !wantTray;
+    els.trayToggle.classList.toggle("is-active", wantTray);
     els.trayToggle.setAttribute("aria-expanded", String(wantTray));
 
     const wantAbout = overlay === "about";
     els.aboutDrawer.hidden = !wantAbout;
+    if (els.aboutToggle) {
+      els.aboutToggle.classList.toggle("is-active", wantAbout);
+      els.aboutToggle.setAttribute("aria-expanded", String(wantAbout));
+    }
+    if (els.mapQuickBtn) {
+      els.mapQuickBtn.classList.toggle("is-active", wantAbout);
+      els.mapQuickBtn.setAttribute("aria-expanded", String(wantAbout));
+    }
+
+    const wantCampaign = overlay === "campaign" && state.campaigns.length > 0;
+    if (els.campaignTrigger) {
+      els.campaignTrigger.classList.toggle("is-active", wantCampaign);
+      els.campaignTrigger.setAttribute("aria-expanded", String(wantCampaign));
+    }
+    if (els.campaignQuickBtn) {
+      els.campaignQuickBtn.classList.toggle("is-active", wantCampaign);
+      els.campaignQuickBtn.setAttribute("aria-expanded", String(wantCampaign));
+    }
 
     if (overlay === "waiter") {
       renderWaiterModal();
@@ -996,8 +1010,10 @@
     const totalCount = entries.reduce((sum, e) => sum + e.qty, 0);
     const totalPrice = entries.reduce((sum, e) => sum + e.qty * e.priceNum, 0);
     els.trayCount.textContent = String(totalCount);
+    els.trayCount.hidden = totalCount === 0;
     els.trayTotal.textContent = formatTRY(totalPrice);
     els.trayWaiterBtn.disabled = !entries.length;
+    if (els.trayClear) els.trayClear.disabled = !entries.length;
 
     // Floating bar
     els.floatingTrayBar.hidden = totalCount === 0;
@@ -1491,10 +1507,15 @@
       els.aboutPhone.textContent = venue.phone;
     }
 
-    // Wi-Fi
+    // Wi-Fi (mask password with asterisks in UI; copy button still copies real password)
     els.heroWifiSsid.textContent = wifi.ssid || "ChopsBJK";
     els.wifiSsid.textContent = wifi.ssid || "ChopsBJK";
-    els.wifiPassword.textContent = wifi.password || "Chops2009";
+    const rawWifiPass = String(wifi.password || "Chops2009");
+    els.wifiPassword.textContent = "*".repeat(Math.max(8, Math.min(12, rawWifiPass.length)));
+    els.wifiPassword.setAttribute(
+      "aria-label",
+      state.lang === "en" ? "Hidden Wi-Fi password" : "Gizli Wi-Fi şifresi"
+    );
     els.wifiNote.textContent =
       state.lang === "en" ? "Free guest Wi-Fi network" : wifi.note || "Ücretsiz misafir Wi-Fi ağı";
 
@@ -1753,6 +1774,7 @@
           pills.forEach((p) => {
             const active = p.dataset.catId === id;
             p.classList.toggle("is-active", active);
+            p.setAttribute("aria-pressed", String(active));
             if (active) matched = p;
           });
           if (matched) {
@@ -1900,12 +1922,14 @@
       pill.dataset.catId = cat.id;
       const isSelected = state.activeCategory
         ? state.activeCategory === cat.id
-        : idx === 0 && !state.query;
+        : false;
       pill.className = "cat-pill" + (isSelected ? " is-active" : "");
+      pill.setAttribute("aria-pressed", String(isSelected));
       pill.innerHTML = `<span class="cat-pill-name"></span><span class="cat-pill-count">${cat.items.length}</span>`;
       pill.querySelector(".cat-pill-name").textContent = localizeText(cat.title, true);
       pill.addEventListener("click", () => {
-        pushViewState({ category: cat.id, overlay: null });
+        const nextCat = state.activeCategory === cat.id ? null : cat.id;
+        pushViewState({ category: nextCat, overlay: null });
         scrollToMenuStart();
       });
       if (isSelected) activePillEl = pill;

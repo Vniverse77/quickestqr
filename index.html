@@ -80,17 +80,20 @@
     (function () {
       try {
         var saved = localStorage.getItem("quickestqr-theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.setAttribute("data-theme", saved);
-        }
-      } catch (e) {}
+        var initial = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", initial);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204b">
+  <link rel="stylesheet" href="styles.css?v=20261206a">
 </head>
 <body>
   <!-- Subtle Eagle Emblem Watermark (non-intrusive background identity) -->
@@ -132,9 +135,9 @@
           <span class="btn-label" data-i18n="about">Hakkımızda</span>
         </button>
 
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir: Sistem" title="Tema: Sistem">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Tema değiştir: Açık" title="Tema: Açık">
           <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
-          <span class="btn-label" id="theme-label">Sistem</span>
+          <span class="btn-label" id="theme-label">Açık</span>
         </button>
 
         <button type="button" class="tray-btn" id="tray-toggle" aria-haspopup="dialog" aria-expanded="false">
@@ -143,7 +146,7 @@
             <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
           </svg>
           <span class="tray-label" data-i18n="myList">Sepet</span>
-          <span class="tray-count" id="tray-count">0</span>
+          <span class="tray-count" id="tray-count" hidden>0</span>
         </button>
       </div>
     </div>
@@ -537,7 +540,7 @@
             </div>
             <div class="wifi-field">
               <span class="wifi-label" data-i18n="wifiPass">Şifre</span>
-              <strong class="wifi-value" id="wifi-password">Chops2009</strong>
+              <strong class="wifi-value" id="wifi-password" aria-label="Gizli Wi-Fi şifresi">*********</strong>
             </div>
           </div>
           <button type="button" class="primary-btn full-width" id="copy-wifi-btn" data-i18n="copyWifi">Wi-Fi Şifresini Kopyala</button>
@@ -639,6 +642,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=20261205a" defer></script>
+  <script src="app.js?v=20261206a" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   "use strict";
 
   const THEME_KEY = "quickestqr-theme";
-  const THEME_LABELS = { system: "Sistem", light: "Açık", dark: "Koyu" };
+  const THEME_LABELS = { light: "Açık", dark: "Koyu" };
   const GROUP_LABELS = {
     food: "Mutfak",
     drinks: "İçecekler",
@@ -71,34 +71,31 @@
     toast: $("toast"),
   };
 
-  /* ---- Theme ---- */
+  /* ---- Theme (Light / Dark only) ---- */
   function getTheme() {
     try {
       const v = localStorage.getItem(THEME_KEY);
       if (v === "light" || v === "dark") return v;
     } catch {}
-    return "system";
+    if (document.documentElement.getAttribute("data-theme") === "dark") return "dark";
+    if (document.documentElement.getAttribute("data-theme") === "light") return "light";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
   }
 
   function applyTheme(mode) {
-    if (mode === "light" || mode === "dark") {
-      document.documentElement.setAttribute("data-theme", mode);
-      try {
-        localStorage.setItem(THEME_KEY, mode);
-      } catch {}
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      try {
-        localStorage.removeItem(THEME_KEY);
-      } catch {}
-    }
-    els.themeLabel.textContent = THEME_LABELS[mode] || "Sistem";
+    const safeMode = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", safeMode);
+    try {
+      localStorage.setItem(THEME_KEY, safeMode);
+    } catch {}
+    els.themeLabel.textContent = THEME_LABELS[safeMode];
+    els.themeToggle.setAttribute("aria-pressed", String(safeMode === "dark"));
   }
 
   els.themeToggle.addEventListener("click", () => {
-    const order = ["system", "light", "dark"];
-    const next = order[(order.indexOf(getTheme()) + 1) % order.length];
-    applyTheme(next);
+    applyTheme(getTheme() === "dark" ? "light" : "dark");
   });
   applyTheme(getTheme());
 
