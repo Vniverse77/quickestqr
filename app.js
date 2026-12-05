@@ -330,6 +330,8 @@
     aboutToggle: document.getElementById("about-toggle"),
     langToggle: document.getElementById("lang-toggle"),
     langLabel: document.getElementById("lang-label"),
+    heroLangToggle: document.getElementById("hero-lang-toggle"),
+    heroLangLabel: document.getElementById("hero-lang-label"),
     themeToggle: document.getElementById("theme-toggle"),
     themeIcon: document.getElementById("theme-icon"),
     themeLabel: document.getElementById("theme-label"),
@@ -493,15 +495,50 @@
     els.happyHourText.textContent = live ? t("happyHourLive") : t("happyHourDefault");
   }
 
+  function localizeText(raw, isCategory = false) {
+    const s = String(raw || "").replace(/\r?\n/g, " ").replace(/\s{2,}/g, " ").trim();
+    if (!s || s.includes("://")) return s;
+    const isEn = state.lang === "en";
+
+    const suffixPair = s.match(/^(.*?\s+)(Kadeh|Şişe|Limon|Şeftali)\s*\/\s*(Glass|Bottle|Lemon|Peach)$/i);
+    if (suffixPair) {
+      return `${suffixPair[1]}${isEn ? suffixPair[3] : suffixPair[2]}`.trim();
+    }
+    const revSuffix = s.match(/^(.*?\s+)Sugar\s+Free\s*\/\s*Şekersiz$/i);
+    if (revSuffix) {
+      return `${revSuffix[1]}${isEn ? "Sugar Free" : "Şekersiz"}`.trim();
+    }
+    const mojitoParen = s.match(/^(.+?)\s+Mojito\s*\(([^)]+)\)$/i);
+    if (mojitoParen) {
+      return isEn ? `${mojitoParen[2].trim()} Mojito` : `${mojitoParen[1].trim()} Mojito`;
+    }
+    const slashMatch = s.match(/^(.+?)\s*\/\s*(.+)$/);
+    if (slashMatch && !/\d$/.test(slashMatch[1]) && !/^\d/.test(slashMatch[2]) && !slashMatch[2].includes("/")) {
+      const left = slashMatch[1].trim();
+      const right = slashMatch[2].trim();
+      if (left && right) return isEn ? right : left;
+    }
+    if (isCategory) {
+      const dashIdx = s.indexOf("-");
+      if (dashIdx > 0 && dashIdx < s.length - 1) {
+        const left = s.slice(0, dashIdx).trim();
+        const right = s.slice(dashIdx + 1).trim();
+        if (left && right) {
+          return (isEn ? right : left).replace(/,([^\s])/g, ", $1");
+        }
+      }
+    }
+    return s;
+  }
+
   function applyLanguage() {
     document.documentElement.lang = state.lang;
-    if (els.langLabel) els.langLabel.textContent = t("langSwitchLabel");
-    if (els.langToggle) {
-      els.langToggle.setAttribute(
-        "aria-label",
-        state.lang === "tr" ? "Switch to English" : "Türkçe'ye geç"
-      );
-    }
+    const switchLabel = t("langSwitchLabel");
+    const switchAria = state.lang === "tr" ? "Switch to English" : "Türkçe'ye geç";
+    if (els.langLabel) els.langLabel.textContent = switchLabel;
+    if (els.langToggle) els.langToggle.setAttribute("aria-label", switchAria);
+    if (els.heroLangLabel) els.heroLangLabel.textContent = switchLabel;
+    if (els.heroLangToggle) els.heroLangToggle.setAttribute("aria-label", switchAria);
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
@@ -540,15 +577,22 @@
       updateStatsLabel();
       renderMenu();
     }
+    if (els.itemModal.open && state.modalItem) {
+      const entry = state.itemsById.get(String(state.modalItem.id));
+      populateItemModal(state.modalItem, entry ? entry.categoryTitle : "");
+    }
   }
 
-  els.langToggle.addEventListener("click", () => {
+  function toggleLanguage() {
     state.lang = state.lang === "tr" ? "en" : "tr";
     try {
       localStorage.setItem(LANG_KEY, state.lang);
     } catch {}
     applyLanguage();
-  });
+  }
+
+  if (els.langToggle) els.langToggle.addEventListener("click", toggleLanguage);
+  if (els.heroLangToggle) els.heroLangToggle.addEventListener("click", toggleLanguage);
 
   /* ========================================================
      2. System Theme (Rule #1 — Auto System + Manual Cycle)
@@ -935,7 +979,7 @@
     }
     saveTray();
     renderTray();
-    showToast(t("toastAdded")(item.name));
+    showToast(t("toastAdded")(localizeText(item.name)));
   }
 
   function updateTrayQty(id, delta) {
@@ -982,7 +1026,7 @@
           <button type="button" class="qty-btn" data-act="inc" aria-label="+">+</button>
         </div>
       `;
-      row.querySelector(".tray-row-name").textContent = e.name;
+      row.querySelector(".tray-row-name").textContent = localizeText(e.name);
       row.querySelector(".tray-row-price").textContent = `${e.price} × ${e.qty}`;
       row.querySelector('[data-act="dec"]').addEventListener("click", () => updateTrayQty(e.id, -1));
       row.querySelector('[data-act="inc"]').addEventListener("click", () => updateTrayQty(e.id, 1));
@@ -1016,6 +1060,8 @@
       .replace(/\s{2,}/g, " ")
       .replace(/[\s,|/-]+$/, "")
       .trim();
+
+    cleaned = localizeText(cleaned, false);
 
     return { text: cleaned, kcal, allergens };
   }
@@ -1109,7 +1155,7 @@
       qtySpan.textContent = `${e.qty}×`;
       const nameSpan = document.createElement("span");
       nameSpan.className = "waiter-name";
-      nameSpan.textContent = e.name;
+      nameSpan.textContent = localizeText(e.name);
       left.appendChild(qtySpan);
       left.appendChild(nameSpan);
 
@@ -1128,14 +1174,20 @@
      ======================================================== */
   function populateItemModal(item, categoryTitle) {
     state.modalItem = item;
-    els.modalCat.textContent = categoryTitle;
-    els.modalTitle.textContent = item.name;
+    const locName = localizeText(item.name);
+    const parsedDesc = parseDietaryMeta(item.description);
+    const descPieces = [];
+    if (parsedDesc.text) descPieces.push(parsedDesc.text);
+    if (parsedDesc.kcal) descPieces.push(parsedDesc.kcal);
+    if (parsedDesc.allergens.length) descPieces.push(parsedDesc.allergens.join(", "));
+    els.modalCat.textContent = localizeText(categoryTitle, true);
+    els.modalTitle.textContent = locName;
     els.modalPrice.textContent = item.price;
-    els.modalDesc.textContent = item.description || t("noDesc");
+    els.modalDesc.textContent = descPieces.join(" · ") || t("noDesc");
     if (item.image) {
       els.modalMedia.hidden = false;
       els.modalImg.src = item.image;
-      els.modalImg.alt = item.name;
+      els.modalImg.alt = locName;
     } else {
       els.modalMedia.hidden = true;
     }
@@ -1569,19 +1621,22 @@
 
       const catP = document.createElement("p");
       catP.className = "sheet-result-cat";
-      catP.textContent = m.catTitle;
+      catP.textContent = localizeText(m.catTitle, true);
       info.appendChild(catP);
 
       const titleH = document.createElement("h3");
       titleH.className = "sheet-result-title";
-      titleH.textContent = m.item.name;
+      titleH.textContent = localizeText(m.item.name);
       info.appendChild(titleH);
 
       if (m.item.description) {
-        const descP = document.createElement("p");
-        descP.className = "sheet-result-desc";
-        descP.textContent = m.item.description;
-        info.appendChild(descP);
+        const parsedResDesc = parseDietaryMeta(m.item.description);
+        if (parsedResDesc.text) {
+          const descP = document.createElement("p");
+          descP.className = "sheet-result-desc";
+          descP.textContent = parsedResDesc.text;
+          info.appendChild(descP);
+        }
       }
 
       const foot = document.createElement("div");
@@ -1661,14 +1716,14 @@
 
     els.catSurfNav.hidden = false;
     els.surfPrev.innerHTML = `<span class="surf-dir">${t("prevCat")}</span><span class="surf-name"></span>`;
-    els.surfPrev.querySelector(".surf-name").textContent = prevCat.title;
+    els.surfPrev.querySelector(".surf-name").textContent = localizeText(prevCat.title, true);
     els.surfPrev.onclick = () => {
       pushViewState({ category: prevCat.id, overlay: null });
       scrollToMenuStart();
     };
 
     els.surfNext.innerHTML = `<span class="surf-dir">${t("nextCat")}</span><span class="surf-name"></span>`;
-    els.surfNext.querySelector(".surf-name").textContent = nextCat.title;
+    els.surfNext.querySelector(".surf-name").textContent = localizeText(nextCat.title, true);
     els.surfNext.onclick = () => {
       pushViewState({ category: nextCat.id, overlay: null });
       scrollToMenuStart();
@@ -1787,7 +1842,7 @@
       }
       const tag = document.createElement("span");
       tag.className = "featured-tag";
-      tag.textContent = p.catTitle.split(/[-/]/)[0].trim();
+      tag.textContent = localizeText(p.catTitle, true);
       media.appendChild(tag);
       card.appendChild(media);
 
@@ -1796,7 +1851,7 @@
 
       const title = document.createElement("h3");
       title.className = "featured-name";
-      title.textContent = p.item.name;
+      title.textContent = localizeText(p.item.name);
       body.appendChild(title);
 
       const foot = document.createElement("div");
@@ -1848,7 +1903,7 @@
         : idx === 0 && !state.query;
       pill.className = "cat-pill" + (isSelected ? " is-active" : "");
       pill.innerHTML = `<span class="cat-pill-name"></span><span class="cat-pill-count">${cat.items.length}</span>`;
-      pill.querySelector(".cat-pill-name").textContent = cat.title;
+      pill.querySelector(".cat-pill-name").textContent = localizeText(cat.title, true);
       pill.addEventListener("click", () => {
         pushViewState({ category: cat.id, overlay: null });
         scrollToMenuStart();
@@ -1865,7 +1920,7 @@
     if (state.activeCategory) {
       const focused = state.categoriesById.get(state.activeCategory);
       els.activeCatBar.hidden = false;
-      els.activeCatName.textContent = focused ? focused.title : "";
+      els.activeCatName.textContent = focused ? localizeText(focused.title, true) : "";
     } else {
       els.activeCatBar.hidden = true;
     }
@@ -1893,7 +1948,7 @@
       header.className = "section-header";
       header.innerHTML = `<h2 class="section-title"></h2><span class="section-count">${cat.items.length} ${t("unitItem")}</span>`;
       const titleH2 = header.querySelector(".section-title");
-      titleH2.textContent = cat.title;
+      titleH2.textContent = localizeText(cat.title, true);
       if (/fıçı|draft\s*beer/i.test(cat.title)) {
         const hh = document.createElement("span");
         hh.className = "section-hh-badge";
@@ -1910,14 +1965,15 @@
         card.className = "menu-card";
         card.tabIndex = 0;
         card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `${item.name}, ${item.price}`);
+        const locItemName = localizeText(item.name);
+        card.setAttribute("aria-label", `${locItemName}, ${item.price}`);
 
         const info = document.createElement("div");
         info.className = "card-info";
 
         const titleEl = document.createElement("h3");
         titleEl.className = "card-title";
-        titleEl.textContent = item.name;
+        titleEl.textContent = locItemName;
         info.appendChild(titleEl);
 
         if (item.description) {
