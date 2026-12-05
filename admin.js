@@ -16,6 +16,8 @@
     campaigns: [],
     settings: {},
     activeTab: "items",
+    selectedCatIds: new Set(),
+    pendingDeleteCats: [],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -39,10 +41,17 @@
     adminTabs: $("admin-tabs"),
     itemSearch: $("admin-item-search"),
     catFilter: $("admin-cat-filter"),
+    removeFilteredCat: $("remove-filtered-cat"),
     itemsList: $("admin-items-list"),
     eventsList: $("admin-events-list"),
     campaignsList: $("admin-campaigns-list"),
     categoriesList: $("admin-categories-list"),
+    catSearch: $("admin-cat-search"),
+    catGroupFilter: $("admin-cat-group-filter"),
+    catStatusFilter: $("admin-cat-status-filter"),
+    catBulkBar: $("cat-bulk-bar"),
+    catBulkCount: $("cat-bulk-count"),
+    catSelectAll: $("cat-select-all"),
     reviewsList: $("admin-reviews-list"),
 
     // Modals
@@ -55,6 +64,9 @@
     campForm: $("campaign-editor-form"),
     catModal: $("cat-editor-modal"),
     catForm: $("cat-editor-form"),
+    catDeleteModal: $("cat-delete-modal"),
+    catDeleteTitle: $("cat-delete-title"),
+    catDeleteSummary: $("cat-delete-summary"),
 
     toast: $("toast"),
   };
@@ -191,6 +203,11 @@
     state.campaigns = data.campaigns || [];
     state.settings = data.settings || {};
 
+    const validCatIds = new Set(state.categories.map((c) => c.id));
+    for (const id of [...state.selectedCatIds]) {
+      if (!validCatIds.has(id)) state.selectedCatIds.delete(id);
+    }
+
     renderStats();
     populateCategorySelects();
     renderItems();
@@ -223,7 +240,19 @@
       const opt3 = opt1.cloneNode(true);
       $("edit-item-cat").appendChild(opt3);
     }
-    els.catFilter.value = curFilter;
+    const stillExists = state.categories.some((c) => String(c.id) === curFilter);
+    els.catFilter.value = stillExists ? curFilter : "";
+    syncFilteredCatAction();
+  }
+
+  function syncFilteredCatAction() {
+    if (!els.removeFilteredCat) return;
+    const catId = els.catFilter.value ? Number(els.catFilter.value) : null;
+    const cat = catId ? state.categories.find((c) => c.id === catId) : null;
+    els.removeFilteredCat.hidden = !cat;
+    if (cat) {
+      els.removeFilteredCat.title = `"${cat.title}" kategorisini gizle veya komple sil`;
+    }
   }
 
   function categoryTitleById(id) {
@@ -349,7 +378,15 @@
   }
 
   els.itemSearch.addEventListener("input", renderItems);
-  els.catFilter.addEventListener("change", renderItems);
+  els.catFilter.addEventListener("change", () => {
+    syncFilteredCatAction();
+    renderItems();
+  });
+  els.removeFilteredCat.addEventListener("click", () => {
+    const catId = Number(els.catFilter.value);
+    const cat = state.categories.find((c) => c.id === catId);
+    if (cat) openCatDeleteModal([cat]);
+  });
 
   /* ---- Item Add/Edit Modal ---- */
   function openItemModal(item) {
@@ -678,43 +715,195 @@
   });
 
   /* ---- Categories ---- */
-  function renderCategories() {
-    els.categoriesList.innerHTML = "";
+  function getCategoryItemCounts() {
     const counts = new Map();
     for (const it of state.items) counts.set(it.category_id, (counts.get(it.category_id) || 0) + 1);
+    return counts;
+  }
 
-    for (const c of state.categories) {
+  function getFilteredCategories() {
+    const q = normalizeText((els.catSearch?.value || "").trim());
+    const group = els.catGroupFilter?.value || "";
+    const status = els.catStatusFilter?.value || "";
+    return state.categories.filter((c) => {
+      if (group && c.group_key !== group) return false;
+      if (status === "active" && !c.is_active) return false;
+      if (status === "hidden" && c.is_active) return false;
+      if (!q) return true;
+      return normalizeText(c.title).includes(q) || normalizeText(GROUP_LABELS[c.group_key] || "").includes(q);
+    });
+  }
+
+  function updateCatBulkBar(filteredCats, counts) {
+    const selectedCount = state.selectedCatIds.size;
+    els.catBulkBar.hidden = selectedCount === 0;
+    if (selectedCount > 0) {
+      let totalItems = 0;
+      for (const id of state.selectedCatIds) totalItems += counts.get(id) || 0;
+      els.catBulkCount.textContent = `${selectedCount} kategori seçildi (${totalItems} ürün)`;
+    }
+    const allVisibleSelected =
+      filteredCats.length > 0 && filteredCats.every((c) => state.selectedCatIds.has(c.id));
+    els.catSelectAll.checked = allVisibleSelected;
+  }
+
+  function renderCategories() {
+    els.categoriesList.innerHTML = "";
+    const counts = getCategoryItemCounts();
+    const filtered = getFilteredCategories();
+    updateCatBulkBar(filtered, counts);
+
+    if (!filtered.length) {
+      els.categoriesList.innerHTML = '<p class="admin-muted">Eşleşen kategori bulunamadı.</p>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const c of filtered) {
+      const itemCount = counts.get(c.id) || 0;
       const row = document.createElement("article");
       row.className = "admin-row" + (c.is_active ? "" : " is-dimmed");
       row.innerHTML = `
-        <div class="row-main">
-          <div class="row-meta">
-            <span class="pill-badge">${GROUP_LABELS[c.group_key] || c.group_key}</span>
-            <span>Sıra: ${c.sort_order}</span>
-            <span>${counts.get(c.id) || 0} ürün</span>
+        <div class="cat-row-check-wrap">
+          <input type="checkbox" class="cat-select-check" aria-label="Kategoriyi seç">
+          <div class="row-main">
+            <div class="row-meta">
+              <span class="pill-badge">${GROUP_LABELS[c.group_key] || c.group_key}</span>
+              <span class="pill-badge ${c.is_active ? "" : "pill-muted"}">${c.is_active ? "Görünür" : "Gizli"}</span>
+              <span>Sıra: ${c.sort_order}</span>
+              <span>${itemCount} ürün</span>
+            </div>
+            <h3 class="row-title"></h3>
           </div>
-          <h3 class="row-title"></h3>
         </div>
         <div class="row-controls">
+          <button type="button" class="small-btn" data-act="toggle-active">${c.is_active ? "Gizle" : "Göster"}</button>
           <button type="button" class="small-btn" data-act="edit">Düzenle</button>
-          <button type="button" class="small-btn small-btn-danger" data-act="delete">Sil</button>
+          <button type="button" class="small-btn small-btn-danger" data-act="delete">Kaldır / Sil</button>
         </div>
       `;
       row.querySelector(".row-title").textContent = c.title;
-      row.querySelector('[data-act="edit"]').addEventListener("click", () => openCatModal(c));
-      row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
-        if (!confirm(`"${c.title}" kategorisi ve içindeki tüm ürünler silinecek. Emin misiniz?`)) return;
+
+      const check = row.querySelector(".cat-select-check");
+      check.checked = state.selectedCatIds.has(c.id);
+      check.addEventListener("change", () => {
+        if (check.checked) state.selectedCatIds.add(c.id);
+        else state.selectedCatIds.delete(c.id);
+        updateCatBulkBar(filtered, counts);
+      });
+
+      row.querySelector('[data-act="toggle-active"]').addEventListener("click", async () => {
         try {
-          await api(`/api/v77/categories/${c.id}`, { method: "DELETE" });
+          await api(`/api/v77/categories/${c.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ is_active: !c.is_active }),
+          });
           await loadBootstrap();
-          showToast("Kategori silindi");
+          showToast(c.is_active ? `"${c.title}" menüden gizlendi` : `"${c.title}" tekrar görünür yapıldı`);
         } catch (err) {
           showToast(err.message);
         }
       });
-      els.categoriesList.appendChild(row);
+
+      row.querySelector('[data-act="edit"]').addEventListener("click", () => openCatModal(c));
+      row.querySelector('[data-act="delete"]').addEventListener("click", () => openCatDeleteModal([c]));
+      frag.appendChild(row);
+    }
+    els.categoriesList.appendChild(frag);
+  }
+
+  function openCatDeleteModal(cats) {
+    if (!cats.length) return;
+    state.pendingDeleteCats = cats;
+    const counts = getCategoryItemCounts();
+    let totalItems = 0;
+    els.catDeleteSummary.innerHTML = "";
+    for (const c of cats) {
+      const cnt = counts.get(c.id) || 0;
+      totalItems += cnt;
+      const line = document.createElement("div");
+      line.textContent = `• ${c.title} (${cnt} ürün)`;
+      els.catDeleteSummary.appendChild(line);
+    }
+    const totalLine = document.createElement("strong");
+    totalLine.textContent = `Toplam: ${cats.length} kategori · ${totalItems} ürün`;
+    els.catDeleteSummary.appendChild(totalLine);
+
+    els.catDeleteTitle.textContent =
+      cats.length === 1 ? "Kategoriyi Kaldır" : `${cats.length} Kategoriyi Kaldır`;
+    const anyActive = cats.some((c) => c.is_active);
+    $("cat-delete-hide-btn").hidden = !anyActive;
+    els.catDeleteModal.showModal();
+  }
+
+  async function runCategoryBulkAction(action, ids) {
+    if (!ids.length) return;
+    const res = await api("/api/v77/categories/bulk", {
+      method: "POST",
+      body: JSON.stringify({ action, ids }),
+    });
+    if (action === "delete") {
+      for (const id of ids) state.selectedCatIds.delete(id);
+    }
+    await loadBootstrap();
+    if (action === "delete") {
+      showToast(`${res.affectedCount} kategori ve ${res.deletedItemsCount || 0} ürün kalıcı olarak silindi`);
+    } else if (action === "hide") {
+      showToast(`${res.affectedCount} kategori menüden gizlendi`);
+    } else {
+      showToast(`${res.affectedCount} kategori tekrar görünür yapıldı`);
     }
   }
+
+  els.catSearch.addEventListener("input", renderCategories);
+  els.catGroupFilter.addEventListener("change", renderCategories);
+  els.catStatusFilter.addEventListener("change", renderCategories);
+
+  els.catSelectAll.addEventListener("change", () => {
+    const filtered = getFilteredCategories();
+    if (els.catSelectAll.checked) {
+      for (const c of filtered) state.selectedCatIds.add(c.id);
+    } else {
+      for (const c of filtered) state.selectedCatIds.delete(c.id);
+    }
+    renderCategories();
+  });
+
+  $("cat-bulk-hide").addEventListener("click", () => {
+    runCategoryBulkAction("hide", [...state.selectedCatIds]).catch((err) => showToast(err.message));
+  });
+  $("cat-bulk-show").addEventListener("click", () => {
+    runCategoryBulkAction("show", [...state.selectedCatIds]).catch((err) => showToast(err.message));
+  });
+  $("cat-bulk-delete").addEventListener("click", () => {
+    const selectedCats = state.categories.filter((c) => state.selectedCatIds.has(c.id));
+    if (selectedCats.length) openCatDeleteModal(selectedCats);
+  });
+  $("cat-bulk-clear").addEventListener("click", () => {
+    state.selectedCatIds.clear();
+    renderCategories();
+  });
+
+  $("cat-delete-close").addEventListener("click", () => els.catDeleteModal.close());
+  $("cat-delete-cancel").addEventListener("click", () => els.catDeleteModal.close());
+  $("cat-delete-hide-btn").addEventListener("click", async () => {
+    const ids = state.pendingDeleteCats.map((c) => c.id);
+    els.catDeleteModal.close();
+    try {
+      await runCategoryBulkAction("hide", ids);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+  $("cat-delete-confirm-btn").addEventListener("click", async () => {
+    const ids = state.pendingDeleteCats.map((c) => c.id);
+    els.catDeleteModal.close();
+    try {
+      await runCategoryBulkAction("delete", ids);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
 
   function openCatModal(cat) {
     $("cat-editor-title").textContent = cat ? "Kategoriyi Düzenle" : "Yeni Kategori Ekle";

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261203c">
-  <link rel="stylesheet" href="admin.css?v=20261203c">
+  <link rel="stylesheet" href="admin.css?v=20261205a">
 </head>
 <body>
   <header class="topbar">
@@ -110,6 +110,7 @@
             <option value="">Tüm Kategoriler</option>
           </select>
           <div class="toolbar-actions">
+            <button type="button" class="small-btn small-btn-danger compact-btn" id="remove-filtered-cat" hidden>Kategoriyi Kaldır</button>
             <button type="button" class="secondary-btn compact-btn" id="open-bulk-price">+ Toplu Fiyat (%)</button>
             <button type="button" class="primary-btn compact-btn" id="open-new-item">+ Yeni Ürün</button>
           </div>
@@ -142,14 +143,43 @@
         <div class="admin-list" id="admin-campaigns-list"></div>
       </section>
 
-      <!-- TAB 3: Categories -->
+      <!-- TAB 4: Categories -->
       <section class="tab-panel" id="tab-categories" hidden>
         <div class="toolbar">
           <div>
             <h2 class="panel-title">Menü Kategorileri</h2>
-            <p class="admin-muted">Kategori sıralamasını, grubunu ve görünürlüğünü yönetin.</p>
+            <p class="admin-muted">Kategorileri buradan tek tıkla gizleyebilir, komple silebilir veya yeni kategori ekleyebilirsiniz.</p>
           </div>
           <button type="button" class="primary-btn compact-btn" id="open-new-category">+ Yeni Kategori</button>
+        </div>
+        <div class="toolbar cat-filter-bar">
+          <input type="search" id="admin-cat-search" class="toolbar-input" placeholder="Kategori ara...">
+          <select id="admin-cat-group-filter" class="toolbar-select" aria-label="Grup filtresi">
+            <option value="">Tüm Gruplar</option>
+            <option value="food">Mutfak</option>
+            <option value="drinks">İçecekler</option>
+            <option value="cocktails">Kokteyller</option>
+            <option value="bar">Bar &amp; Şarap</option>
+          </select>
+          <select id="admin-cat-status-filter" class="toolbar-select" aria-label="Durum filtresi">
+            <option value="">Tüm Durumlar</option>
+            <option value="active">Görünür</option>
+            <option value="hidden">Gizli</option>
+          </select>
+        </div>
+        <div class="cat-bulk-bar" id="cat-bulk-bar" hidden>
+          <div class="cat-bulk-info">
+            <label class="checkbox-field">
+              <input type="checkbox" id="cat-select-all">
+              <strong id="cat-bulk-count">0 kategori seçildi</strong>
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="small-btn" id="cat-bulk-hide">Seçilenleri Gizle</button>
+            <button type="button" class="small-btn" id="cat-bulk-show">Seçilenleri Göster</button>
+            <button type="button" class="small-btn small-btn-danger" id="cat-bulk-delete">Seçilenleri Komple Sil</button>
+            <button type="button" class="small-btn" id="cat-bulk-clear">Temizle</button>
+          </div>
         </div>
         <div class="admin-list" id="admin-categories-list"></div>
       </section>
@@ -509,8 +539,26 @@
     </form>
   </dialog>
 
+  <!-- Modal: Remove / Delete Category Confirmation -->
+  <dialog class="admin-modal" id="cat-delete-modal">
+    <div class="admin-modal-body admin-form">
+      <div class="modal-top">
+        <h2 id="cat-delete-title">Kategoriyi Kaldır</h2>
+        <button type="button" class="icon-btn" id="cat-delete-close" aria-label="Kapat">×</button>
+      </div>
+      <p class="admin-muted" id="cat-delete-desc">Seçili kategoriyi menüden geçici olarak gizleyebilir veya içindeki tüm ürünlerle birlikte kalıcı olarak silebilirsiniz.</p>
+      <div class="cat-delete-box" id="cat-delete-summary"></div>
+      <p class="admin-hint" style="margin: 0;"><strong>Not:</strong> "Komple Kalıcı Sil" seçeneği kategoriyi ve içindeki tüm ürünleri veritabanından tamamen kaldırır. Geri almak istemiyorsanız silin; sonra tekrar açmak isterseniz "Sadece Gizle"yi seçin.</p>
+      <div class="modal-actions modal-actions-wrap">
+        <button type="button" class="secondary-btn" id="cat-delete-cancel">İptal</button>
+        <button type="button" class="secondary-btn" id="cat-delete-hide-btn">Sadece Gizle</button>
+        <button type="button" class="danger-btn" id="cat-delete-confirm-btn">Komple Kalıcı Sil</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="admin.js?v=20261204b" defer></script>
+  <script src="admin.js?v=20261205a" defer></script>
 </body>
 </html>

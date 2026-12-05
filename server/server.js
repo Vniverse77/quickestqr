@@ -325,6 +325,62 @@ async function handleApi(req, res, url) {
       return sendJson(res, 201, rows[0]);
     }
 
+    // Bulk Category Actions (hide / show / permanent delete with items)
+    if (method === "POST" && pathname === "/api/v77/categories/bulk") {
+      const b = await readJsonBody(req);
+      const action = String(b.action || "").trim();
+      if (!["delete", "hide", "show"].includes(action)) {
+        return sendJson(res, 400, { error: "Geçersiz kategori işlemi." });
+      }
+      const rawIds = Array.isArray(b.ids) ? b.ids : [];
+      const ids = [...new Set(rawIds.map((x) => Number(x)).filter((n) => Number.isInteger(n) && n > 0))];
+      if (!ids.length) {
+        return sendJson(res, 400, { error: "En az bir kategori seçmelisiniz." });
+      }
+      if (ids.length > 200) {
+        return sendJson(res, 400, { error: "Tek seferde en fazla 200 kategori işlenebilir." });
+      }
+
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        if (action === "delete") {
+          const { rows: itemCntRows } = await client.query(
+            "SELECT COUNT(*)::int AS cnt FROM items WHERE category_id = ANY($1::int[])",
+            [ids]
+          );
+          const deletedItemsCount = itemCntRows[0]?.cnt || 0;
+          const { rowCount } = await client.query(
+            "DELETE FROM categories WHERE id = ANY($1::int[])",
+            [ids]
+          );
+          await client.query("COMMIT");
+          return sendJson(res, 200, {
+            ok: true,
+            action: "delete",
+            affectedCount: rowCount || 0,
+            deletedItemsCount,
+          });
+        }
+        const isActive = action === "show";
+        const { rowCount } = await client.query(
+          "UPDATE categories SET is_active = $1, updated_at = NOW() WHERE id = ANY($2::int[])",
+          [isActive, ids]
+        );
+        await client.query("COMMIT");
+        return sendJson(res, 200, {
+          ok: true,
+          action,
+          affectedCount: rowCount || 0,
+        });
+      } catch (err) {
+        await client.query("ROLLBACK");
+        throw err;
+      } finally {
+        client.release();
+      }
+    }
+
     const catMatch = pathname.match(/^\/api\/v77\/categories\/(\d+)$/);
     if (catMatch) {
       const id = Number(catMatch[1]);
