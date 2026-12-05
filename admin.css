@@ -431,6 +431,47 @@
   justify-content: flex-end;
 }
 
+/* Direct Phone Image Upload */
+.img-upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--hairline-strong);
+}
+
+.img-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.img-preview-thumb {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg);
+  display: block;
+}
+
+.img-upload-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.img-upload-status {
+  font-size: var(--t-micro);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
 .pill-badge {
   display: inline-block;
   padding: 2px 8px;

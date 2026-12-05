@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -17,8 +18,11 @@ import { classifyCategory, formatPriceTRY, slugify } from "./defaults.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
+const UPLOADS_DIR = path.join(ROOT_DIR, "assets", "uploads");
 const PORT = Number(process.env.APP_PORT || process.env.PORT || 8795);
 const HOST = process.env.HOST || "0.0.0.0";
+
+fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 const ALLOWED_STATIC_FILES = new Map([
   ["/", { file: "index.html", mime: "text/html; charset=utf-8" }],
@@ -50,6 +54,35 @@ const MENU_MEDIA_MIME = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
 };
+
+function detectImageExt(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return null;
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  ) {
+    return "png";
+  }
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return "jpg";
+  }
+  // WebP: RIFF....WEBP
+  if (
+    buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buf.subarray(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return "webp";
+  }
+  return null;
+}
 
 function sendJson(res, status, data, extraHeaders = {}) {
   const payload = JSON.stringify(data);
@@ -302,6 +335,32 @@ async function handleApi(req, res, url) {
     if (method === "GET" && pathname === "/api/v77/bootstrap") {
       const data = await fetchAdminBootstrap();
       return sendJson(res, 200, data);
+    }
+
+    // Secure Image Upload (phone camera/gallery -> PNG, JPEG, WebP)
+    if (method === "POST" && pathname === "/api/v77/upload") {
+      const b = await readJsonBody(req, 8 * 1024 * 1024);
+      const dataUrl = String(b.dataUrl || "");
+      const m = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)$/);
+      if (!m) {
+        return sendJson(res, 400, { error: "Yalnızca PNG, JPEG veya WebP görselleri yüklenebilir." });
+      }
+      const buf = Buffer.from(m[2], "base64");
+      if (buf.length === 0 || buf.length > 5 * 1024 * 1024) {
+        return sendJson(res, 413, { error: "Görsel boyutu en fazla 5 MB olabilir." });
+      }
+      const ext = detectImageExt(buf);
+      if (!ext) {
+        return sendJson(res, 400, { error: "Geçersiz görsel dosyası (dosya imzası doğrulanamadı)." });
+      }
+      fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+      const fname = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`;
+      await fs.promises.writeFile(path.join(UPLOADS_DIR, fname), buf);
+      return sendJson(res, 201, {
+        ok: true,
+        url: `/assets/uploads/${fname}`,
+        size: buf.length,
+      });
     }
 
     // Categories CRUD
@@ -630,6 +689,28 @@ async function handleApi(req, res, url) {
 }
 
 function serveStatic(req, res, pathname) {
+  const uploadImgMatch = pathname.match(/^\/assets\/uploads\/(\d+-[a-f0-9]{12}\.(?:webp|png|jpg))$/);
+  if (uploadImgMatch) {
+    const fileName = uploadImgMatch[1];
+    const ext = path.extname(fileName).toLowerCase();
+    const fullPath = path.join(UPLOADS_DIR, fileName);
+    fs.readFile(fullPath, (err, content) => {
+      if (err) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Not Found");
+        return;
+      }
+      res.writeHead(200, {
+        "Content-Type": MENU_MEDIA_MIME[ext] || "application/octet-stream",
+        "Cache-Control": "public, max-age=604800, immutable",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+      });
+      res.end(req.method === "HEAD" ? undefined : content);
+    });
+    return;
+  }
+
   const menuImgMatch = pathname.match(/^\/assets\/menu\/([a-zA-Z0-9._-]+\.(?:webp|png|jpe?g))$/i);
   if (menuImgMatch) {
     const fileName = menuImgMatch[1];

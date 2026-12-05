@@ -140,6 +140,156 @@
       .replace(/ç/g, "c");
   }
 
+  /* ---- Direct Phone Image Upload (auto-resize + WebP/JPEG compression) ---- */
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => reject(new Error("Dosya okunamadı"));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function prepareImageDataUrl(file) {
+    const MAX_DIM = 1200;
+    try {
+      let src = null;
+      let w = 0;
+      let h = 0;
+      let shouldCloseBitmap = false;
+      if (typeof createImageBitmap === "function") {
+        src = await createImageBitmap(file);
+        w = src.width;
+        h = src.height;
+        shouldCloseBitmap = true;
+      } else {
+        const rawUrl = await fileToDataUrl(file);
+        src = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Görsel çözümlenemedi"));
+          img.src = rawUrl;
+        });
+        w = src.naturalWidth || src.width;
+        h = src.naturalHeight || src.height;
+      }
+      if (!w || !h) throw new Error("Geçersiz görsel boyutu");
+      const scale = Math.min(1, MAX_DIM / Math.max(w, h));
+      const tw = Math.max(1, Math.round(w * scale));
+      const th = Math.max(1, Math.round(h * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = tw;
+      canvas.height = th;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(src, 0, 0, tw, th);
+      if (shouldCloseBitmap && typeof src.close === "function") src.close();
+
+      let out = canvas.toDataURL("image/webp", 0.84);
+      if (!out.startsWith("data:image/webp")) {
+        out = canvas.toDataURL("image/jpeg", 0.86);
+      }
+      return out;
+    } catch {
+      // Fallback for already-valid PNG/JPEG/WebP files if canvas fails
+      const rawUrl = await fileToDataUrl(file);
+      if (/^data:image\/(png|jpeg|jpg|webp);base64,/.test(rawUrl)) {
+        return rawUrl;
+      }
+      throw new Error("Bu görsel formatı desteklenmiyor. PNG, JPEG veya WebP seçin.");
+    }
+  }
+
+  function setupImageUploader({ inputId, fileId, pickBtnId, clearBtnId, previewWrapId, previewImgId, statusId }) {
+    const urlInput = $(inputId);
+    const fileInput = $(fileId);
+    const pickBtn = $(pickBtnId);
+    const clearBtn = $(clearBtnId);
+    const previewWrap = $(previewWrapId);
+    const previewImg = $(previewImgId);
+    const statusEl = $(statusId);
+
+    const syncPreview = () => {
+      const val = urlInput.value.trim();
+      if (val) {
+        previewImg.src = val;
+        previewWrap.hidden = false;
+      } else {
+        previewImg.removeAttribute("src");
+        previewWrap.hidden = true;
+      }
+    };
+
+    previewImg.addEventListener("error", () => {
+      if (!urlInput.value.trim()) previewWrap.hidden = true;
+    });
+
+    urlInput.addEventListener("input", syncPreview);
+
+    clearBtn.addEventListener("click", () => {
+      urlInput.value = "";
+      fileInput.value = "";
+      statusEl.textContent = "";
+      syncPreview();
+    });
+
+    pickBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      pickBtn.disabled = true;
+      statusEl.textContent = "Görsel optimize edilip yükleniyor...";
+      try {
+        const dataUrl = await prepareImageDataUrl(file);
+        const res = await api("/api/v77/upload", {
+          method: "POST",
+          body: JSON.stringify({ dataUrl }),
+        });
+        urlInput.value = res.url;
+        syncPreview();
+        const kb = Math.max(1, Math.round((res.size || 0) / 1024));
+        statusEl.textContent = `Yüklendi (${kb} KB) — Kaydet'e basın`;
+        showToast("Görsel sunucuya yüklendi");
+      } catch (err) {
+        statusEl.textContent = "";
+        showToast(err.message || "Görsel yüklenemedi");
+      } finally {
+        pickBtn.disabled = false;
+        fileInput.value = "";
+      }
+    });
+
+    return {
+      syncPreview,
+      clearStatus: () => {
+        statusEl.textContent = "";
+      },
+    };
+  }
+
+  const itemImgUploader = setupImageUploader({
+    inputId: "edit-item-img",
+    fileId: "edit-item-img-file",
+    pickBtnId: "edit-item-img-pick",
+    clearBtnId: "edit-item-img-clear",
+    previewWrapId: "edit-item-img-preview-wrap",
+    previewImgId: "edit-item-img-preview",
+    statusId: "edit-item-img-status",
+  });
+
+  const campImgUploader = setupImageUploader({
+    inputId: "edit-camp-img",
+    fileId: "edit-camp-img-file",
+    pickBtnId: "edit-camp-img-pick",
+    clearBtnId: "edit-camp-img-clear",
+    previewWrapId: "edit-camp-img-preview-wrap",
+    previewImgId: "edit-camp-img-preview",
+    statusId: "edit-camp-img-status",
+  });
+
   function showLoginView() {
     els.loginView.hidden = false;
     els.dashboardView.hidden = true;
@@ -399,6 +549,8 @@
     $("edit-item-price").value = item ? Number(item.price_numeric).toFixed(2) : "";
     $("edit-item-desc").value = item ? item.description || "" : "";
     $("edit-item-img").value = item ? item.image_url || "" : "";
+    itemImgUploader.clearStatus();
+    itemImgUploader.syncPreview();
     $("edit-item-avail").checked = item ? Boolean(item.is_available) : true;
     els.itemModal.showModal();
   }
@@ -652,6 +804,8 @@
     $("edit-camp-subtitle").value = camp ? camp.subtitle || "" : "";
     $("edit-camp-body").value = camp ? camp.body || "" : "";
     $("edit-camp-img").value = camp ? camp.image_url || "" : "";
+    campImgUploader.clearStatus();
+    campImgUploader.syncPreview();
     $("edit-camp-cta-label").value = camp ? camp.cta_label || "" : "";
 
     const rawTarget = camp ? String(camp.cta_target || "") : "";

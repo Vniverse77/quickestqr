@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261203c">
-  <link rel="stylesheet" href="admin.css?v=20261205a">
+  <link rel="stylesheet" href="admin.css?v=20261205b">
 </head>
 <body>
   <header class="topbar">
@@ -356,10 +356,21 @@
         <span>Açıklama / İçerik</span>
         <textarea id="edit-item-desc" rows="3"></textarea>
       </label>
-      <label class="field">
-        <span>Görsel URL (isteğe bağlı)</span>
-        <input type="url" id="edit-item-img" placeholder="https://...">
-      </label>
+      <div class="field">
+        <span>Ürün Görseli</span>
+        <div class="img-upload-box">
+          <div class="img-preview-wrap" id="edit-item-img-preview-wrap" hidden>
+            <img id="edit-item-img-preview" class="img-preview-thumb" alt="Görsel önizleme">
+            <button type="button" class="small-btn small-btn-danger" id="edit-item-img-clear">Görseli Kaldır</button>
+          </div>
+          <div class="img-upload-controls">
+            <input type="file" id="edit-item-img-file" accept="image/*" hidden>
+            <button type="button" class="secondary-btn compact-btn" id="edit-item-img-pick">Telefondan Fotoğraf Seç / Yükle</button>
+            <span class="img-upload-status" id="edit-item-img-status"></span>
+          </div>
+          <input type="text" id="edit-item-img" placeholder="veya görsel linki / yolu yapıştırın (isteğe bağlı)">
+        </div>
+      </div>
       <label class="checkbox-field">
         <input type="checkbox" id="edit-item-avail" checked>
         <span>Menüde aktif / stokta göster</span>
@@ -451,10 +462,21 @@
         <span>Açıklama</span>
         <textarea id="edit-camp-body" rows="3"></textarea>
       </label>
-      <label class="field">
-        <span>Görsel URL (isteğe bağlı)</span>
-        <input type="url" id="edit-camp-img" placeholder="https://...">
-      </label>
+      <div class="field">
+        <span>Etkinlik / Kampanya Görseli</span>
+        <div class="img-upload-box">
+          <div class="img-preview-wrap" id="edit-camp-img-preview-wrap" hidden>
+            <img id="edit-camp-img-preview" class="img-preview-thumb" alt="Görsel önizleme">
+            <button type="button" class="small-btn small-btn-danger" id="edit-camp-img-clear">Görseli Kaldır</button>
+          </div>
+          <div class="img-upload-controls">
+            <input type="file" id="edit-camp-img-file" accept="image/*" hidden>
+            <button type="button" class="secondary-btn compact-btn" id="edit-camp-img-pick">Telefondan Fotoğraf Seç / Yükle</button>
+            <span class="img-upload-status" id="edit-camp-img-status"></span>
+          </div>
+          <input type="text" id="edit-camp-img" placeholder="veya görsel linki / yolu yapıştırın (isteğe bağlı)">
+        </div>
+      </div>
       <div class="two-col">
         <label class="field">
           <span>Buton Yazısı (isteğe bağlı)</span>
@@ -559,6 +581,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="admin.js?v=20261205a" defer></script>
+  <script src="admin.js?v=20261205b" defer></script>
 </body>
 </html>
